@@ -40,7 +40,7 @@ namespace CompMs.App.Msdial.ViewModel.Table
         private Task ExportMatchedSpectraAsync() {
             var request = new SelectFolderRequest
             {
-                Title = "Select folder to save spectra",
+                Title = "选择保存谱图的文件夹",
             };
             _broker.Publish(request);
             if (request.SelectedPath is not null && Directory.Exists(request.SelectedPath)) {

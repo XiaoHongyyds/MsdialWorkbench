@@ -1,4 +1,4 @@
-using CompMs.App.MsdialConsole.Parser;
+﻿using CompMs.App.MsdialConsole.Parser;
 using CompMs.Common.Components;
 using CompMs.Common.DataObj.Result;
 using CompMs.Common.Enum;
@@ -77,7 +77,7 @@ public static class GeneratedLipidLibrary
             return null;
         }
         if (!storage.MetabolomicsDataBases.Any()) {
-            Console.WriteLine("Warning: the generated lipid library is searched only for peaks an LBM or MSP library has matched, and no such library is loaded, so no peak can receive a generated lipid annotation.");
+            Console.WriteLine("警告：生成的脂质库仅用于匹配已被 LBM 或 MSP 谱库命中的峰；当前未加载此类谱库，因此不会生成脂质注释。");
         }
 
         var id = DataBaseId(source.Value);

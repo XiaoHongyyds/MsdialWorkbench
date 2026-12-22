@@ -17,7 +17,7 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <StackPanel>
-        <Label Content="Peak spot navigator" 
+        <Label Content="特征峰导航" 
                Height="24" Foreground="Black" 
                Padding="4"
                Background="{StaticResource MainThemeColor}"
@@ -27,7 +27,7 @@
         <StackPanel Orientation="Horizontal"
                     Height="24"
                     Margin="0,8">
-            <Label Content="Label: " 
+            <Label Content="标签：" 
                    VerticalAlignment="Center" HorizontalAlignment="Left" 
                    Width="48" Margin="0,0,8,0" />
 
@@ -39,12 +39,12 @@
                       SelectedValue="{Binding SelectedAnnotationLabel.Value, Mode=TwoWay}"
                       Width="140"
                       Margin="0">
-                <ComboBoxItem Content="None" DataContext="{x:Null}"/>
-                <ComboBoxItem Content="Retention time" DataContext="ChromXValue"/>
-                <ComboBoxItem Content="Mass" DataContext="Mass"/>
-                <ComboBoxItem Content="Metabolite" DataContext="Name"/>
-                <ComboBoxItem Content="Isotope" DataContext="Isotope"/>
-                <ComboBoxItem Content="Adduct" DataContext="AdductType"/>
+                <ComboBoxItem Content="无" DataContext="{x:Null}"/>
+                <ComboBoxItem Content="保留时间" DataContext="ChromXValue"/>
+                <ComboBoxItem Content="质量" DataContext="Mass"/>
+                <ComboBoxItem Content="代谢物" DataContext="Name"/>
+                <ComboBoxItem Content="同位素" DataContext="Isotope"/>
+                <ComboBoxItem Content="加合离子" DataContext="AdductType"/>
             </ComboBox>
         </StackPanel>
 
@@ -66,7 +66,7 @@
                             Minimum="0" Maximum="1" 
                             LowerValue="{Binding AmplitudeLowerValue.Value, Mode=TwoWay}"
                             UpperValue="{Binding AmplitudeUpperValue.Value, Mode=TwoWay}" 
-                            ToolTip="Display filter based on peak height"
+                            ToolTip="基于峰高的显示筛选"
                             HorizontalAlignment="Stretch" VerticalAlignment="Center" 
                             Height="24" Margin="8,0"/>
         </StackPanel>
@@ -79,99 +79,99 @@
                     <Setter Property="Margin" Value="3"/>
                 </Style>
             </StackPanel.Resources>
-            <Label Content="Display filter" Height="24" VerticalAlignment="Top" Margin="8,0" />
+            <Label Content="显示筛选" Height="24" VerticalAlignment="Top" Margin="8,0" />
 
             <UniformGrid Columns="2">
                 <CheckBox Name="CheckBox_PlotIdentifiedOnly" 
-                          Content="Ref. matched"
+                          Content="参考库匹配"
                           d:IsChecked="True"
                           IsChecked="{Binding PeakFilterViewModel.RefMatched}"
                           IsEnabled="{Binding PeakFilterViewModel.EnableRefMatched, Mode=OneTime}"
-                          ToolTip="Display the annotated peaks with reference spectra"/>
+                          ToolTip="显示带参考谱图的已注释峰"/>
 
                 <CheckBox Name="CheckBox_PlotAnnotatedOnly" 
-                          Content="Suggested"
+                          Content="建议注释"
                           d:IsChecked="True"
                           IsChecked="{Binding PeakFilterViewModel.Suggested}"
                           IsEnabled="{Binding PeakFilterViewModel.EnableSuggested, Mode=OneTime}"
-                          ToolTip="Display the annotated peaks without MS/MS spectra"/>
+                          ToolTip="显示无 MS/MS 谱图的已注释峰"/>
 
                 <CheckBox Name="CheckBox_CcsMatchedOnly" 
-                          Content="CCS matched"
+                          Content="CCS 匹配"
                           d:IsEnabled="False"
                           IsChecked="{Binding PeakFilterViewModel.CcsMatched}"
                           IsEnabled="{Binding PeakFilterViewModel.EnableCcsMatched, Mode=OneTime}"
-                          ToolTip="Display annotated peaks with CCS value"/>
+                          ToolTip="显示带 CCS 值的已注释峰"/>
 
                 <CheckBox Name="CheckBox_PlotUnknownOnly" 
-                          Content="Unknown"
+                          Content="未知"
                           IsChecked="{Binding PeakFilterViewModel.Unknown}"
                           IsEnabled="{Binding PeakFilterViewModel.EnableUnknown, Mode=OneTime}"
-                          ToolTip="Display unknown peaks"/>
+                          ToolTip="显示未知峰"/>
 
                 <CheckBox Name="CheckBox_PlotMolcularIonOnly" 
-                          Content="Molecular ion"
+                          Content="分子离子"
                           IsChecked="{Binding PeakFilterViewModel.MolecularIon}"
                           IsEnabled="{Binding PeakFilterViewModel.EnableMolecularIon, Mode=OneTime}"
-                          ToolTip="Display mono isotopic ion [M + 0]"/>
+                          ToolTip="显示单同位素离子 [M+0]"/>
 
                 <CheckBox Name="CheckBox_PlotMsMsOnly" 
-                          Content="MS2 acquired"
+                          Content="已采集 MS2"
                           IsChecked="{Binding PeakFilterViewModel.Ms2Acquired}"
                           IsEnabled="{Binding PeakFilterViewModel.EnableMs2Acquired, Mode=OneTime}"
-                          ToolTip="Display peaks having MS/MS information"/>
+                          ToolTip="显示含 MS/MS 信息的峰"/>
 
                 <CheckBox Name="CheckBox_IsBlankPassed" 
-                          Content="Blank filter"
+                          Content="空白筛选"
                           IsChecked="{Binding PeakFilterViewModel.Blank}"
                           IsEnabled="{Binding PeakFilterViewModel.EnableBlank, Mode=OneTime}"
-                          ToolTip="Display peaks passing blank filter"/>
+                          ToolTip="显示通过空白筛选的峰"/>
 
                 <CheckBox Name="CheckBox_SearchedFragment" 
-                          Content="Unique ions"
+                          Content="特征离子"
                           IsChecked="{Binding PeakFilterViewModel.UniqueIons}"
                           IsEnabled="{Binding PeakFilterViewModel.EnableUniqueIons, Mode=OneTime}"
-                          ToolTip="Display precursor ions having searched fragments"/>
+                          ToolTip="显示包含所搜碎片的母离子"/>
 
             </UniformGrid>
 
             <ToggleButton Template="{StaticResource ExpanderLikeToggleButton}" Margin="4">
                 <StackPanel>
-                    <TextBlock Text="Display MS-CleanR filter"/>
+                    <TextBlock Text="显示 MS-CleanR 筛选"/>
                     <Popup IsOpen="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
                            Placement="Bottom">
                         <Border Background="White" BorderThickness="1">
                             <StackPanel Orientation="Vertical" Grid.Column="1">
 
                                 <CheckBox Name="CheckBox_IsMscleanrBlankPassed"
-                                          Content="Blank"
+                                          Content="空白"
                                           IsChecked="{Binding PeakFilterViewModel.MscleanrBlank}"
                                           IsEnabled="{Binding PeakFilterViewModel.EnableMscleanrBlank, Mode=OneTime}"
-                                          ToolTip="Display peaks passing MS-CleanR blank filter"/>
+                                          ToolTip="显示通过 MS-CleanR 空白筛选的峰"/>
 
                                 <CheckBox Name="CheckBox_IsMscleanrBlankGhostPassed"
-                                          Content="Ghost"
+                                          Content="伪影"
                                           IsChecked="{Binding PeakFilterViewModel.MscleanrBlankGhost}"
                                           IsEnabled="{Binding PeakFilterViewModel.EnableMscleanrBlankGhost, Mode=OneTime}"
-                                          ToolTip="Display peaks passing MS-CleanR blank-ghost filter"/>
+                                          ToolTip="显示通过 MS-CleanR 空白伪影筛选的峰"/>
 
                                 <CheckBox Name="CheckBox_IsMscleanrIncorrectMassPassed"
-                                          Content="Incorrect mass"
+                                          Content="错误质量"
                                           IsChecked="{Binding PeakFilterViewModel.MscleanrIncorrectMass}"
                                           IsEnabled="{Binding PeakFilterViewModel.EnableMscleanrIncorrectMass, Mode=OneTime}"
-                                          ToolTip="Display peaks passing MS-CleanR Incorrect mass filter"/>
+                                          ToolTip="显示通过 MS-CleanR 错误质量筛选的峰"/>
 
                                 <CheckBox Name="CheckBox_IsMscleanrRsdPassed"
                                           Content="RSD"
                                           IsChecked="{Binding PeakFilterViewModel.MscleanrRsd}"
                                           IsEnabled="{Binding PeakFilterViewModel.EnableMscleanrRsd, Mode=OneTime}"
-                                          ToolTip="Display peaks passing MS-CleanR Relative Standard Deviation filter"/>
+                                          ToolTip="显示通过 MS-CleanR 相对标准偏差筛选的峰"/>
 
                                 <CheckBox Name="CheckBox_IsMscleanrRmdPassed"
                                           Content="RMD"
                                           IsChecked="{Binding PeakFilterViewModel.MscleanrRmd}"
                                           IsEnabled="{Binding PeakFilterViewModel.EnableMscleanrRmd, Mode=OneTime}"
-                                          ToolTip="Display peaks passing MS-CleanR Relative Mass Defect filter"/>
+                                          ToolTip="显示通过 MS-CleanR 相对质量亏损筛选的峰"/>
                             </StackPanel>
                         </Border>
                     </Popup>

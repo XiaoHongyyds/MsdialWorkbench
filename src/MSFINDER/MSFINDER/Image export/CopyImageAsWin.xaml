@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:local="clr-namespace:Rfx.Riken.OsakaUniv;assembly=CommonMVVM"
-        Title="Copy image" Height="115" Width="600">
+        Title="复制图像" Height="115" Width="600">
     <i:Interaction.Behaviors>
         <local:ValidationBehavior HasViewError="{Binding HasViewError, Mode=OneWayToSource}" />
     </i:Interaction.Behaviors>
@@ -31,18 +31,18 @@
             <RowDefinition Height="40" />
         </Grid.RowDefinitions>
 
-        <Label Content="Horizontal: " Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,5,5,5" />
+        <Label Content="水平：" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,5,5,5" />
         <TextBox Name="TextBox_HorizontalResolution" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Width="90" Height="24" Margin="80, 0, 0, 0" />
         <Label Content="dpi" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="170,5,5,5" />
 
-        <Label Content="Vertical: " Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="220,5,5,5" />
+        <Label Content="垂直：" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="220,5,5,5" />
         <TextBox Name="TextBox_VerticalResolution" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Width="90" Height="24" Margin="280, 0, 0, 0" />
         <Label Content="dpi" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="370,5,5,5" />
 
-        <Label Content="Format: " Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="430,5,5,5" />
+        <Label Content="格式：" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="430,5,5,5" />
         <ComboBox Name="ComboBox_Format" ItemsSource="{Binding}" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Width="90" Height="24" Margin="490, 0, 0, 0" />
 
-        <Button x:Name="Cancel" Content="Cancel" Click="Click_Cancel" Grid.Row="1" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,5,5" />
-        <Button x:Name="Copy" Content="Export" Click="Finish_Click" Grid.Row="1" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,80,5" />
+        <Button x:Name="Cancel" Content="取消" Click="Click_Cancel" Grid.Row="1" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,5,5" />
+        <Button x:Name="Copy" Content="导出" Click="Finish_Click" Grid.Row="1" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,80,5" />
     </Grid>
 </Window>

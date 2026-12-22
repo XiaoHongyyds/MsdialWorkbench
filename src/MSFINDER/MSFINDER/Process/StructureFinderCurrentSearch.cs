@@ -89,7 +89,7 @@ namespace Rfx.Riken.OsakaUniv
             this.prb.ProgressView.Minimum = 0;
             this.prb.ProgressView.Value = 0;
             this.prb.WindowStartupLocation = System.Windows.WindowStartupLocation.CenterOwner;
-            this.prb.ProgressBar_Label.Content = "Structure finder";
+            this.prb.ProgressBar_Label.Content = "结构解析";
             this.prb.Show();
         }
     }

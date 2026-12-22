@@ -39,23 +39,23 @@
                      Margin="8,0"/>
         </ui:LabeledContent>
 
-        <GroupBox Header="Ionization type" Padding="4" IsEnabled="{Binding IsReadOnly, Converter={StaticResource NegativeConverter}}">
+        <GroupBox Header="电离类型" Padding="4" IsEnabled="{Binding IsReadOnly, Converter={StaticResource NegativeConverter}}">
             <StackPanel>
                 <RadioButton Name="RadioButton_ESI"
-                             Content="Soft ionization (LC/MS, LC/MS/MS, or precursor-oriented GC/MS/MS)"
+                             Content="软电离（LC/MS、LC/MS/MS 或面向母离子的 GC/MS/MS）"
                              d:IsChecked="True"
                              IsChecked="{Binding Ionization.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=ESI, Mode=TwoWay}"
                              Margin="8,0,0,0"
-                             ToolTip="Type 1: When you analyze an ESI type data like LC/MS or LS/MS/MS, select this option."/>
+                             ToolTip="类型 1：分析 ESI 数据（如 LC/MS 或 LC/MS/MS）时请选择此项。"/>
                 <RadioButton Name="RadioButton_EI"
-                             Content="Hard ionization (GC/MS)"
+                             Content="硬电离 (GC/MS)"
                              IsChecked="{Binding Ionization.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=EI, Mode=TwoWay}"
                              Margin="8,8,0,0"
-                             ToolTip="Type 2: When you analyze an EI type data like GC/MS, select this option."/>
+                             ToolTip="类型 2：分析 EI 数据（如 GC/MS）时请选择此项。"/>
             </StackPanel>
         </GroupBox>
 
-        <GroupBox Header="Separation type" Padding="4" IsEnabled="{Binding IsReadOnly, Converter={StaticResource NegativeConverter}}">
+        <GroupBox Header="分离类型" Padding="4" IsEnabled="{Binding IsReadOnly, Converter={StaticResource NegativeConverter}}">
             <Grid IsEnabled="{Binding IsChecked, ElementName=RadioButton_ESI}">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
@@ -68,26 +68,26 @@
                 </Grid.ColumnDefinitions>
 
                 <RadioButton Name="RadioButton_Separation_GCorLC"
-                             Content="Chromatography (GC, LC, CE, or SFC)"
+                             Content="色谱类型（GC、LC、CE 或 SFC）"
                              d:IsChecked="True"
                              IsChecked="{Binding SeparationChromatography.Value, Mode=TwoWay}"
                              Margin="8,0,0,0"
-                             ToolTip="Type 1: When you analyze GC or LC data, please select this option."
+                             ToolTip="类型 1：分析 GC 或 LC 数据时请选择此项。"
                              Grid.Row="0" Grid.Column="0"/>
                 <RadioButton Name="RadioButton_Infusion"
-                             Content="Direct infusion"
+                             Content="直接进样 (DI)"
                              IsChecked="{Binding DirectInfution.Value, Mode=TwoWay}"
                              Margin="8,0,0,0"
-                             ToolTip="Type 3: When you analyze direct infusion data, please select this option"
+                             ToolTip="类型 3：分析直接进样 (DI) 数据时请选择此项。"
                              Grid.Row="0" Grid.Column="1"/>
                 <CheckBox Name="RadioButton_Separation_LCIM"
-                          Content="Ion mobility (now coupled with liquid chromatography or direct infusion)"
+                          Content="离子淌度（联用液相色谱或直接进样）"
                           IsChecked="{Binding SeparationIonMobility.Value, Mode=TwoWay}"
                           Margin="8,8,0,0"
-                          ToolTip="Type 2: When you analyze LC-IM or IM (ion mobility data), please select this option."
+                          ToolTip="类型 2：分析 LC-IM 或 IM（离子淌度）数据时请选择此项。"
                           Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"/>
 
-                <CheckBox Content="Imaging"
+                <CheckBox Content="成像"
                           IsChecked="{Binding Imaging.Value, Mode=TwoWay}"
                           Margin="8,8,0,0"
                           Visibility="Visible"
@@ -106,7 +106,7 @@
             </Grid>
         </GroupBox>
 
-        <GroupBox Header="Collision type"
+        <GroupBox Header="碰撞类型"
                   IsEnabled="{Binding IsReadOnly, Converter={StaticResource NegativeConverter}}">
             <UniformGrid Columns="6" IsEnabled="{Binding IsChecked, ElementName=RadioButton_ESI}">
                 <UniformGrid.Resources>
@@ -136,48 +136,48 @@
             </Grid.ColumnDefinitions>
 
             <GroupBox Name="GroupBox_DataType"
-                      Header="Data type (MS1)"
+                      Header="数据类型 (MS1)"
                       Padding="4"
                       IsEnabled="{Binding IsReadOnly, Converter={StaticResource NegativeConverter}}"
                       Grid.Column="0">
                 <StackPanel>
                     <RadioButton Name="RadioButton_ProfileMode"
-                                 Content="Profile data"
+                                 Content="轮廓数据 (Profile)"
                                  IsChecked="{Binding MS1DataType.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=Profile}"
                                  Margin="8,0,0,0">
                         <ToolTipService.ToolTip>
                             <TextBlock>
-                                Check carefully this option for your own data sets. Usually, as long as you use abf converter, please set this option as follows:<LineBreak />
-                                AB Sciex: Profile<LineBreak />
-                                Agilent LC-QTOF: Centroid<LineBreak />
-                                Bruker LC-QTOF or FT-ICR: Centroid<LineBreak />
-                                Thermo Orbitrap: Profile<LineBreak />
-                                Waters LC-QTOF: Centroid<LineBreak />
-                                mzML: up to your setting in ProteoWizard.<LineBreak />
-                                However, the above setting actually depends on your instrument setting.<LineBreak />
-                                As long as you use the default sets, the above should be fine.<LineBreak />
-                                If not, please set Centroid first by a file, and look at the peak shape if it's like centroid or profile.
+                                请根据您的数据集仔细核对。若使用 ABF 转换器，通常按如下方式设置：<LineBreak />
+                                AB Sciex：轮廓模式 (Profile)<LineBreak />
+                                Agilent LC-QTOF：质心模式 (Centroid)<LineBreak />
+                                Bruker LC-QTOF 或 FT-ICR：质心模式 (Centroid)<LineBreak />
+                                Thermo Orbitrap：轮廓模式 (Profile)<LineBreak />
+                                Waters LC-QTOF：质心模式 (Centroid)<LineBreak />
+                                mzML：取决于 ProteoWizard 的转换设置。<LineBreak />
+                                但实际参数仍应根据您的仪器条件调整。<LineBreak />
+                                只要使用默认参数集，上述设置通常无需改动。<LineBreak />
+                                如果不确定，请先设为 Centroid 并查看单个文件的峰形以判断属于质心还是轮廓模式。
                             </TextBlock>
                         </ToolTipService.ToolTip>
                     </RadioButton>
 
                     <RadioButton Name="RadioButton_CentroidMode"
-                                 Content="Centroid data"
+                                 Content="质心数据 (Centroid)"
                                  IsChecked="{Binding MS1DataType.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=Centroid}"
                                  d:IsChecked="True"
                                  Margin="8,8,0,0">
                         <ToolTipService.ToolTip>
                             <TextBlock>
-                                Check carefully this option for your own data sets. Usually, as long as you use abf converter, please set this option as follows:<LineBreak />
-                                AB Sciex: Profile<LineBreak />
-                                Agilent LC-QTOF: Centroid<LineBreak />
-                                Bruker LC-QTOF or FT-ICR: Centroid<LineBreak />
-                                Thermo Orbitrap: Profile<LineBreak />
-                                Waters LC-QTOF: Centroid<LineBreak />
-                                mzML: up to your setting in ProteoWizard.<LineBreak />
-                                However, the above setting actually depends on your instrument setting.<LineBreak />
-                                As long as you use the default sets, the above should be fine.<LineBreak />
-                                If not, please set Centroid first by a file, and look at the peak shape if it's like centroid or profile.
+                                请根据您的数据集仔细核对。若使用 ABF 转换器，通常按如下方式设置：<LineBreak />
+                                AB Sciex：轮廓模式 (Profile)<LineBreak />
+                                Agilent LC-QTOF：质心模式 (Centroid)<LineBreak />
+                                Bruker LC-QTOF 或 FT-ICR：质心模式 (Centroid)<LineBreak />
+                                Thermo Orbitrap：轮廓模式 (Profile)<LineBreak />
+                                Waters LC-QTOF：质心模式 (Centroid)<LineBreak />
+                                mzML：取决于 ProteoWizard 的转换设置。<LineBreak />
+                                但实际参数仍应根据您的仪器条件调整。<LineBreak />
+                                只要使用默认参数集，上述设置通常无需改动。<LineBreak />
+                                如果不确定，请先设为 Centroid 并查看单个文件的峰形以判断属于质心还是轮廓模式。
                             </TextBlock>
                         </ToolTipService.ToolTip>
                     </RadioButton>
@@ -185,34 +185,34 @@
             </GroupBox>
 
             <GroupBox Name="GroupBox_DataTypeMS2"
-                      Header="Data type (MS/MS)"
+                      Header="数据类型 (MS/MS)"
                       IsEnabled="{Binding Ionization.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=ESI, Mode=TwoWay}"
                       Padding="4"
                       Grid.Column="1">
                 <StackPanel IsEnabled="{Binding IsReadOnly, Converter={StaticResource NegativeConverter}}">
                     <RadioButton Name="RadioButton_ProfileModeMS2"
-                                 Content="Profile data"
+                                 Content="轮廓数据 (Profile)"
                                  IsChecked="{Binding MS2DataType.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=Profile}"
                                  Margin="8,0,0,0">
                         <ToolTipService.ToolTip>
                             <TextBlock>
-                                Basically, select the same mode as the data type of MS1.<LineBreak />
-                                The reason why we separated the mode selections is that we found that Thermo LTQ-Orbitrap often stores the different data types<LineBreak />
-                                in MS1 and MS/MS. Most frequent is that MS1 should be 'profile' mode while MS/MS should be 'centroid' mode.
+                                通常选择与 MS1 数据类型相同的模式。<LineBreak />
+                                之所以分开选择模式，是因为 Thermo LTQ-Orbitrap 常会以不同数据类型存储数据<LineBreak />
+                                （MS1 与 MS/MS），最常见的情况是 MS1 为轮廓模式 (profile) 而 MS/MS 为质心模式 (centroid)。
                             </TextBlock>
                         </ToolTipService.ToolTip>
                     </RadioButton>
 
                     <RadioButton Name="RadioButton_CentroidModeMS2"
-                                 Content="Centroid data"
+                                 Content="质心数据 (Centroid)"
                                  IsChecked="{Binding MS2DataType.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=Centroid}"
                                  d:IsChecked="True"
                                  Margin="8,8,0,0">
                         <ToolTipService.ToolTip>
                             <TextBlock>
-                                Basically, select the same mode as the data type of MS1.<LineBreak />
-                                The reason why we separated the mode selections is that we found that Thermo LTQ-Orbitrap often stores the different data types<LineBreak />
-                                in MS1 and MS/MS. Most frequent is that MS1 should be 'profile' mode while MS/MS should be 'centroid' mode.
+                                通常选择与 MS1 数据类型相同的模式。<LineBreak />
+                                之所以分开选择模式，是因为 Thermo LTQ-Orbitrap 常会以不同数据类型存储数据<LineBreak />
+                                （MS1 与 MS/MS），最常见的情况是 MS1 为轮廓模式 (profile) 而 MS/MS 为质心模式 (centroid)。
                             </TextBlock>
                         </ToolTipService.ToolTip>
                     </RadioButton>
@@ -227,64 +227,64 @@
             </Grid.ColumnDefinitions>
 
             <GroupBox Name="GroupBox_IonMode"
-                      Header="Ion mode"
+                      Header="离子模式"
                       Padding="4"
                       IsEnabled="{Binding IsReadOnly, Converter={StaticResource NegativeConverter}}"
                       Grid.Column="0">
                 <StackPanel>
                     <RadioButton Name="RadioButton_PositiveMode"
-                                 Content="Positive ion mode"
+                                 Content="正离子模式"
                                  IsChecked="{Binding IonMode.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=Positive}"
                                  d:IsChecked="True"
                                  Margin="8,0,0,0"
-                                 ToolTip="Necessary for adduct ion setting"/>
+                                 ToolTip="加合离子设置所需"/>
                     <RadioButton Name="RadioButton_NegativeMode"
-                                 Content="Negative ion mode"
+                                 Content="负离子模式"
                                  IsChecked="{Binding IonMode.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=Negative}"
                                  Margin="8,8,0,0"
-                                 ToolTip="Necessary for adduct ion setting"/>
+                                 ToolTip="加合离子设置所需"/>
                 </StackPanel>
             </GroupBox>
 
             <GroupBox Name="GroupBox_TargetOmics"
-                      Header="Target omics"
+                      Header="目标组学"
                       Padding="4"
                       IsEnabled="{Binding IsReadOnly, Converter={StaticResource NegativeConverter}}"
                       Grid.Column="1">
                 <StackPanel>
                     <RadioButton Name="RadioButton_Metabolomics"
-                                 Content="Metabolomics"
+                                 Content="代谢组学"
                                  IsChecked="{Binding TargetOmics.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=Metabolomics}"
                                  Margin="8,0,0,0">
                         <ToolTipService.ToolTip>
                             <TextBlock>
-                                Identification method is optimized for metabolomics.<LineBreak />
-                                You have to use your own spectral (MSP) library for compound identifications.
+                                该鉴定方法针对代谢组学优化。<LineBreak />
+                                化合物鉴定需使用您自己的质谱 (MSP) 谱库。
                             </TextBlock>
                         </ToolTipService.ToolTip>
                     </RadioButton>
                     <RadioButton Name="RadioButton_Lipidomics"
-                                 Content="Lipidomics"
+                                 Content="脂质组学"
                                  d:IsChecked="True"
                                  IsChecked="{Binding TargetOmics.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=Lipidomics}"
                                  IsEnabled="{Binding Ionization.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=ESI, Mode=TwoWay}"
                                  Margin="8,8,0,0"
-                                 ToolTip="The analysis procedure is optimized for lipidomics."/>
+                                 ToolTip="该分析流程针对脂质组学优化。"/>
                     <RadioButton Name="RadioButton_Proteomics"
-                                 Content="Proteomics"
+                                 Content="蛋白质组学"
                                  IsChecked="{Binding TargetOmics.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=Proteomics}"
                                  IsEnabled="{Binding Ionization.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=ESI, Mode=TwoWay}"
                                  Margin="8,8,0,0"
-                                 ToolTip="The analysis procedure is optimized for proteomics."/>
+                                 ToolTip="该分析流程针对蛋白质组学优化。"/>
                 </StackPanel>
             </GroupBox>
         </Grid>
 
-        <Expander Header="Advanced: add further meta data"
+        <Expander Header="高级：添加更多元数据"
                   d:IsExpanded="True"
                   ExpandDirection="Down">
             <StackPanel>
-                <Label Content="----Optional information for MassBank-, MoNA-, and NIST (MSP) format export----"
+                <Label Content="---- MassBank、MoNA 和 NIST (MSP) 格式导出的可选信息 ----"
                        FontStyle="Italic"
                        HorizontalAlignment="Center"
                        Margin="8,0,0,0" />
@@ -305,16 +305,16 @@
                                 <Setter Property="LabelWidth" Value="104"/>
                             </Style>
                         </StackPanel.Resources>
-                        <ui:LabeledBar Label="Instrument type:">
+                        <ui:LabeledBar Label="仪器类型：">
                             <TextBox Name="TextBox_InstrumentType" 
                                      Text="{Binding InstrumentType.Value, UpdateSourceTrigger=PropertyChanged}"
                                      d:Text="Instrument type"
                                      IsReadOnly="{Binding IsReadOnly}"
-                                     ToolTip="GC-EI-TOF, LC-ESI-QTOF etc. See MassBank definition"/>
+                                     ToolTip="如 GC-EI-TOF、LC-ESI-QTOF 等，参见 MassBank 定义"/>
                         </ui:LabeledBar>
                         <!-- Optional: choosing from MassBank's vocabulary fills the instrument type above. -->
-                        <ui:LabeledBar Label="MassBank style:"
-                                       ToolTip="Optional. Choose the separation, ionization and analyzer to fill the instrument type in the MassBank format (e.g. LC-ESI-QTOF). Option > Project property setting can constrain the project to MassBank format.">
+                        <ui:LabeledBar Label="MassBank 风格："
+                                       ToolTip="可选：选择分离方式、电离方式与分析器以填充 MassBank 格式仪器类型（如 LC-ESI-QTOF）。可在“选项 &gt; 项目属性设置”中启用 MassBank 格式约束。">
                             <Grid DataContext="{Binding InstrumentTypeComposer}"
                                   IsEnabled="{Binding DataContext.IsReadOnly, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource NegativeConverter}}"
                                   Margin="4,0,4,0">
@@ -335,19 +335,19 @@
                                           ItemsSource="{Binding Separations}"
                                           DisplayMemberPath="Label" SelectedValuePath="Value"
                                           SelectedValue="{Binding Separation.Value, Mode=TwoWay}"
-                                          ToolTip="Separation: none, LC, GC or CE"
+                                          ToolTip="分离方式：none、LC、GC 或 CE"
                                           Grid.Column="0"/>
                                 <TextBlock Text="-" VerticalAlignment="Center" Margin="2,0" Grid.Column="1"/>
                                 <ComboBox Name="ComboBox_InstrumentIonisation"
                                           ItemsSource="{Binding Ionisations}"
                                           SelectedItem="{Binding Ionisation.Value, Mode=TwoWay}"
-                                          ToolTip="Ionization, e.g. ESI or EI"
+                                          ToolTip="电离方式，如 ESI 或 EI"
                                           Grid.Column="2"/>
                                 <TextBlock Text="-" VerticalAlignment="Center" Margin="2,0" Grid.Column="3"/>
                                 <ComboBox Name="ComboBox_InstrumentAnalyzer"
                                           ItemsSource="{Binding Analyzers}"
                                           SelectedItem="{Binding Analyzer.Value, Mode=TwoWay}"
-                                          ToolTip="Analyzer, e.g. QTOF or QFT"
+                                          ToolTip="质量分析器，如 QTOF 或 QFT"
                                           Grid.Column="4">
                                     <!-- Each entry is cut to a fixed width, with the whole description in its tooltip. -->
                                     <ComboBox.ItemContainerStyle>
@@ -367,38 +367,38 @@
                                 </ComboBox>
                             </Grid>
                         </ui:LabeledBar>
-                        <ui:LabeledBar Label="Instrument:">
+                        <ui:LabeledBar Label="仪器型号：">
                             <TextBox Name="TextBox_Instrument" 
                                      Text="{Binding Instrument.Value, UpdateSourceTrigger=PropertyChanged}"
                                      d:Text="Instrument"
                                      IsReadOnly="{Binding IsReadOnly}"
-                                     ToolTip="ex. LTQ Orbitrap XL, Thermo Scientfic; HP-1100 HPLC, Agilent"/>
+                                     ToolTip="如 LTQ Orbitrap XL, Thermo Scientific; HP-1100 HPLC, Agilent"/>
                         </ui:LabeledBar>
-                        <ui:LabeledBar Label="Authors:">
+                        <ui:LabeledBar Label="作者：">
                             <TextBox Name="TextBox_Authors" 
                                      Text="{Binding Authors.Value, UpdateSourceTrigger=PropertyChanged}"
                                      d:Text="Author"
                                      IsReadOnly="{Binding IsReadOnly}"
-                                     ToolTip="ex. Hiroshi Tsugawa, Kazutaka Ikeda, and Makoto Arita"/>
+                                     ToolTip="如 Hiroshi Tsugawa, Kazutaka Ikeda, and Makoto Arita"/>
                         </ui:LabeledBar>
-                        <ui:LabeledBar Label="License:">
+                        <ui:LabeledBar Label="许可证：">
                             <TextBox Name="TextBox_License" 
                                      Text="{Binding License.Value, UpdateSourceTrigger=PropertyChanged}"
                                      d:Text="License"
                                      IsReadOnly="{Binding IsReadOnly}"
-                                     ToolTip="ex. CC-BY"/>
+                                     ToolTip="如 CC-BY"/>
                         </ui:LabeledBar>
-                        <ui:LabeledBar Label="Collision energy:">
+                        <ui:LabeledBar Label="碰撞能量：">
                             <TextBox Name="TextBox_CollisionEnergy" 
                                      Text="{Binding CollisionEnergy.Value, UpdateSourceTrigger=PropertyChanged}"
                                      d:Text="Collision energy"
                                      IsReadOnly="{Binding IsReadOnly}"
-                                     ToolTip="ex. 70 eV (in GC-MS), 30 +/-15 V (in MS/MS)"/>
+                                     ToolTip="如 70 eV (GC-MS)、30 ±15 V (MS/MS)"/>
                         </ui:LabeledBar>
                     </StackPanel>
 
                     <DockPanel Grid.Column="1">
-                        <Label Content="Comment:" Margin="8,4,0,0" DockPanel.Dock="Left"/>
+                        <Label Content="备注：" Margin="8,4,0,0" DockPanel.Dock="Left"/>
                         <TextBox Name="TextBox_Comment"
                                  Text="{Binding Path=Comment.Value, UpdateSourceTrigger=PropertyChanged}" 
                                  IsReadOnly="{Binding IsReadOnly}"
@@ -406,7 +406,7 @@
                                  VerticalScrollBarVisibility="Auto"
                                  TextWrapping="WrapWithOverflow" 
                                  Margin="8,4,0,0"
-                                 ToolTip="Add comment."/>
+                                 ToolTip="添加备注。"/>
                     </DockPanel>
                 </Grid>
             </StackPanel>

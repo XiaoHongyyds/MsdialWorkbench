@@ -45,7 +45,7 @@ namespace Rfx.Riken.OsakaUniv {
 
             this.pbw = new ProgressBarWindow();
             this.pbw.Owner = mainWindow;
-            this.pbw.Title = "Generating nodes and edges for molecular network";
+            this.pbw.Title = "正在生成分子网络的节点与边";
             this.pbw.ProgressBar_Label.Content = "0%";
             this.pbw.ProgressView.Minimum = 0;
             this.pbw.ProgressView.Maximum = 100;

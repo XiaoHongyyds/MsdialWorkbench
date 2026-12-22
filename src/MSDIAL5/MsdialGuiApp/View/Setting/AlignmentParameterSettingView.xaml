@@ -24,7 +24,7 @@
                 <CheckBox VerticalContentAlignment="Center"
                           IsChecked="{Binding ShouldRunAlignment.Value}"
                           IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}">
-                    <Label Content="Alignment parameters setting" FontStyle="Italic"/>
+                    <Label Content="峰对齐参数设置" FontStyle="Italic"/>
                 </CheckBox>
             </GroupBox.Header>
             <StackPanel  Margin="16,0">
@@ -38,7 +38,7 @@
                     <TextBox Text="{Binding AlignmentResultFileName.Value}"
                              d:Text="Result file name"
                              IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"
-                             ToolTip="Decide an alignment file name"
+                             ToolTip="指定峰对齐文件名"
                              Style="{StaticResource ResourceKey=ToolTipErrorStyle}"
                              Height="24"
                              VerticalContentAlignment="Center"
@@ -68,7 +68,7 @@
                                 <TextBox Text="{Binding Tolerance.Value}"
                                          d:Text="0.5"
                                          IsReadOnly="{Binding DataContext.IsReadOnly, Mode=OneTime, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                         ToolTip="At least for ODS column, 0.05-0.1 is better."/>
+                                         ToolTip="对于 ODS 色谱柱，建议设置为 0.05-0.1。"/>
                             </ui:LabeledContent>
                         </DataTemplate>
                         <DataTemplate DataType="{x:Type vm:DriftTimeEqualityParameterSettingViewModel}">
@@ -85,7 +85,7 @@
                                 <TextBox Text="{Binding Tolerance.Value}"
                                          d:Text="0.01"
                                          IsReadOnly="{Binding DataContext.IsReadOnly, Mode=OneTime, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                         ToolTip="At least for QTOF, 0.01-0.025 is better."/>
+                                         ToolTip="对于 QTOF 仪器，建议设置为 0.01-0.025。"/>
                             </ui:LabeledContent>
                         </DataTemplate>
                     </ItemsControl.Resources>
@@ -94,7 +94,7 @@
                 <!-- The automatic alignment RT correction (LC-MS only). Its values come from the project
                      and go back into it only when alignment runs; the correction's reference file becomes
                      the alignment reference, as in the Console. -->
-                <Expander Header="Automatic alignment RT correction"
+                <Expander Header="自动对齐 RT 校正"
                           DataContext="{Binding AutomaticRtCorrection}"
                           Visibility="{Binding IsAvailable, Mode=OneTime, Converter={StaticResource BooleanToVisibility}}"
                           IsExpanded="{Binding Execute.Value, Mode=OneTime}"
@@ -117,7 +117,7 @@
                             <CheckBox IsChecked="{Binding Execute.Value}"
                                       IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"
                                       AutomationProperties.AutomationId="CheckBox_ExecuteAutomaticRtCorrection"
-                                      ToolTip="Maps every file's RT onto a reference file's RT for alignment only. Peak lists and annotation stay on each file's measured RT; aligned peaks and spot RTs are on the reference file's RT. The correction's reference file becomes the alignment reference."
+                                      ToolTip="仅在峰对齐阶段将各文件 RT 映射至参考文件 RT。峰列表与注释仍保留各自实测 RT；对齐结果与特征峰 RT 使用参考文件 RT，校正参考文件自动成为对齐参考。"
                                       VerticalContentAlignment="Center"/>
                         </ui:LabeledContent>
 
@@ -126,20 +126,20 @@
                                 <ComboBox ItemsSource="{Binding AnchorModes, Mode=OneTime}"
                                           SelectedItem="{Binding AnchorMode.Value}"
                                           IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"
-                                          ToolTip="Automatic: anchors chosen from the detected peaks. UserOnly: only the library's True rows. Hybrid: the True rows, automatic anchors filling the RT bins they leave empty, and the False rows kept out."
+                                          ToolTip="Automatic：从检测峰自动选取锚点；UserOnly：仅使用谱库中 True 行；Hybrid：使用 True 行并由自动锚点填补空缺 RT 区间，排除 False 行。"
                                           Height="24" VerticalContentAlignment="Center"/>
                             </ui:LabeledContent>
 
                             <ui:LabeledContent PrependLabel="Anchor library:"
                                                IsEnabled="{Binding UsesLibrary.Value}">
                                 <DockPanel>
-                                    <Button Content="Browse..."
+                                    <Button Content="浏览..."
                                             Command="{Binding BrowseAnchorLibraryCommand}"
                                             IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"
                                             DockPanel.Dock="Right" Width="72" Height="24" Margin="4,0,0,0"/>
                                     <TextBox Text="{Binding AnchorLibraryFilePath.Value}"
                                              HorizontalContentAlignment="Left"
-                                             ToolTip="The seven-column anchor library (Name, RT, RT tol., m/z, m/z tol., minimum height, True/False), read strictly. Used in UserOnly and Hybrid mode."/>
+                                             ToolTip="七列锚点库（Name、RT、RT tol.、m/z、m/z tol.、最小峰高、True/False），严格解析，用于 UserOnly 与 Hybrid 模式。"/>
                                 </DockPanel>
                             </ui:LabeledContent>
 
@@ -148,7 +148,7 @@
                                 <ComboBox ItemsSource="{Binding PeakSelectionModes, Mode=OneTime}"
                                           SelectedItem="{Binding AnchorPeakSelectionMode.Value}"
                                           IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"
-                                          ToolTip="How a user anchor's peak is chosen when its m/z and RT window holds more than one peak."
+                                          ToolTip="当用户锚点的 m/z 和 RT 窗口内存在多个峰时如何选择目标峰。"
                                           Height="24" VerticalContentAlignment="Center"/>
                             </ui:LabeledContent>
 
@@ -168,21 +168,21 @@
                                           SelectedItem="{Binding Reference.Value}"
                                           DisplayMemberPath="Label"
                                           IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"
-                                          ToolTip="Automatic lets the correction choose the reference file (in UserOnly and Hybrid: the most user anchors, then the closest to the library RTs)."
+                                          ToolTip="自动模式下由算法选择参考文件（在 UserOnly 与 Hybrid 模式中：优先选择用户锚点最多的文件，其次最接近谱库 RT 的文件）。"
                                           Height="24" VerticalContentAlignment="Center"/>
                             </ui:LabeledContent>
 
                             <ui:LabeledContent PrependLabel="Local support window:" AppendLabel="min">
                                 <TextBox Text="{Binding LocalSupportRtWindow.Value}"
-                                         ToolTip="Half-width in which an anchor's offset is compared with its neighbours'. 0 compares it with the file's median offset only."/>
+                                         ToolTip="用于与邻近锚点比较偏移量的半宽；0 表示仅与该文件中位偏移比较。"/>
                             </ui:LabeledContent>
 
                             <ui:LabeledContent PrependLabel="Minimum anchors:">
                                 <TextBox Text="{Binding MinimumAnchorCount.Value}"
-                                         ToolTip="Anchors the reference file needs. With user anchors, another file is corrected from 2."/>
+                                         ToolTip="参考文件所需的最少锚点数；使用用户锚点时，其他文件至少有 2 个锚点即可校正。"/>
                             </ui:LabeledContent>
 
-                            <Expander Header="Advanced" Margin="0,4,0,0">
+                            <Expander Header="高级" Margin="0,4,0,0">
                                 <StackPanel Margin="16,0">
                                     <ui:LabeledContent PrependLabel="Maximum anchors:">
                                         <TextBox Text="{Binding MaximumAnchorCount.Value}"/>
@@ -230,7 +230,7 @@
             </StackPanel>
         </GroupBox>
 
-        <Expander Header="Advanced"
+        <Expander Header="高级"
                   HorizontalAlignment="Stretch" 
                   VerticalAlignment="Stretch" 
                   ExpandDirection="Down"
@@ -256,7 +256,7 @@
                                 <TextBox Text="{Binding Factor.Value}"
                                          d:Text="1"
                                          IsReadOnly="{Binding DataContext.IsReadOnly, Mode=OneTime, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                         ToolTip="At least for ODS column, 0.5 is good."/>
+                                         ToolTip="对于 ODS 色谱柱，建议设置为 0.5。"/>
                             </ui:LabeledContent>
                         </DataTemplate>
                         <DataTemplate DataType="{x:Type vm:DriftTimeEqualityParameterSettingViewModel}">
@@ -273,7 +273,7 @@
                                 <TextBox Text="{Binding Factor.Value}"
                                          d:Text="1"
                                          IsReadOnly="{Binding DataContext.IsReadOnly, Mode=OneTime, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                         ToolTip="At least for QTOF column, 0.5-0.7 is good."/>
+                                         ToolTip="对于 QTOF 仪器，建议设置为 0.5-0.7。"/>
                             </ui:LabeledContent>
                         </DataTemplate>
                     </ItemsControl.Resources>
@@ -285,7 +285,7 @@
                              Text="{Binding PeakCountFilter.Value}"
                              d:Text="1"
                              IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"
-                             ToolTip="Aligned peaks which are less than this parameter will be removed from the final result."
+                             ToolTip="低于此阈值的对齐峰将从最终结果中移除。"
                              Height="24"
                              VerticalContentAlignment="Center"
                              HorizontalContentAlignment="Right"/>
@@ -298,7 +298,7 @@
                              d:Text="0.5"
                              IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"
                              Style="{StaticResource ResourceKey=ToolTipErrorStyle}" 
-                             ToolTip="Present in at least n% of samples in at least one sample group."
+                             ToolTip="在至少一个样品组中不少于 n% 的样品里检出。"
                              Height="24"
                              VerticalContentAlignment="Center"
                              HorizontalContentAlignment="Right"/>
@@ -322,14 +322,14 @@
                     <ComboBox SelectedValue="{Binding BlankFiltering.Value}"
                               SelectedValuePath="DataContext"
                               IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"
-                              ToolTip="Select the filtering criterion."
+                              ToolTip="选择筛选条件。"
                               HorizontalContentAlignment="Left" HorizontalAlignment="Stretch"
                               Height="24" Margin="0,0,8,0"
                               Grid.Column="0">
                         <ComboBox.ItemsSource>
                             <x:Array Type="ContentControl">
-                                <ContentControl Content="Sample max / blank average: " DataContext="{x:Static enum:BlankFiltering.SampleMaxOverBlankAve}"/>
-                                <ContentControl Content="Sample average / blank average: " DataContext="{x:Static enum:BlankFiltering.SampleAveOverBlankAve}"/>
+                                <ContentControl Content="样品最大值 / 空白均值：" DataContext="{x:Static enum:BlankFiltering.SampleMaxOverBlankAve}"/>
+                                <ContentControl Content="样品均值 / 空白均值：" DataContext="{x:Static enum:BlankFiltering.SampleAveOverBlankAve}"/>
                             </x:Array>
                         </ComboBox.ItemsSource>
                     </ComboBox>
@@ -344,19 +344,19 @@
                              Grid.Column="1">
                         <ToolTipService.ToolTip>
                             <TextBlock>
-                                  1. For instance, if a fold-change of 10 is used: for an average peak height over all samples (or max. value in all samples) of 10,000 
+                                  1. 例如倍数变化设为 10：若某峰在所有样品中的平均峰高（或最大值）为 10,000 
                                 <LineBreak /> 
-                                     and an average peak height in blanks of 500, the fold-change 10,000/500 = 20 means that this feature stays in the data set.
+                                     且空白中的平均峰高为 500，则倍数变化 10,000/500 = 20，该特征峰将被保留。
                                 <LineBreak /> 
-                                  2. Users must specify in File property setting -> File type which files are blanks and actual samples.
+                                  2. 用户必须在“文件属性设置 -&gt; 文件类型”中明确指定哪些文件为空白和实际样品。
                                 <LineBreak /> 
-                                     if more blanks are available, an average value would be used for calculation.
+                                     若有多个空白样品，则取其平均值参与计算。
                                 <LineBreak /> 
-                                  3. If in blanks all values are zero (even after gap filling), 1/10 of minimal peak height over all samples is used.
+                                  3. 若空白中所有值均为 0（即使缺值填充后），则使用所有样品最小峰高的 1/10 作为分母。
                             </TextBlock>
                         </ToolTipService.ToolTip>
                     </TextBox>
-                    <Label Content="fold change" VerticalContentAlignment="Center" Grid.Column="2"/>
+                    <Label Content="倍数变化" VerticalContentAlignment="Center" Grid.Column="2"/>
                 </Grid>
 
                 <ui:LabeledContent PrependLabel="Keep 'reference matched' metabolite features:"
@@ -368,9 +368,9 @@
                               Height="24">
                         <ToolTipService.ToolTip>
                             <TextBlock>
-                                  This would allow the user to retain their, for example, internal standards before removing all features 
+                                  便于用户在删除其余特征前保留特定特征（如内标）。 
                                 <LineBreak /> 
-                                  that are not at least x-fold greater intensity in the samples than in the blanks.
+                                  （样品强度未达到空白均值 x 倍的特征将被移除）。
                             </TextBlock>
                         </ToolTipService.ToolTip>
                     </CheckBox>
@@ -385,9 +385,9 @@
                               Height="24">
                         <ToolTipService.ToolTip>
                             <TextBlock>
-                                  This would allow the user to retain their, for example, internal standards before removing all features 
+                                  便于用户在删除其余特征前保留特定特征（如内标）。 
                                 <LineBreak /> 
-                                  that are not at least x-fold greater intensity in the samples than in the blanks.
+                                  （样品强度未达到空白均值 x 倍的特征将被移除）。
                             </TextBlock>
                         </ToolTipService.ToolTip>
                     </CheckBox>
@@ -402,9 +402,9 @@
                               Height="24">
                         <ToolTipService.ToolTip>
                             <TextBlock>
-                                  All features are kept even if the filtering is applied, but users can check if the feature is satisfied with the blank checking or not.
+                                  应用筛选后仍保留所有特征峰，但可查看各特征是否通过空白检查。
                                 <LineBreak /> 
-                                  Moreover, users can export the alignment result by the filtering options.
+                                  此外，用户可按筛选条件导出峰对齐结果。
                             </TextBlock>
                         </ToolTipService.ToolTip>
                     </CheckBox>
@@ -414,7 +414,7 @@
                     <CheckBox IsChecked="{Binding Path=IsForceInsertForGapFilling.Value}"
                               IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"
                               HorizontalAlignment="Left"
-                              ToolTip="Ad hoc peak area is forcibly detected within +- 5 data points even if there is no local maximum. "
+                              ToolTip="即使无局部极大值，也会在 ±5 个数据点范围内强制积分峰面积。"
                               VerticalContentAlignment="Center"
                               Height="24"/>
                 </ui:LabeledContent>
@@ -423,7 +423,7 @@
                     <CheckBox IsChecked="{Binding Path=UseRefMatchedPeaksOnly.Value}"
                               IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"
                               HorizontalAlignment="Left"
-                              ToolTip="Only peaks matched to a reference spectrum start an aligned spot. Other peaks still join those spots, but a feature matched in no sample gets no spot."
+                              ToolTip="仅匹配到参考谱图的峰才创建对齐特征峰；其他峰仍可并入已有特征峰，但在所有样品中均未匹配的特征不会生成对齐峰。"
                               VerticalContentAlignment="Center"
                               Height="24"/>
                 </ui:LabeledContent>

@@ -74,7 +74,7 @@ namespace CompMs.App.Msdial
             var reportPath = TryWriteReport(report);
 
             System.Diagnostics.Debug.Write(report);
-            MessageBox.Show(BuildDialogMessage(exception, reportPath), "Unexpected exception occured.");
+            MessageBox.Show(BuildDialogMessage(exception, reportPath), "发生意外异常。");
         }
 
         private static string BuildDialogMessage(Exception exception, string? reportPath) {

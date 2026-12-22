@@ -59,7 +59,7 @@ public sealed class DimsProcess {
         container.DataBases.SetDataBaseMapper(container.DataBaseMapper);
 
         var providerFactory = new StandardDataProviderFactory();
-        Console.WriteLine("Start processing..");
+        Console.WriteLine("开始处理...");
         return ExecuteAsync(container, providerFactory, outputFolder, isProjectSaved).Result;
     }
 

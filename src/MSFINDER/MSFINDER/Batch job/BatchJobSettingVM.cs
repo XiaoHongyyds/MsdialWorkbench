@@ -33,7 +33,7 @@ namespace Rfx.Riken.OsakaUniv
             var errorMessage = string.Empty;
             if (!FileStorageUtility.IsLibrariesImported(this.param, 
                 this.mainWindowVM.ExistStructureDB, this.mainWindowVM.MineStructureDB, this.mainWindowVM.UserDefinedStructureDB, out errorMessage)) {
-                MessageBox.Show(errorMessage, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(errorMessage, "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 

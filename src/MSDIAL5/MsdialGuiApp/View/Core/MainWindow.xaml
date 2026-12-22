@@ -75,13 +75,13 @@
                 <Button Command="{Binding ShowAboutCommand}"
                         CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
                         Background="Transparent"
-                        ToolTip="About this program...">
+                        ToolTip="关于本程序...">
                     <Image Source="{StaticResource Version_is}"/>
                 </Button>
                 <Button Command="{Binding GoToLicenceCommand}"
                         CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
                         Background="Transparent"
-                        ToolTip="About this program...">
+                        ToolTip="关于本程序...">
                     <Image Source="{StaticResource Licence_is}"/>
                 </Button>
             </StackPanel>
@@ -105,12 +105,12 @@
                         CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
                         Background="Transparent"
                         AutomationProperties.AutomationId="Button_NewProject"
-                        ToolTip="Start new project.">
+                        ToolTip="新建项目。">
                     <StackPanel Orientation="Horizontal">
                         <Image Source="{StaticResource New_project_is}"
                                VerticalAlignment="Center"
                                Margin="15,0,0,0"/>
-                        <TextBlock Text="New project"
+                        <TextBlock Text="新建项目"
                                    FontSize="20"
                                    VerticalAlignment="Center"
                                    Margin="20,0,0,0"/>
@@ -121,12 +121,12 @@
                         Background="Transparent"
                         Margin="0,50,0,0"
                         AutomationProperties.AutomationId="Button_LoadProject"
-                        ToolTip="Load project">
+                        ToolTip="打开项目">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
                         <Image Source="{StaticResource Open_is}"
                                VerticalAlignment="Center"
                                Margin="25,0,0,0"/>
-                        <TextBlock Text="Load project"
+                        <TextBlock Text="打开项目"
                                    FontSize="20"
                                    VerticalAlignment="Center"
                                    Margin="20,0,0,0"/>
@@ -134,13 +134,13 @@
                 </Button>
                 <Button Command="{Binding EditCurationTagDefaultsCommand}"
                         Height="32" Margin="0,16,0,0" Padding="8,0"
-                        Content="Personal curation tag defaults..."
+                        Content="个人校对标签默认值..."
                         AutomationProperties.AutomationId="Button_EditCurationTagDefaults"/>
             </StackPanel>
 
             <DockPanel Grid.Row="0" Grid.Column="2"
                        Margin="20,8,8,8">
-                <TextBlock Text="Open recent projects" FontSize="20" Margin="0,8"
+                <TextBlock Text="打开最近项目" FontSize="20" Margin="0,8"
                            DockPanel.Dock="Top"/>
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <ItemsControl ItemsSource="{Binding PreviousProjects}"
@@ -174,7 +174,7 @@
                                 </Button.ToolTip>
                                     <Button.ContextMenu>
                                         <ContextMenu>
-                                            <MenuItem Header="Remove from recent projects"
+                                            <MenuItem Header="从最近项目中移除"
                                                       Command="{Binding Data, Source={StaticResource delete}}"
                                                       CommandParameter="{Binding}"/>
                                         </ContextMenu>
@@ -195,7 +195,7 @@
                         Background="Transparent"
                         BorderThickness="0"
                         Height="64"
-                        ToolTip="MS-DIAL tutorial">
+                        ToolTip="MS-DIAL 教程">
                     <Image Source="{StaticResource Tutorial_is}"/>
                 </Button>
 

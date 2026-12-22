@@ -6,7 +6,7 @@
         xmlns:sys="clr-namespace:System;assembly=mscorlib"
         xmlns:hca="clr-namespace:CompMs.App.Msdial.View.Statistics"
         mc:Ignorable="d"
-        Title="HCA result" Height="700" Width="950">
+        Title="HCA 结果" Height="700" Width="950">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="250"/>
@@ -27,14 +27,14 @@
                 <ColumnDefinition Width="5*"/>
             </Grid.ColumnDefinitions>
             <TextBlock
-            Text="Number of data"
+            Text="数据数量"
             VerticalAlignment="Center"
             HorizontalAlignment="Left"
             Margin="10, 20, 10, 10"
             Grid.Row="0" Grid.Column="0"
             Grid.ColumnSpan="2" />
             <TextBlock
-            Text="Metabolite:"
+            Text="代谢物："
             VerticalAlignment="Center"
             HorizontalAlignment="Left"
             Margin="10,0,0,0"
@@ -54,14 +54,14 @@
                 <TextBlock>500</TextBlock>
             </ComboBox>
             <TextBlock
-            Text="Label type"
+            Text="标签类型"
             VerticalAlignment="Center"
             HorizontalAlignment="Left"
             Margin="10, 20, 10, 10"
             Grid.Row="2" Grid.Column="0"
             Grid.ColumnSpan="2" />
             <TextBlock
-            Text="Sample:"
+            Text="样品："
             VerticalAlignment="Center"
             HorizontalAlignment="Left"
             Margin="10,0,0,0"
@@ -73,18 +73,18 @@
                   VerticalAlignment="Center"
                   HorizontalAlignment="Center"
                   Grid.Row="3" Grid.Column="1" >
-                <TextBlock DataContext="FileName">File name</TextBlock>
-                <TextBlock DataContext="ClassName">Class name</TextBlock>
+                <TextBlock DataContext="FileName">文件名</TextBlock>
+                <TextBlock DataContext="ClassName">组别名称</TextBlock>
             </ComboBox>
             <TextBlock
-            Text="Label size"
+            Text="标签大小"
             VerticalAlignment="Center"
             HorizontalAlignment="Left"
             Margin="10, 20, 10, 10"
             Grid.Row="4" Grid.Column="0"
             Grid.ColumnSpan="2" />
             <TextBlock
-            Text="Sample:"
+            Text="样品："
             VerticalAlignment="Center"
             HorizontalAlignment="Left"
             Margin="10,0,0,0"
@@ -106,7 +106,7 @@
                 <sys:Double>32</sys:Double>
             </ComboBox>
             <TextBlock
-            Text="Metabolite:"
+            Text="代谢物："
             VerticalAlignment="Center"
             HorizontalAlignment="Left"
             Margin="10,0,0,0"

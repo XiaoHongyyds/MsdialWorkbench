@@ -58,7 +58,7 @@
 
             <StackPanel Grid.Column="0">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="Num of rows:"/>
+                    <TextBlock Text="行数："/>
                     <TextBlock Text="{Binding PeakSpotsView.Count}"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
@@ -151,7 +151,7 @@
 
             <StackPanel Orientation="Horizontal"
                         Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3">
-                <Button Content="Reset filter"
+                <Button Content="重置筛选"
                         Command="{Binding PeakSpotNavigatorViewModel.ResetFiltersCommand, Mode=OneTime, FallbackValue={x:Static commonmvvm:NeverCommand.Instance}}"
                         VerticalAlignment="Center"
                         HorizontalAlignment="Left"
@@ -191,7 +191,7 @@
                                     Binding="{Binding Path=Scan.ScanID}"
                                     IsReadOnly="True" 
                                     Width="50" />
-                <DataGridTextColumn Header="RT(min)"
+                <DataGridTextColumn Header="RT (min)"
                                     Binding="{Binding Path=Scan.ChromXs.RT.Value, StringFormat=F3}"
                                     IsReadOnly="True"
                                     Width="70" />
@@ -199,11 +199,11 @@
                                     Binding="{Binding Path=Scan.ChromXs.RI.Value, StringFormat=F3}"
                                     IsReadOnly="True"
                                     Width="70" />
-                <DataGridTextColumn Header="Quant mass"
+                <DataGridTextColumn Header="定量离子"
                                     Binding="{Binding Path=QuantifiedChromatogramPeak.PeakFeature.Mass, StringFormat=F0}"
                                     IsReadOnly="True"
                                     Width="70" />
-                <DataGridTextColumn Header="Metabolite name"
+                <DataGridTextColumn Header="代谢物名称"
                                     Binding="{Binding Path=Molecule.Name}"
                                     IsReadOnly="False"
                                     Width="2*" >
@@ -214,26 +214,26 @@
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
 
-                <DataGridTextColumn Header="Comment"
+                <DataGridTextColumn Header="备注"
                                     Binding="{Binding Path=Comment}"
                                     IsReadOnly="False"
                                     Width="2*" />
-                <DataGridTemplateColumn Header="Tag" IsReadOnly="True"
+                <DataGridTemplateColumn Header="标签" IsReadOnly="True"
                                         Width="Auto"
                                         CellTemplate="{StaticResource EditPeakSpotTag}"/>
-                <DataGridTextColumn Header="Height"
+                <DataGridTextColumn Header="峰高"
                                     Binding="{Binding Path=QuantifiedChromatogramPeak.PeakFeature.PeakHeightTop, StringFormat=F3}"
                                     IsReadOnly="True"
                                     Width="70" />
-                <DataGridTextColumn Header="Area"
+                <DataGridTextColumn Header="峰面积"
                                     Binding="{Binding Path=QuantifiedChromatogramPeak.PeakFeature.PeakAreaAboveZero, StringFormat=F3}"
                                     IsReadOnly="True"
                                     Width="70" />
-                <DataGridTextColumn Header="Annotation method"
+                <DataGridTextColumn Header="注释方法"
                                     Binding="{Binding Path=MatchResults.Representative.AnnotatorID}"
                                     IsReadOnly="True"
                                     Width="120"/>
-                <DataGridTextColumn Header="Match score"
+                <DataGridTextColumn Header="匹配得分"
                                     Binding="{Binding Path=MatchResults.Representative.TotalScore, StringFormat=F4}"
                                     IsReadOnly="True"
                                     Width="80" />
@@ -241,7 +241,7 @@
                                     Binding="{Binding Path=QuantifiedChromatogramPeak.PeakShape.SignalToNoise, StringFormat=F1}"
                                     IsReadOnly="True"
                                     Width="70" />
-                <DataGridTemplateColumn Header="Chromatogram"
+                <DataGridTemplateColumn Header="色谱图"
                                         Width="150">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

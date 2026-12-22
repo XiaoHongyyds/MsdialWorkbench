@@ -101,13 +101,13 @@
                     </Style>
                 </StackPanel.Resources>
 
-                <CheckBox Content="Constrain to MassBank format"
+                <CheckBox Content="约束为 MassBank 格式"
                           IsChecked="{Binding ConstrainToMassBankFormat.Value, Mode=TwoWay}"
                           AutomationProperties.AutomationId="CheckBox_ConstrainToMassBankFormat"
-                          ToolTip="Accept only values that make valid MassBank records: the instrument type and the license are chosen from MassBank's lists, authors and instrument are required. MSP, NIST, SDF and mzTab-M exports use the same values."
+                          ToolTip="仅接受可生成合法 MassBank 记录的取值：仪器类型和许可证从 MassBank 列表选择，作者和仪器为必填项。MSP、NIST、SDF 和 mzTab-M 导出共用这些值。"
                           Margin="8,8,4,8"/>
 
-                <ui:LabeledContent PrependLabel="Instrument type:" ToolTip="GC-EI-TOF, LC-ESI-QTOF etc. See MassBank definition">
+                <ui:LabeledContent PrependLabel="Instrument type:" ToolTip="如 GC-EI-TOF、LC-ESI-QTOF 等，参见 MassBank 定义">
                     <Grid>
                         <!-- Free text. While constrained the composer below replaces it and shows its problem. -->
                         <Border Style="{StaticResource ShownWhenFreeText}">
@@ -137,7 +137,7 @@
                                           Grid.Column="0">
                                     <ComboBox.Style>
                                         <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
-                                            <Setter Property="ToolTip" Value="Separation: none, LC, GC or CE"/>
+                                            <Setter Property="ToolTip" Value="分离方式：none、LC、GC 或 CE"/>
                                         </Style>
                                     </ComboBox.Style>
                                 </ComboBox>
@@ -148,7 +148,7 @@
                                           Grid.Column="2">
                                     <ComboBox.Style>
                                         <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
-                                            <Setter Property="ToolTip" Value="Ionization, e.g. ESI or EI"/>
+                                            <Setter Property="ToolTip" Value="电离方式，如 ESI 或 EI"/>
                                         </Style>
                                     </ComboBox.Style>
                                 </ComboBox>
@@ -161,7 +161,7 @@
                                           Grid.Column="4">
                                     <ComboBox.Style>
                                         <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
-                                            <Setter Property="ToolTip" Value="Analyzer, e.g. QTOF or QFT"/>
+                                            <Setter Property="ToolTip" Value="质量分析器，如 QTOF 或 QFT"/>
                                         </Style>
                                     </ComboBox.Style>
                                     <ComboBox.ItemContainerStyle>
@@ -199,13 +199,13 @@
                         </Border>
                     </Grid>
                 </ui:LabeledContent>
-                <ui:LabeledContent PrependLabel="Instrument:" ToolTip="ex. LTQ Orbitrap XL, Thermo Scientfic; HP-1100 HPLC, Agilent">
+                <ui:LabeledContent PrependLabel="Instrument:" ToolTip="如 LTQ Orbitrap XL, Thermo Scientific; HP-1100 HPLC, Agilent">
                     <TextBox Text="{Binding Instrument.Value, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.AutomationId="TextBox_Instrument"/>
                 </ui:LabeledContent>
-                <ui:LabeledContent PrependLabel="Authors:" ToolTip="ex. Hiroshi Tsugawa, Kazutaka Ikeda, and Makoto Arita">
+                <ui:LabeledContent PrependLabel="Authors:" ToolTip="如 Hiroshi Tsugawa, Kazutaka Ikeda, and Makoto Arita">
                     <TextBox Text="{Binding Authors.Value, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.AutomationId="TextBox_Authors"/>
                 </ui:LabeledContent>
-                <ui:LabeledContent PrependLabel="License:" ToolTip="ex. CC BY">
+                <ui:LabeledContent PrependLabel="License:" ToolTip="如 CC BY">
                     <Grid>
                         <Border Style="{StaticResource ShownWhenFreeText}">
                             <TextBox Text="{Binding License.Value, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.AutomationId="TextBox_License"/>
@@ -220,19 +220,19 @@
                     </Grid>
                 </ui:LabeledContent>
 
-                <ui:LabeledContent PrependLabel="CollisionEnergy:" ToolTip="ex. 70 eV (in GC-MS), 30 +/-15 V (in MS/MS)">
+                <ui:LabeledContent PrependLabel="CollisionEnergy:" ToolTip="如 70 eV (GC-MS)、30 ±15 V (MS/MS)">
                     <TextBox Text="{Binding CollisionEnergy.Value, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.AutomationId="TextBox_CollisionEnergy"/>
                 </ui:LabeledContent>
                 <ui:LabeledContent PrependLabel="Contributor ID:"
-                                   ToolTip="The contributor ID MassBank assigned to you (1 to 32 of A-Z, 0-9 and _). It is the second block of every MassBank accession, and the MassBank export starts from it.">
+                                   ToolTip="MassBank 分配的贡献者 ID（1-32 位，仅限 A-Z、0-9 和 _），为每条 MassBank 登录号的第二段。">
                     <TextBox Text="{Binding MassBankContributorId.Value, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.AutomationId="TextBox_MassBankContributorID"/>
                 </ui:LabeledContent>
-                <TextBlock Text="The MassBank contributor ID is assigned by MassBank. Leave it empty until you have one."
+                <TextBlock Text="MassBank 贡献者 ID 由 MassBank 官方分配，暂无可留空。"
                            Foreground="Gray" FontSize="10" TextWrapping="Wrap"
                            Margin="144,0,8,4"/>
             </StackPanel>
 
-            <ui:LabeledContent PrependLabel="Comment:" ToolTip="Add comment."
+            <ui:LabeledContent PrependLabel="Comment:" ToolTip="添加备注。"
                                VerticalAlignment="Stretch" VerticalContentAlignment="Stretch"
                                Margin="4"
                                Grid.Row="1">

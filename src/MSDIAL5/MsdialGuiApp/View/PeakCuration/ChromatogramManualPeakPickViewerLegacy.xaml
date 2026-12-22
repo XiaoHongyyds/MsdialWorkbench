@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:CompMs.App.Msdial.View.PeakCuration"
         mc:Ignorable="d"
-        Title="Chromatogram manual peak picking viewer"
+        Title="色谱图手动选峰查看器"
         Height="800" Width="1074"
         PreviewKeyDown="Window_PreviewKeyDown"
         Closing="Window_Closing">
@@ -56,30 +56,30 @@
                             HorizontalAlignment="Left" 
                             Margin="5,5,5,5">
 
-                    <Label Content="Peak property" FontStyle="Italic" Height="25"/>
-                    <Label Name="Label_ScanTop" Content="Scan number:" Height="25"/>
-                    <Label Name="Label_RtTop" Content="Retention time (min): " Height="25"/>
-                    <Label Name="Label_HeightFromZero" Content="Peak height (from zero)" Height="25"/>
-                    <Label Name="Label_AreaFromZero" Content="Peak area (from zero)" Height="25"/>
-                    <Label Name="Label_SignalToNoise" Content="Signal to noise ratio (S/N)" Height="25"/>
+                    <Label Content="峰属性" FontStyle="Italic" Height="25"/>
+                    <Label Name="Label_ScanTop" Content="扫描号：" Height="25"/>
+                    <Label Name="Label_RtTop" Content="保留时间 (min)：" Height="25"/>
+                    <Label Name="Label_HeightFromZero" Content="峰高（自零线起）" Height="25"/>
+                    <Label Name="Label_AreaFromZero" Content="峰面积（自零线起）" Height="25"/>
+                    <Label Name="Label_SignalToNoise" Content="信噪比 (S/N)" Height="25"/>
 
                     <Label Content="" Height="25"/>
-                    <Label Content="Other properties" FontStyle="Italic" Height="25"/>
+                    <Label Content="其他属性" FontStyle="Italic" Height="25"/>
 
-                    <Label Name="Label_ScanLeft" Content="Scan left:" Height="25"/>
-                    <Label Name="Label_ScanRight" Content="Scan right:" Height="25"/>
+                    <Label Name="Label_ScanLeft" Content="左扫描号：" Height="25"/>
+                    <Label Name="Label_ScanRight" Content="右扫描号：" Height="25"/>
 
-                    <Label Name="Label_RtLeft" Content="RT left:" Height="25"/>
-                    <Label Name="Label_RtRight" Content="RT right: " Height="25"/>
+                    <Label Name="Label_RtLeft" Content="RT 左界：" Height="25"/>
+                    <Label Name="Label_RtRight" Content="RT 右界：" Height="25"/>
 
-                    <Label Name="Label_HeightLeftFromZero" Content="Height left from zero:" Height="25"/>
-                    <Label Name="Label_HeightRightFromZero" Content="Height right from zero:" Height="25"/>
+                    <Label Name="Label_HeightLeftFromZero" Content="左侧零基线高度：" Height="25"/>
+                    <Label Name="Label_HeightRightFromZero" Content="右侧零基线高度：" Height="25"/>
 
-                    <Label Name="Label_HeightFromBaseline" Content="Peak height from baseline: " Height="25"/>
-                    <Label Name="Label_HeightFromParallelBaseline"  Content="Peak height from peak minimum: " Height="25"/>
+                    <Label Name="Label_HeightFromBaseline" Content="峰高（自基线起）：" Height="25"/>
+                    <Label Name="Label_HeightFromParallelBaseline"  Content="峰高（自峰最小值起）：" Height="25"/>
 
-                    <Label Name="Label_AreaFromBaseline" Content="Peak area from baseline" Height="25"/>
-                    <Label Name="Label_AreaFromParallelBaseline" Content="Peak area from peak minimum" Height="25"/>
+                    <Label Name="Label_AreaFromBaseline" Content="峰面积（自基线起）" Height="25"/>
+                    <Label Name="Label_AreaFromParallelBaseline" Content="峰面积（自峰最小值起）" Height="25"/>
 
                 </StackPanel>
 
@@ -163,26 +163,24 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <Label  xml:space="preserve"
-                    Content="Explanation: (1) use left click and hold to change peak edges; (2) right double click to newly generate a detected peak.&#10;
-                    (3)Right click and dragging to determine the peak region; (4)CONTROL+SHIFT+Right double click to delete the peak.&#10;
-                    (5)SHIFT+Right dragging for zoom-in. Keys: ← back, → next, Enter update and next, Esc close." />
+                    Content="操作说明：(1) 按住左键拖动以调整峰边界；(2) 右键双击以新建检测峰。&#10;&#10;                    (3) 右键拖动以框选峰区间；(4) Ctrl+Shift+右键双击删除该峰。&#10;&#10;                    (5) Shift+右键拖动放大。快捷键：← 上一个，→ 下一个，Enter 更新并下一个，Esc 关闭。" />
 
             <StackPanel Grid.Column="1" Orientation="Vertical" VerticalAlignment="Center" Margin="5,0,5,0">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Button Name="Button_Back" Content="◀ Back" Height="30" Width="70" Margin="0,0,5,0"
+                    <Button Name="Button_Back" Content="◀ 返回" Height="30" Width="70" Margin="0,0,5,0"
                             IsEnabled="{Binding CanGoBack}"
-                            ToolTip="Previous sample (←)"
+                            ToolTip="上一样品 (←)"
                             Click="Button_Back_Click"/>
-                    <Button Name="Button_Next" Content="Next ▶" Height="30" Width="70" Margin="0,0,15,0"
+                    <Button Name="Button_Next" Content="下一个 ▶" Height="30" Width="70" Margin="0,0,15,0"
                             IsEnabled="{Binding CanGoNext}"
-                            ToolTip="Next sample (→)"
+                            ToolTip="下一样品 (→)"
                             Click="Button_Next_Click"/>
-                    <Button Name="Button_Update" Content="Update" Height="30" Width="70" Margin="0,0,5,0"
+                    <Button Name="Button_Update" Content="更新" Height="30" Width="70" Margin="0,0,5,0"
                             IsEnabled="{Binding CanUpdate}"
-                            ToolTip="Write this sample's peak and stay (Enter: write and go to the next sample)"
+                            ToolTip="写入当前样品的峰并停留（Enter：写入并切至下一样品）"
                             Click="Button_Update_Click"/>
-                    <Button Name="Button_Close" Content="Close" Height="30" Width="70"
-                            ToolTip="Close; an unsaved change of this sample is discarded (Esc)"
+                    <Button Name="Button_Close" Content="关闭" Height="30" Width="70"
+                            ToolTip="关闭；此样品未保存的修改将被丢弃 (Esc)"
                             Click="Button_Close_Click"/>
                 </StackPanel>
                 <TextBlock Name="TextBlock_Status" HorizontalAlignment="Right" Margin="0,2,0,0" Foreground="DimGray"/>
@@ -213,13 +211,13 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="●" Foreground="OrangeRed" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                       ToolTip="Unsaved change"
+                                       ToolTip="未保存的修改"
                                        Visibility="{Binding HasUnsavedEdit, Converter={StaticResource BooleanToVisibility}}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
                 <DataGridTextColumn Header="#" Width="40" Binding="{Binding Number}"/>
-                <DataGridTemplateColumn Header="Chromatogram" Width="150">
+                <DataGridTemplateColumn Header="色谱图" Width="150">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Image>
@@ -230,9 +228,9 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTextColumn Header="File Name" Width="2*" Binding="{Binding Row.AlignedPeakProperty.FileName}"/>
-                <DataGridTextColumn Header="Class" Width="1*" Binding="{Binding Row.AnalysisClass}"/>
-                <DataGridTextColumn Header="Peak Int." Width="1*" Binding="{Binding Row.AlignedPeakProperty.PeakHeightTop, StringFormat=0}">
+                <DataGridTextColumn Header="文件名" Width="2*" Binding="{Binding Row.AlignedPeakProperty.FileName}"/>
+                <DataGridTextColumn Header="组别" Width="1*" Binding="{Binding Row.AnalysisClass}"/>
+                <DataGridTextColumn Header="峰强" Width="1*" Binding="{Binding Row.AlignedPeakProperty.PeakHeightTop, StringFormat=0}">
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
                             <Setter Property="Background" Value="{Binding Row.BackgroundColInt}"/>
@@ -247,7 +245,7 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Header="Peak Area" Width="1*" Binding="{Binding Row.AlignedPeakProperty.PeakAreaAboveZero, StringFormat=0}">
+                <DataGridTextColumn Header="峰面积" Width="1*" Binding="{Binding Row.AlignedPeakProperty.PeakAreaAboveZero, StringFormat=0}">
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
                             <Setter Property="Background" Value="{Binding Row.BackgroundColArea}"/>

@@ -10,7 +10,7 @@
         xmlns:model="clr-namespace:CompMs.App.Msdial.Model.Statistics"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type={x:Type vm:SimpleScatterPlotViewModel}}"
-        Title="ScatterPlotView" Height="400" Width="400">
+        Title="散点图视图" Height="400" Width="400">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>

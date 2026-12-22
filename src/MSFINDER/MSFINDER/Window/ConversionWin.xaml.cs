@@ -35,17 +35,17 @@ namespace Rfx.Riken.OsakaUniv
             var folderpath = this.TextBox_FolderPath.Text;
 
             if (filepath == null || filepath == string.Empty || folderpath == null || folderpath == string.Empty) {
-                MessageBox.Show("Please set the file path and export folder", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("请设置文件路径和导出文件夹", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
             if (!System.IO.File.Exists(filepath)) {
-                MessageBox.Show("No file at the selected file path", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("所选路径下不存在文件", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
             if (!System.IO.Directory.Exists(folderpath)) {
-                MessageBox.Show("No folder at the selected folder path", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("所选路径下不存在文件夹", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
@@ -63,12 +63,12 @@ namespace Rfx.Riken.OsakaUniv
 
             var ofd = new OpenFileDialog();
             if (this.targetFormat == "mgf") {
-                ofd.Filter = "MGF file(*.mgf)|*.mgf";
-                ofd.Title = "Import an MGF file";
+                ofd.Filter = "MGF 文件 (*.mgf)|*.mgf";
+                ofd.Title = "导入 MGF 文件";
             }
             else {
-                ofd.Filter = "MSP file(*.msp)|*.msp";
-                ofd.Title = "Import an MSP file";
+                ofd.Filter = "MSP 谱库文件 (*.msp)|*.msp";
+                ofd.Title = "导入 MSP 文件";
             }
 
             ofd.RestoreDirectory = true;
@@ -81,7 +81,7 @@ namespace Rfx.Riken.OsakaUniv
         private void Click_BrowseFolderPath(object sender, RoutedEventArgs e) {
             var fbd = new System.Windows.Forms.FolderBrowserDialog();
             fbd.RootFolder = Environment.SpecialFolder.Desktop;
-            fbd.Description = "Choose an export folder.";
+            fbd.Description = "选择导出文件夹。";
             fbd.SelectedPath = System.Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
 
             if (fbd.ShowDialog() == System.Windows.Forms.DialogResult.OK) {

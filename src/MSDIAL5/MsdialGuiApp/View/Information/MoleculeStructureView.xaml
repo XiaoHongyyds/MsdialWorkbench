@@ -14,11 +14,11 @@
     <Grid>
         <Image Source="{Binding Image.Value}"
                HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-        <TextBlock Text="Loading..."
+        <TextBlock Text="正在加载..."
                    FontSize="18" FontFamily="Arial"
                    Visibility="{Binding IsLoading.Value, Converter={StaticResource BooleanToVisibility}}"
                    VerticalAlignment="Center" HorizontalAlignment="Center"/>
-        <TextBlock Text="No available structure."
+        <TextBlock Text="无可用结构。"
                    FontSize="18" FontFamily="Arial"
                    Visibility="{Binding IsFailed.Value, Converter={StaticResource BooleanToVisibility}}"
                    VerticalAlignment="Center" HorizontalAlignment="Center"/>

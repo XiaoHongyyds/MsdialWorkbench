@@ -10,7 +10,7 @@
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type={x:Type local:SampleTableViewerInAlignmentViewModelLegacy}}"
         Closing="Window_Closing"
-        Title="Chromatograms in an aligned spot: double click to modify the peak areas." Height="400" Width="1000">
+        Title="对齐特征峰的色谱图：双击可手动修改峰面积。" Height="400" Width="1000">
     <Grid>
         <Grid Name="Data">
             <DataGrid Name="DataGrid_RawData" ItemsSource="{Binding Source.Value.Rows}" 
@@ -35,16 +35,16 @@
                 </DataGrid.CellStyle>
 
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="File ID" Width="0.8*" Binding="{Binding Path=AlignedPeakProperty.FileID}" IsReadOnly="True" />
-                    <DataGridTextColumn Header="File Name" Width="1*" Binding="{Binding Path=AlignedPeakProperty.FileName}" IsReadOnly="True" />
-                    <DataGridTextColumn Header="Peak ID" Width="0.8*" Binding="{Binding Path=AlignedPeakProperty.PeakID, StringFormat=0}" IsReadOnly="True" />
-                    <DataGridTextColumn Header="Class" Width="1*" Binding="{Binding Path=AnalysisClass}" IsReadOnly="True" />
-                    <DataGridTextColumn Header="Annotation" Width="1.5*" Binding="{Binding Path=AlignedPeakProperty.Name}" IsReadOnly="True" />
-                    <DataGridTextColumn Header="TotalScore" Width="1*" Binding="{Binding Path=AlignedPeakProperty.TotalScore, StringFormat=0.00}" IsReadOnly="True" />
-                    <DataGridTextColumn Header="Mz" Width="0.8*" SortMemberPath="AlignedPeakProperty.Mass" Binding="{mass:MassBinding AlignedPeakProperty.Mass, Format=F3}" IsReadOnly="True" />
-                    <DataGridTextColumn Header="Rt" Width="0.8*" Binding="{Binding Path=AlignedPeakProperty.ChromXsTop.RT.Value, StringFormat=0.00}" IsReadOnly="True" />
+                    <DataGridTextColumn Header="文件 ID" Width="0.8*" Binding="{Binding Path=AlignedPeakProperty.FileID}" IsReadOnly="True" />
+                    <DataGridTextColumn Header="文件名" Width="1*" Binding="{Binding Path=AlignedPeakProperty.FileName}" IsReadOnly="True" />
+                    <DataGridTextColumn Header="峰 ID" Width="0.8*" Binding="{Binding Path=AlignedPeakProperty.PeakID, StringFormat=0}" IsReadOnly="True" />
+                    <DataGridTextColumn Header="组别" Width="1*" Binding="{Binding Path=AnalysisClass}" IsReadOnly="True" />
+                    <DataGridTextColumn Header="注释" Width="1.5*" Binding="{Binding Path=AlignedPeakProperty.Name}" IsReadOnly="True" />
+                    <DataGridTextColumn Header="总分" Width="1*" Binding="{Binding Path=AlignedPeakProperty.TotalScore, StringFormat=0.00}" IsReadOnly="True" />
+                    <DataGridTextColumn Header="m/z" Width="0.8*" SortMemberPath="AlignedPeakProperty.Mass" Binding="{mass:MassBinding AlignedPeakProperty.Mass, Format=F3}" IsReadOnly="True" />
+                    <DataGridTextColumn Header="RT" Width="0.8*" Binding="{Binding Path=AlignedPeakProperty.ChromXsTop.RT.Value, StringFormat=0.00}" IsReadOnly="True" />
                     <DataGridTextColumn Header="S/N" Width="0.8*" Binding="{Binding Path=AlignedPeakProperty.SignalToNoise, StringFormat=0.0}" IsReadOnly="True" />
-                    <DataGridTextColumn Header="Peak Int." Width="1*" Binding="{Binding Path=AlignedPeakProperty.PeakHeightTop, StringFormat=0}"  IsReadOnly="True" >
+                    <DataGridTextColumn Header="峰强" Width="1*" Binding="{Binding Path=AlignedPeakProperty.PeakHeightTop, StringFormat=0}"  IsReadOnly="True" >
                         <DataGridTextColumn.CellStyle>
                             <Style TargetType="{x:Type DataGridCell}">
                                 <Setter Property="Background" Value="{Binding BackgroundColInt}"/>
@@ -58,7 +58,7 @@
                             </Style>
                         </DataGridTextColumn.CellStyle>
                     </DataGridTextColumn>
-                    <DataGridTextColumn Header="Peak Area" Width="1*" Binding="{Binding Path=AlignedPeakProperty.PeakAreaAboveZero, StringFormat=0}" IsReadOnly="True" >
+                    <DataGridTextColumn Header="峰面积" Width="1*" Binding="{Binding Path=AlignedPeakProperty.PeakAreaAboveZero, StringFormat=0}" IsReadOnly="True" >
                         <DataGridTextColumn.CellStyle>
                             <Style TargetType="{x:Type DataGridCell}">
                                 <Setter Property="Background" Value="{Binding BackgroundColArea}"/>
@@ -72,7 +72,7 @@
                             </Style>
                         </DataGridTextColumn.CellStyle>
                     </DataGridTextColumn>
-                    <DataGridTemplateColumn Header="Chromatogram" Width="150">
+                    <DataGridTemplateColumn Header="色谱图" Width="150">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <Image>
@@ -99,7 +99,7 @@
                     </Style.Triggers>
                 </Style>
             </StackPanel.Style>
-            <TextBlock Text="Loading" HorizontalAlignment="Center" FontSize="16"/>
+            <TextBlock Text="正在加载" HorizontalAlignment="Center" FontSize="16"/>
             <ProgressBar IsIndeterminate="True" Height="16" Width="80"/>
         </StackPanel>
     </Grid>

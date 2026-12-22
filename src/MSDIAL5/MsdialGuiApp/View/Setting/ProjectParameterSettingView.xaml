@@ -29,10 +29,10 @@
                         Executed="Open_Executed"
                         CanExecute="Open_CanExecute"/>
     </UserControl.CommandBindings>
-    <GroupBox Header="Start up new project"
+    <GroupBox Header="新建项目"
               Padding="8">
         <StackPanel>
-            <ui:LabeledBar Label="Project title:"
+            <ui:LabeledBar Label="项目标题："
                            LabelWidth="96"
                            IsTabStop="False">
                 <ui:LabeledBar.ToolTip>
@@ -46,7 +46,7 @@
                          TabIndex="0"/>
             </ui:LabeledBar>
 
-            <ui:ExecutableBar Label="Project file path:"
+            <ui:ExecutableBar Label="项目文件路径："
                               LabelWidth="96"
                               ButtonContent="Browse"
                               ButtonWidth="72"

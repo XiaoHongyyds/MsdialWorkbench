@@ -64,7 +64,7 @@ namespace Rfx.Riken.OsakaUniv
         {
             System.Windows.Forms.FolderBrowserDialog fbd = new System.Windows.Forms.FolderBrowserDialog();
             fbd.RootFolder = Environment.SpecialFolder.Desktop;
-            fbd.Description = "Choose a project folder.";
+            fbd.Description = "选择项目文件夹。";
             fbd.SelectedPath = System.Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
 
             if (fbd.ShowDialog() == System.Windows.Forms.DialogResult.OK)
@@ -142,7 +142,7 @@ namespace Rfx.Riken.OsakaUniv
 
             if (this.mainWindowVM.AnalysisFiles == null || this.mainWindowVM.AnalysisFiles.Count == 0)
             {
-                MessageBox.Show("Please import your data files.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("请先导入数据文件。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 return false;
             }
             return true;
@@ -323,7 +323,7 @@ namespace Rfx.Riken.OsakaUniv
                 Owner = mainWindow,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner
             };
-            shortMessageWin.Label_MessageTitle.Content = "Preparing the viewer..";
+            shortMessageWin.Label_MessageTitle.Content = "正在准备查看器...";
             shortMessageWin.Show();
 
             var window = new SubstructureViewer(this.mainWindowVM.RawDataVM.RawData, 
@@ -373,7 +373,7 @@ namespace Rfx.Riken.OsakaUniv
             if (!checkFileImport()) return;
 
             var sfd = new SaveFileDialog();
-            sfd.Filter = "MSP file(.msp)|*.msp|All Files (*.*)|*.*";
+            sfd.Filter = "MSP 谱库文件 (.msp)|*.msp|所有文件 (*.*)|*.*";
 
             if (sfd.ShowDialog() == true)
             {
@@ -396,7 +396,7 @@ namespace Rfx.Riken.OsakaUniv
         private void menuItem_Test_Click(object sender, RoutedEventArgs e)
         {
             var sfd = new SaveFileDialog();
-            sfd.Filter = "TEXT file(.txt)|*.txt|All Files (*.*)|*.*";
+            sfd.Filter = "文本文件 (.txt)|*.txt|所有文件 (*.*)|*.*";
 
             if (sfd.ShowDialog() == true) {
                 var filePath = sfd.FileName;
@@ -434,7 +434,7 @@ namespace Rfx.Riken.OsakaUniv
 
         private void menuItem_FseaResult_Click(object sender, RoutedEventArgs e) {
             var sfd = new SaveFileDialog();
-            sfd.Filter = "TEXT file(.txt)|*.txt|All Files (*.*)|*.*";
+            sfd.Filter = "文本文件 (.txt)|*.txt|所有文件 (*.*)|*.*";
 
             //if (sfd.ShowDialog() == true) {
             //    var filePath = sfd.FileName;
@@ -476,7 +476,7 @@ namespace Rfx.Riken.OsakaUniv
 
         private void menuItem_ScoreExport_Click(object sender, RoutedEventArgs e) {
             var sfd = new SaveFileDialog();
-            sfd.Filter = "TEXT file(.txt)|*.txt|All Files (*.*)|*.*";
+            sfd.Filter = "文本文件 (.txt)|*.txt|所有文件 (*.*)|*.*";
 
             if (sfd.ShowDialog() == true) {
                 var filePath = sfd.FileName;
@@ -488,7 +488,7 @@ namespace Rfx.Riken.OsakaUniv
         {
             System.Windows.Forms.FolderBrowserDialog fbd = new System.Windows.Forms.FolderBrowserDialog();
             fbd.RootFolder = Environment.SpecialFolder.Desktop;
-            fbd.Description = "Choose a project folder.";
+            fbd.Description = "选择项目文件夹。";
             fbd.SelectedPath = System.Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
 
             if (fbd.ShowDialog() == System.Windows.Forms.DialogResult.OK)
@@ -582,7 +582,7 @@ namespace Rfx.Riken.OsakaUniv
 
         private void menuItem_ExportMsFinderSpecificField_Click(object sender, RoutedEventArgs e) {
             var sfd = new SaveFileDialog();
-            sfd.Filter = "TEXT file(.txt)|*.txt|All Files (*.*)|*.*";
+            sfd.Filter = "文本文件 (.txt)|*.txt|所有文件 (*.*)|*.*";
 
             if (sfd.ShowDialog() == true) {
                 var filePath = sfd.FileName;
@@ -593,7 +593,7 @@ namespace Rfx.Riken.OsakaUniv
         private void menuItem_VariableTest_Click(object sender, RoutedEventArgs e)
         {
             var sfd = new SaveFileDialog();
-            sfd.Filter = "TEXT file(.txt)|*.txt|All Files (*.*)|*.*";
+            sfd.Filter = "文本文件 (.txt)|*.txt|所有文件 (*.*)|*.*";
 
             if (sfd.ShowDialog() == true)
             {
@@ -605,7 +605,7 @@ namespace Rfx.Riken.OsakaUniv
         private void menuItem_PeakAssignmentTest_Click(object sender, RoutedEventArgs e)
         {
             var sfd = new SaveFileDialog();
-            sfd.Filter = "TEXT file(.txt)|*.txt|All Files (*.*)|*.*";
+            sfd.Filter = "文本文件 (.txt)|*.txt|所有文件 (*.*)|*.*";
 
             if (sfd.ShowDialog() == true)
             {
@@ -617,7 +617,7 @@ namespace Rfx.Riken.OsakaUniv
         private void menuItem_TopFiveFormulaCheck_Click(object sender, RoutedEventArgs e)
         {
             var sfd = new SaveFileDialog();
-            sfd.Filter = "TEXT file(.txt)|*.txt|All Files (*.*)|*.*";
+            sfd.Filter = "文本文件 (.txt)|*.txt|所有文件 (*.*)|*.*";
 
             if (sfd.ShowDialog() == true)
             {
@@ -629,7 +629,7 @@ namespace Rfx.Riken.OsakaUniv
         private void menuItem_AllStructureCandidateGenerateCheck_Click(object sender, RoutedEventArgs e)
         {
             var sfd = new SaveFileDialog();
-            sfd.Filter = "TEXT file(.txt)|*.txt|All Files (*.*)|*.*";
+            sfd.Filter = "文本文件 (.txt)|*.txt|所有文件 (*.*)|*.*";
 
             if (sfd.ShowDialog() == true) {
                 var filePath = sfd.FileName;
@@ -666,7 +666,7 @@ namespace Rfx.Riken.OsakaUniv
 
             if (!checkFileImport()) return;
             if (this.mainWindowVM.DataStorageBean.AnalysisParameter.IsTmsMeoxDerivative) {
-                MessageBox.Show("This function is now available for MS/MS spectra", "Message", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("该功能目前仅适用于 MS/MS 谱图", "消息", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
@@ -686,7 +686,7 @@ namespace Rfx.Riken.OsakaUniv
         private void menuItem_MolecularNetworkExport_Click(object sender, RoutedEventArgs e) {
             if (!checkFileImport()) return;
             if (this.mainWindowVM.DataStorageBean.AnalysisParameter.IsTmsMeoxDerivative) {
-                MessageBox.Show("This function is now available for MS/MS spectra", "Message", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("该功能目前仅适用于 MS/MS 谱图", "消息", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 

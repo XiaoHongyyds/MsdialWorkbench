@@ -7,7 +7,7 @@
         xmlns:viewmodel="clr-namespace:CompMs.App.Msdial.ViewModel.Setting"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type={x:Type viewmodel:MassqlSettingViewModel}}"
-        Title="MassQL search window" Height="200" Width="800">
+        Title="MassQL 检索窗口" Height="200" Width="800">
     <StackPanel Orientation="Vertical">
         <TextBox x:Name="Massql_input"
                      Height="100"
@@ -40,11 +40,11 @@
                     </Style>
                 </StackPanel.Resources>
                 <Button x:Name="Button_Send_MassQL"
-                        Content="Search by MassQL"
+                        Content="MassQL 检索"
                         Command="{Binding MassqlSearchCommand}"
                         Height="25" Width="140"
                         />
-                <Button Content="Cancel" Command="Close"
+                <Button Content="取消" Command="Close"
                         Margin="8,0,0,0"/>
             </StackPanel>
         </StackPanel>

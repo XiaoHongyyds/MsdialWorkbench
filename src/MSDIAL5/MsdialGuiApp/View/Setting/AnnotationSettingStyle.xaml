@@ -64,13 +64,13 @@
             </ui:LabeledContent>
             <HeaderedContentControl Margin="8">
                 <HeaderedContentControl.Header>
-                    <TextBlock Text="IMPORTANT NOTICE:" FontWeight="Bold" Foreground="Red"/>
+                    <TextBlock Text="重要提示：" FontWeight="Bold" Foreground="Red"/>
                 </HeaderedContentControl.Header>
                 <TextBlock FontSize="11" TextWrapping="WrapWithOverflow">
-                    The definition of cutoff values for dot product, weighted dot product, and reverse dot product has been changed from version 5.5.250625.<LineBreak/>
-                    While the previous value was the squared value of dot product, we use the native dot product values from this version or later.<LineBreak/>
-                    To obtain the equivalent thresholds, put the square root values of the previously used cutoff values in your project.<LineBreak/>
-                    This change also affects the total score value in the MS-DIAL output.
+                    自 5.5.250625 版本起，点积、加权点积和反向点积阈值的定义已变更。<LineBreak/>
+                    旧版使用点积平方值，自本版本起改用原始点积值。<LineBreak/>
+                    如需获得等效阈值，请填写旧版阈值对应的平方根。<LineBreak/>
+                    此变更同时影响 MS-DIAL 输出中的总分。
                 </TextBlock>
             </HeaderedContentControl>
             <ui:LabeledContent PrependLabel="Matched spectrum percentage:"
@@ -141,12 +141,12 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <TextBlock Text="Database path:" VerticalAlignment="Center" Grid.Column="0"/>
+                <TextBlock Text="数据库路径：" VerticalAlignment="Center" Grid.Column="0"/>
                 <TextBox Text="{Binding DataBasePath.Value, UpdateSourceTrigger=PropertyChanged}"
                          AutomationProperties.AutomationId="TextBox_DataBasePath"
                          HorizontalContentAlignment="Left"
                          Margin="8" Grid.Column="1"/>
-                <Button Content="Browse"
+                <Button Content="浏览"
                         Command="{Binding BrowseCommand, Mode=OneTime}"
                         Width="64" Height="24" Grid.Column="2"/>
             </Grid>
@@ -155,13 +155,13 @@
                          HorizontalContentAlignment="Left"/>
             </ui:LabeledContent>
             <ui:LabeledContent PrependLabel="Lipid database:" Visibility="{Binding IsLipidDataBase.Value, Converter={StaticResource BooleanToVisibility}}">
-                <Button Content="Configure lipid class"
+                <Button Content="配置脂质类别"
                         Command="{Binding LipidDBSetCommand, Mode=OneTime}"
                         HorizontalAlignment="Left"
                         VerticalAlignment="Center"
                         Width="128"/>
             </ui:LabeledContent>
-            <GroupBox Header="Peptide database setting"
+            <GroupBox Header="肽段数据库设置"
                       BorderThickness="0"
                       Visibility="{Binding IsProteomicsDataBase.Value, Converter={StaticResource BooleanToVisibility}}">
                 <StackPanel>
@@ -203,8 +203,8 @@
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Enzyme setting:" VerticalAlignment="Center" Grid.Column="0"/>
-                        <Button Content="Browse"
+                        <TextBlock Text="蛋白酶设置：" VerticalAlignment="Center" Grid.Column="0"/>
+                        <Button Content="浏览"
                                 Command="{Binding EnzymeSetCommand, Mode=OneTime}"
                                 Width="64" Height="24" Grid.Column="1" Margin="5,5,0,0"/>
                         <!--<ItemsControl ItemsSource="{Binding Enzymes, Mode=OneWay}" DisplayMemberPath="Title" VerticalAlignment="Center" Grid.Column="2"/>-->
@@ -218,8 +218,8 @@
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Modification setting:" VerticalAlignment="Center" Grid.Column="0"/>
-                        <Button Content="Browse"
+                        <TextBlock Text="修饰设置：" VerticalAlignment="Center" Grid.Column="0"/>
+                        <Button Content="浏览"
                                 Command="{Binding ModificationSetCommand, Mode=OneTime}"
                                 Width="64" Height="24" Grid.Column="1" Margin="5,5,0,0"/>
                         <!--<GroupBox Header="Fixed:" BorderThickness="0" VerticalAlignment="Center" Grid.Column="2">
@@ -260,10 +260,10 @@
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="Database path:" VerticalAlignment="Center" Grid.Column="0"/>
+                            <TextBlock Text="数据库路径：" VerticalAlignment="Center" Grid.Column="0"/>
                             <TextBox Text="{Binding DataBasePath.Value}"
                                      Margin="8" Grid.Column="1"/>
-                            <Button Content="Browse"
+                            <Button Content="浏览"
                                     Width="64" Height="24" Grid.Column="2"/>
                         </Grid>
                         <ui:LabeledContent PrependLabel="Database name">
@@ -271,20 +271,20 @@
                         </ui:LabeledContent>
                     </StackPanel>
 
-                    <TextBlock Text="Mass tolerance"/>
+                    <TextBlock Text="质量容差"/>
                     <ContentControl Content="{Binding ParameterVM}"
                                     ContentTemplate="{StaticResource MassToleranceSetting}"
                                     Margin="8"/>
                 </StackPanel>
 
-                <Expander Header="MS2 spectrum cut off" Margin="0,8"
+                <Expander Header="MS2 谱图阈值" Margin="0,8"
                           Grid.Row="1">
                     <ContentControl Content="{Binding ParameterVM}"
                                     ContentTemplate="{StaticResource ResourceKey=Ms2Setting}"
                                     Margin="8"/>
                 </Expander>
 
-                <Expander Header="Annotation cut off" Margin="0,8"
+                <Expander Header="注释阈值" Margin="0,8"
                           Grid.Row="2">
                     <ContentControl Content="{Binding ParameterVM}"
                                     ContentTemplate="{StaticResource ResourceKey=Ms2ScoreCutOffSetting}"
@@ -298,10 +298,10 @@
                   x:Key="MassAnnotatorSetting">
         <ScrollViewer>
             <StackPanel>
-                <TextBlock Text="Mass tolerance"/>
+                <TextBlock Text="质量容差"/>
                 <ContentControl Content="{Binding ParameterViewModel.Value}"
                                 ContentTemplate="{StaticResource MassToleranceSetting}"/>
-                <TextBlock Text="MS2 spectrum cut off"/>
+                <TextBlock Text="MS2 谱图阈值"/>
                 <ContentControl Content="{Binding ParameterViewModel.Value}"
                                 ContentTemplate="{StaticResource Ms2Setting}"/>
             </StackPanel>

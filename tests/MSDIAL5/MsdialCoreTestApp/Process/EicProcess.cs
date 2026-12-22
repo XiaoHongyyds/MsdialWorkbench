@@ -1,4 +1,4 @@
-using CompMs.Common.Components;
+﻿using CompMs.Common.Components;
 using CompMs.Common.DataObj;
 using CompMs.Common.Enum;
 using CompMs.Common.Extension;
@@ -48,7 +48,7 @@ namespace CompMs.App.MsdialConsole.Process
         private int RunRaw(FileInfo inputFile, FileInfo outputFile, IReadOnlyList<TargetQuery> targets, AcquisitionType acquisitionType) {
             var spectra = LoadMeasurement(inputFile.FullName);
             if (spectra.Count == 0) {
-                Console.Error.WriteLine("No raw spectra were found.");
+                Console.Error.WriteLine("未找到原始质谱图。");
                 return -1;
             }
 
@@ -66,7 +66,7 @@ namespace CompMs.App.MsdialConsole.Process
             var project = LoadProject(inputFile.FullName);
             var files = project.AnalysisFiles.Where(file => file.AnalysisFileIncluded).ToList();
             if (files.Count == 0) {
-                Console.Error.WriteLine("No included analysis files were found in the project.");
+                Console.Error.WriteLine("项目中未找到已包含的分析文件。");
                 return -1;
             }
 
@@ -356,8 +356,8 @@ namespace CompMs.App.MsdialConsole.Process
         }
 
         private static int ArgsError() {
-            Console.Error.WriteLine("MsdialConsoleApp.exe eic raw -i <input file> -o <output csv> -target <mz> <tolerance> [-target <mz> <tolerance> ...] [-acquisitiontype DDA|DIA]");
-            Console.Error.WriteLine("MsdialConsoleApp.exe eic project -i <project file> -o <output file> [-format csv|json]");
+            Console.Error.WriteLine("MSDIALCUI eic raw -i <input file> -o <output csv> -target <mz> <tolerance> [-target <mz> <tolerance> ...] [-acquisitiontype DDA|DIA]");
+            Console.Error.WriteLine("MSDIALCUI eic project -i <project file> -o <output file> [-format csv|json]");
             return -1;
         }
 

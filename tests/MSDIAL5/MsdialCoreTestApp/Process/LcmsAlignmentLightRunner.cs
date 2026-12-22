@@ -1,4 +1,4 @@
-using CompMs.Common.Components;
+﻿using CompMs.Common.Components;
 using CompMs.Common.DataObj;
 using CompMs.Common.DataObj.Result;
 using CompMs.Common.Enum;
@@ -76,7 +76,7 @@ internal sealed class LcmsAlignmentLightRunner {
             .GroupBy(className => className)
             .ToDictionary(group => group.Key, group => group.Count());
 
-        Console.WriteLine("Alignment light mode: detected-peak pass started.");
+        Console.WriteLine("轻量峰对齐模式：已开始检测峰阶段。");
         var reporter = ReportProgress.FromLength(_progress, 20.0, 20.0);
         var counter = 0;
         var matchedSpotIdsByFileId = analysisFiles.ToDictionary(file => file.AnalysisFileId, _ => new HashSet<int>());
@@ -99,7 +99,7 @@ internal sealed class LcmsAlignmentLightRunner {
             .ToList();
 
         Console.WriteLine($"Alignment light mode: {kept.Count} alignment spots retained from {accumulators.Count} master spots.");
-        Console.WriteLine("Alignment light mode: gap-fill pass started.");
+        Console.WriteLine("轻量峰对齐模式：已开始缺值填充阶段。");
         var gapFiller = new LcmsGapFiller(_parameter, _alignmentRtCorrection);
         reporter = ReportProgress.FromLength(_progress, 40.0, 40.0);
         counter = 0;

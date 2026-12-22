@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:util="clr-namespace:CompMs.App.Msdial.Utility"
         xmlns:props="clr-namespace:CompMs.App.Msdial.Properties"
-        Title="About MS-DIAL" Height="420" Width="300">
+        Title="关于 MS-DIAL" Height="420" Width="300">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="200" />
@@ -16,11 +16,11 @@
             <Label DataContext="{x:Static util:GlobalResources.Instance}" Content="{Binding Version}"/>
             <Label DataContext="{x:Static util:GlobalResources.Instance}" Content="{Binding LatestUpdate}" ContentStringFormat="Latest update: {0}"/>
             <Label Content="{x:Static props:Resources.CONTACT_EMAIL}" ContentStringFormat="Contact: {0}"/>
-            <Label Content="Current developer: Hiroshi Tsugawa (TUAT)"/>
-            <Label Content="Current developer: Yuki Matsuzawa (TUAT)"/>
-            <Label Content="Current developer: Kozo Nishida (TUAT)"/>
-            <Label Content="Current developer: Mikiko Takahashi (RIKEN)"/>
-            <Label Content="Contributor: Haruki Uchino (Keio Univ.)"/>
+            <Label Content="现任开发者：Hiroshi Tsugawa（东京农工大学）"/>
+            <Label Content="现任开发者：Yuki Matsuzawa（东京农工大学）"/>
+            <Label Content="现任开发者：Kozo Nishida（东京农工大学）"/>
+            <Label Content="现任开发者：Mikiko Takahashi（理化学研究所）"/>
+            <Label Content="贡献者：Haruki Uchino（庆应义塾大学）"/>
         </StackPanel> 
     </Grid>
 </Window>

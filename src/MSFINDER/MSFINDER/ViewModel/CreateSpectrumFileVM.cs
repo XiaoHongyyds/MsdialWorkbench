@@ -43,7 +43,7 @@ namespace Rfx.Riken.OsakaUniv
         {
             if (!System.IO.Directory.Exists(this.folderPath))
             {
-                MessageBox.Show("This program cannot find the directry. Please check your folder path again.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("找不到该目录，请重新检查文件夹路径。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 

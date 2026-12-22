@@ -33,7 +33,7 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
 
         public int Run(string input, string methodFile) {
 
-            Console.WriteLine("Loading library files..");
+            Console.WriteLine("正在加载谱库与数据库文件...");
 
             var utility = new PredictProcess();
 
@@ -44,7 +44,7 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
                 this.queryFiles = FileStorageUtility.GetAnalysisFileBeanCollection(input);
 
             if (this.queryFiles == null || this.queryFiles.Count == 0) {
-                Console.WriteLine("The program cannot find any query file in your input folder.");
+                Console.WriteLine("输入文件夹中未找到任何查询文件。");
                 return -1;
             }
             this.param = MsFinderIniParcer.Read(methodFile);
@@ -55,40 +55,40 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
             workSpacePreparation();
             #region error messages
             if (this.adductPositiveResources == null) {
-                Console.WriteLine("Adduct positive resource is missing.");
+                Console.WriteLine("缺少正离子加合离子资源文件。");
                 return -1;
             }
             if (this.adductNegativeResources == null) {
-                Console.WriteLine("Adduct negative resource is missing.");
+                Console.WriteLine("缺少负离子加合离子资源文件。");
                 return -1;
             }
             if (this.productIonDB == null) {
-                Console.WriteLine("Product ion DB is missing.");
+                Console.WriteLine("缺少碎片离子数据库。");
                 return -1;
             }
             if (this.neutralLossDB == null) {
-                Console.WriteLine("Neutral loss DB is missing.");
+                Console.WriteLine("缺少中性丢失数据库。");
                 return -1;
             }
             if (this.fragmentOntologyDB == null) {
-                Console.WriteLine("Fragment ontology DB is missing.");
+                Console.WriteLine("缺少碎片本体数据库。");
                 return -1;
             }
             if (this.existFormulaDB == null) {
-                Console.WriteLine("Exist formula DB is missing.");
+                Console.WriteLine("缺少已有分子式数据库。");
                 return -1;
             }
             if (this.eiFragmentDB == null) {
-                Console.WriteLine("EI fragment DB is missing.");
+                Console.WriteLine("缺少 EI 碎片数据库。");
                 return -1;
             }
             if (this.chemicalOntologies == null) {
-                Console.WriteLine("Chemical ontologies DB is missing.");
+                Console.WriteLine("缺少化学本体数据库。");
                 return -1;
             }
             #endregion
 
-            Console.WriteLine("Start processing..");
+            Console.WriteLine("开始处理...");
             return executeProcess();
         }
 
@@ -113,11 +113,11 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
                 lock (syncObj) {
                     progress++;
                     if (!Console.IsOutputRedirected) {
-                        Console.Write("Fragment annotation finished: {0} / {1}", progress, queryCount);
+                        Console.Write("碎片注释进度: {0} / {1}", progress, queryCount);
                         Console.SetCursorPosition(0, Console.CursorTop);
                     }
                     else {
-                        Console.WriteLine("Fragment annotation finished: {0} / {1}", progress, queryCount);
+                        Console.WriteLine("碎片注释进度: {0} / {1}", progress, queryCount);
                     }
                 }
             });

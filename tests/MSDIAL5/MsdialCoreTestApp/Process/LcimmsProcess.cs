@@ -75,7 +75,7 @@ public sealed class LcimmsProcess {
         container.DataBases = dbStorage;
         container.DataBases.SetDataBaseMapper(container.DataBaseMapper);
 
-        Console.WriteLine("Start processing..");
+        Console.WriteLine("开始处理...");
         return ExecuteAsync(container, outputFolder, isProjectSaved).Result;
     }
 

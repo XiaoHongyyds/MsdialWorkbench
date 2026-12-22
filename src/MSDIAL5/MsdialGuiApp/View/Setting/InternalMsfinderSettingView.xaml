@@ -71,7 +71,7 @@
     <Grid>
         <Grid>
             <TabControl Grid.Row="0" Name="TabControl_ParameterSetting" Grid.ColumnSpan="2">
-                <TabItem Name="TabItem_MassSpectrum" Header="Basic">
+                <TabItem Name="TabItem_MassSpectrum" Header="基本设置">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -80,7 +80,7 @@
                         </Grid.RowDefinitions>
                         <GroupBox Grid.Row="0" BorderThickness="0" Margin="0,10,0,0">
                             <GroupBox.Header>
-                                <Label Content="Mass tolerance setting" FontStyle="Italic"/>
+                                <Label Content="质量容差设置" FontStyle="Italic"/>
                             </GroupBox.Header>
                             <StackPanel Margin="8,0">
                                 <ui:LabeledContent PrependLabel="Mass tolerance type:"
@@ -100,52 +100,52 @@
                                 <ui:LabeledContent PrependLabel="Mass tolerance (MS1):"
                                                    AppendLabel="+-Da or ppm"
                                                    Style="{StaticResource AlignedContent}"
-                                                   ToolTip="Add mass error tolerances for calculating isotopic ratio similarities.">
+                                                   ToolTip="设置用于计算同位素比值相似度的质量误差容差。">
                                     <TextBox Text="{Binding Mass1Tolerance.Value}"/>
                                 </ui:LabeledContent>
                                 <ui:LabeledContent PrependLabel="Mass tolerance (MS2):"
                                                    AppendLabel="+-Da or ppm"
                                                    Style="{StaticResource AlignedContent}"
-                                                   ToolTip="Add the mass torelance for the fragment mass matching.">
+                                                   ToolTip="设置用于碎片质量匹配的质量容差。">
                                     <TextBox Text="{Binding Mass2Tolerance.Value}"/>
                                 </ui:LabeledContent>
                             </StackPanel>
                         </GroupBox>
                         <GroupBox Grid.Row="1" BorderThickness="0" Margin="0,10,0,0">
                             <GroupBox.Header>
-                                <Label Content="Abundance setting" FontStyle="Italic"/>
+                                <Label Content="丰度设置" FontStyle="Italic"/>
                             </GroupBox.Header>
                             <StackPanel Margin="8,0,0,0">
                                 <ui:LabeledContent PrependLabel="Relative abundance cut off:"
                                                    AppendLabel="%"
                                                    Style="{StaticResource AlignedContent}"
-                                                   ToolTip="Add the cut off value for removing noise effects.">
+                                                   ToolTip="设置用于去除噪声影响的阈值。">
                                     <TextBox Text="{Binding RelativeAbundanceCutOff.Value}"/>
                                 </ui:LabeledContent>
                             </StackPanel>
                         </GroupBox>
                         <GroupBox Grid.Row="2" BorderThickness="0" Margin="0,10,0,0">
                             <GroupBox.Header>
-                                <Label Content="Mass range setting" FontStyle="Italic"/>
+                                <Label Content="质量范围设置" FontStyle="Italic"/>
                             </GroupBox.Header>
                             <StackPanel Margin="8,0,0,0">
                                 <ui:LabeledContent PrependLabel="Mass range max:"
                                                    AppendLabel="Da"
                                                    Style="{StaticResource AlignedContent}"
-                                                   ToolTip="Add the mass range for spectrum similarity calculation.">
+                                                   ToolTip="设置用于谱图相似度计算的质量范围。">
                                     <TextBox Text="{Binding MassRangeMax.Value}"/>
                                 </ui:LabeledContent>
                                 <ui:LabeledContent PrependLabel="Mass range min:"
                                                    AppendLabel="Da"
                                                    Style="{StaticResource AlignedContent}"
-                                                   ToolTip="Add the mass range for spectrum similarity calculation.">
+                                                   ToolTip="设置用于谱图相似度计算的质量范围。">
                                     <TextBox Text="{Binding MassRangeMin.Value}"/>
                                 </ui:LabeledContent>
                             </StackPanel>
                         </GroupBox>
                     </Grid>
                 </TabItem>
-                <TabItem Name="TabItem_MolecularFormulaFinder" Header="Formula finder">
+                <TabItem Name="TabItem_MolecularFormulaFinder" Header="分子式预测">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -155,42 +155,42 @@
                         </Grid.RowDefinitions>
                         <GroupBox Grid.Row="0" BorderThickness="0" Margin="0,5,0,0">
                             <GroupBox.Header>
-                                <Label Content="Formula calculation setting" FontStyle="Italic"/>
+                                <Label Content="分子式计算设置" FontStyle="Italic"/>
                             </GroupBox.Header>
                             <StackPanel Margin="8,0,0,0">
                                 <ui:LabeledContent PrependLabel="LEWIS and SENIOR check:"
                                                    Style="{StaticResource AlignedContent}"
-                                                   ToolTip="Candidates will be reduced based on these valence rules.">
+                                                   ToolTip="将根据这些化合价规则缩减候选物。">
                                     <CheckBox IsChecked="{Binding IsLewisAndSeniorCheck.Value}"/>
                                 </ui:LabeledContent>
                                 <ui:LabeledContent PrependLabel="Isotopic ratio tolerance:"
                                                    AppendLabel="%"
                                                    Style="{StaticResource AlignedContent}"
-                                                   ToolTip="Add abundance tolerances for calculating isotopic ratio similarities.">
+                                                   ToolTip="设置用于计算同位素比值相似度的丰度容差。">
                                     <TextBox Text="{Binding IsotopicAbundanceTolerance.Value}"/>
                                 </ui:LabeledContent>
                                 <ui:LabeledContent PrependLabel="Element ratio check:"
                                                    AppendLabel="covering"
                                                    Style="{StaticResource AlignedContent}"
-                                                   ToolTip="This rule is based on the current statistics report. Please see details here: http://www.ncbi.nlm.nih.gov/pubmed/17389044.">
+                                                   ToolTip="该规则基于已发表统计规律，详见 http://www.ncbi.nlm.nih.gov/pubmed/17389044。">
                                     <ComboBox SelectedValue="{Binding CoverRange.Value}" SelectedValuePath="DataContext">
                                         <ComboBox.Items>
-                                            <ComboBoxItem Content="Common range (99.7%)" DataContext="{x:Static enum:CoverRange.CommonRange}"/>
-                                            <ComboBoxItem Content="Extended range (99.99%)" DataContext="{x:Static enum:CoverRange.ExtendedRange}"/>
-                                            <ComboBoxItem Content="No restriction" DataContext="{x:Static enum:CoverRange.ExtremeRange}"/>
+                                            <ComboBoxItem Content="常规范围 (99.7%)" DataContext="{x:Static enum:CoverRange.CommonRange}"/>
+                                            <ComboBoxItem Content="扩展范围 (99.99%)" DataContext="{x:Static enum:CoverRange.ExtendedRange}"/>
+                                            <ComboBoxItem Content="无限制" DataContext="{x:Static enum:CoverRange.ExtremeRange}"/>
                                         </ComboBox.Items>
                                     </ComboBox>
                                 </ui:LabeledContent>
                                 <ui:LabeledContent PrependLabel="Element probability check:"
                                                    Style="{StaticResource AlignedContent}"
-                                                   ToolTip="This rule is based on the current statistics report. Please see details here: http://www.ncbi.nlm.nih.gov/pubmed/17389044.">
+                                                   ToolTip="该规则基于已发表统计规律，详见 http://www.ncbi.nlm.nih.gov/pubmed/17389044。">
                                     <CheckBox IsChecked="{Binding IsElementProbabilityCheck.Value}"/>
                                 </ui:LabeledContent>
                             </StackPanel>
                         </GroupBox>
                         <GroupBox Grid.Row="1" BorderThickness="0" Margin="0,8,0,0">
                             <GroupBox.Header>
-                                <Label Content="Element selection" FontStyle="Italic"/>
+                                <Label Content="元素选择" FontStyle="Italic"/>
                             </GroupBox.Header>
                             <StackPanel Margin="8,0,0,0">
                                 <StackPanel Orientation="Horizontal">
@@ -198,65 +198,65 @@
                                               Content="O"
                                               IsChecked="{Binding IsOcheck.Value}"
                                               Margin="5, 0,0,0"
-                                              ToolTip="If you want to find O elements, please check this option."/>
+                                              ToolTip="如需搜索 O 元素，请勾选此项。"/>
                                     <CheckBox Name="CheckBox_Ncheck"
                                               Content="N"
                                               IsChecked="{Binding IsNcheck.Value}"
                                               Margin="20, 0,0,0"
-                                              ToolTip="If you want to find N elements, please check this option."/>
+                                              ToolTip="如需搜索 N 元素，请勾选此项。"/>
                                     <CheckBox Name="CheckBox_Pcheck"
                                               Content="P"
                                               IsChecked="{Binding IsPcheck.Value}"
                                               Margin="20, 0,0,0"
-                                              ToolTip="If you want to find P elements, please check this option."/>
+                                              ToolTip="如需搜索 P 元素，请勾选此项。"/>
                                     <CheckBox Name="CheckBox_Scheck"
                                               Content="S"
                                               IsChecked="{Binding IsScheck.Value}"
                                               Margin="20, 0,0,0"
-                                              ToolTip="If you want to find S elements, please check this option."/>
+                                              ToolTip="如需搜索 S 元素，请勾选此项。"/>
                                     <CheckBox Name="CheckBox_Fcheck"
                                               Content="F"
                                               IsChecked="{Binding IsFcheck.Value}"
                                               Margin="20, 0,0,0"
-                                              ToolTip="If you want to find F elements, please check this option."/>
+                                              ToolTip="如需搜索 F 元素，请勾选此项。"/>
                                     <CheckBox Name="CheckBox_ClCheck"
                                               Content="Cl"
                                               IsChecked="{Binding IsClCheck.Value}"
                                               Margin="20, 0,0,0"
-                                              ToolTip="If you want to find Cl elements, please check this option."/>
+                                              ToolTip="如需搜索 Cl 元素，请勾选此项。"/>
                                     <CheckBox Name="CheckBox_BrCheck"
                                               Content="Br"
                                               IsChecked="{Binding IsBrCheck.Value}"
                                               Margin="20, 0,0,0"
-                                              ToolTip="If you want to find Br elements, please check this option."/>
+                                              ToolTip="如需搜索 Br 元素，请勾选此项。"/>
                                     <CheckBox Name="CheckBox_Icheck"
                                               Content="I"
                                               IsChecked="{Binding IsIcheck.Value}"
                                               Margin="20, 0,0,0"
-                                              ToolTip="If you want to find I elements, please check this option."/>
+                                              ToolTip="如需搜索 I 元素，请勾选此项。"/>
                                     <CheckBox Name="CheckBox_SiCheck"
                                               Content="Si"
                                               IsChecked="{Binding IsSiCheck.Value}"
                                               Margin="20, 0,0,0"
-                                              ToolTip="If you want to find Si elements, please check this option."/>
+                                              ToolTip="如需搜索 Si 元素，请勾选此项。"/>
                                 </StackPanel>
                                 <CheckBox Name="CheckBox_IsTmsMeoxDerivative"
-                                          Content="TMS-MEOX derivative compound"
+                                          Content="TMS-MEOX 衍生化合物"
                                           IsChecked="{Binding IsTmsMeoxDerivative.Value}"
                                           FontStyle="Italic"
                                           Margin="5,10,0,0"
-                                          ToolTip="If you want to find TMS or MEOX derivative elements, please check this option.">
+                                          ToolTip="如需搜索 TMS 或 MEOX 衍生元素，请勾选此项。">
                                 </CheckBox>
                                 <StackPanel Margin="25,0,0,0">
                                     <ui:LabeledContent PrependLabel="Minimum TMS count:"
                                                        Style="{StaticResource AlignedContent}"
-                                                       ToolTip="Add the minimum number of TMS which should be reacted for your target metabolite.">
+                                                       ToolTip="设置目标代谢物衍生化所需的最少 TMS 基团数。">
                                         <TextBox Text="{Binding MinimumTmsCount.Value}"
                                                  IsEnabled="{Binding IsTmsMeoxDerivative.Value}"/>
                                     </ui:LabeledContent>
                                     <ui:LabeledContent PrependLabel="Minimum MEOX count:"
                                                        Style="{StaticResource AlignedContent}"
-                                                       ToolTip="Add the minimum number of MEOX which should be reacted for your target metabolite.">
+                                                       ToolTip="设置目标代谢物衍生化所需的最少 MEOX 基团数。">
                                         <TextBox Text="{Binding MinimumMeoxCount.Value}"
                                                  IsEnabled="{Binding IsTmsMeoxDerivative.Value}"/>
                                     </ui:LabeledContent>
@@ -265,34 +265,34 @@
                         </GroupBox>
                         <GroupBox Grid.Row="2" BorderThickness="0" Margin="0,8,0,0">
                             <GroupBox.Header>
-                                <Label Content="Options" FontStyle="Italic"/>
+                                <Label Content="选项" FontStyle="Italic"/>
                             </GroupBox.Header>
                             <StackPanel Margin="8,0,0,0">
                                 <ui:LabeledContent PrependLabel="Maximum report number:"
                                                    AppendLabel="up to 100"
                                                    Style="{StaticResource AlignedContent}"
-                                                   ToolTip="The nunmber of reported formula">
+                                                   ToolTip="报告的分子式数量">
                                     <TextBox Text="{Binding FormulaMaximumReportNumber.Value}"/>
                                 </ui:LabeledContent>
                                 <ui:LabeledContent PrependLabel="Time out (-1 means infinite):"
                                                    AppendLabel="min"
                                                    Style="{StaticResource AlignedContent}"
-                                                   ToolTip="Time out setting">
+                                                   ToolTip="超时设置">
                                     <TextBox Text="{Binding FormulaPredictionTimeOut.Value}"/>
                                 </ui:LabeledContent>
                                 <ui:LabeledContent PrependLabel="Advanced settings for AIF:"
                                                    Style="{StaticResource AlignedContent}"
-                                                   ToolTip="This rule is based on the current report statistics. Please see http://www.ncbi.nlm.nih.gov/pubmed/17389044.">
+                                                   ToolTip="该规则基于已发表统计规律，详见 http://www.ncbi.nlm.nih.gov/pubmed/17389044。">
                                     <StackPanel Orientation="Horizontal">
                                         <CheckBox IsChecked="{Binding CanExcuteMS2AdductSearch.Value}" VerticalAlignment="Center" />
-                                        <Button Content="Setting" Command="{Binding OpenSetAdductTypeWindow}" Margin="20, 0,0,0"/>
+                                        <Button Content="设置" Command="{Binding OpenSetAdductTypeWindow}" Margin="20, 0,0,0"/>
                                     </StackPanel>
                                 </ui:LabeledContent>
                             </StackPanel>
                         </GroupBox>
                     </Grid>
                 </TabItem>
-                <TabItem Name="TabItem_StructureFinder" Header="Structure finder">
+                <TabItem Name="TabItem_StructureFinder" Header="结构解析">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -301,70 +301,70 @@
                         </Grid.RowDefinitions>
                         <GroupBox Grid.Row="0" BorderThickness="0" Margin="0,5,0,0">
                             <GroupBox.Header>
-                                <Label Content="In silico MS/MS or EI-MS fragmenter setting" FontStyle="Italic"/>
+                                <Label Content="理论 MS/MS 或 EI-MS 碎裂器设置" FontStyle="Italic"/>
                             </GroupBox.Header>
                             <StackPanel Margin="8,0,0,0">
                                 <ui:LabeledContent PrependLabel="Tree depth:"
                                                    AppendLabel="[1-3]"
                                                    Style="{StaticResource AlignedContent}"
-                                                   ToolTip="The number of cleavages.">
+                                                   ToolTip="断裂键数目。">
                                     <TextBox Text="{Binding TreeDepth.Value}"/>
                                 </ui:LabeledContent>
                             </StackPanel>
                         </GroupBox>
                         <GroupBox Grid.Row="1" BorderThickness="0" Margin="0,8,0,0">
                             <GroupBox.Header>
-                                <Label Content="Options" FontStyle="Italic"/>
+                                <Label Content="选项" FontStyle="Italic"/>
                             </GroupBox.Header>
                             <StackPanel Margin="8,0,0,0">
                                 <ui:LabeledContent PrependLabel="Maximum report number:"
                                                    AppendLabel="up to 100"
                                                    Style="{StaticResource AlignedContent}"
-                                                   ToolTip="The nunmber of reported structures">
+                                                   ToolTip="报告的结构数量">
                                     <TextBox Text="{Binding StructureMaximumReportNumber.Value}"/>
                                 </ui:LabeledContent>
                                 <ui:LabeledContent PrependLabel="Time out (-1 means infinite):"
                                                    AppendLabel="min"
                                                    Style="{StaticResource AlignedContent}"
-                                                   ToolTip="Time out setting">
+                                                   ToolTip="超时设置">
                                     <TextBox Text="{Binding StructurePredictionTimeOut.Value}"/>
                                 </ui:LabeledContent>
                                 <ui:LabeledContent PrependLabel="Cut off for structure elucidation:"
                                                    AppendLabel="0-10 (total score)"
                                                    Style="{StaticResource AlignedContent}"
-                                                   ToolTip="Cut off setting">
+                                                   ToolTip="阈值设置">
                                     <TextBox Text="{Binding StructurePredictionTimeOut.Value}"/>
                                 </ui:LabeledContent>
                                 <ui:LabeledContent PrependLabel="Cut off for spectral match:"
                                                    AppendLabel="0-100 (%)"
                                                    Style="{StaticResource AlignedContent}"
-                                                   ToolTip="Cut off setting">
+                                                   ToolTip="阈值设置">
                                     <TextBox Text="{Binding ScoreCutOffForSpectralMatch.Value}"/>
                                 </ui:LabeledContent>
                             </StackPanel>
                         </GroupBox>
                         <GroupBox Grid.Row="2" BorderThickness="0" Margin="0,8,0,0">
                             <GroupBox.Header>
-                                <Label Content="FSEA setting" FontStyle="Italic"/>
+                                <Label Content="FSEA 设置" FontStyle="Italic"/>
                             </GroupBox.Header>
                             <StackPanel Margin="8,0,0,0">
                                 <ui:LabeledContent PrependLabel="Relative abundance cut off [%]:"
                                                    AppendLabel="%"
                                                    Style="{StaticResource AlignedContent}"
-                                                   ToolTip="Add the cut off value for removing noise effects.">
+                                                   ToolTip="设置用于去除噪声影响的阈值。">
                                     <TextBox Text="{Binding FseaRelativeAbundanceCutOff.Value}"/>
                                 </ui:LabeledContent>
                                 <ui:LabeledContent PrependLabel="Fisher's exact test P-value cut off [%]:"
                                                    AppendLabel="%"
                                                    Style="{StaticResource AlignedContent}"
-                                                   ToolTip="Add the cut off of P value.">
+                                                   ToolTip="设置 P 值阈值。">
                                     <TextBox Text="{Binding FseaPvalueCutOff.Value}"/>
                                 </ui:LabeledContent>
                             </StackPanel>
                         </GroupBox>
                     </Grid>
                 </TabItem>
-                <TabItem Name="TabItem_Database" Header="Data source">
+                <TabItem Name="TabItem_Database" Header="数据来源">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -376,7 +376,7 @@
                         </Grid.RowDefinitions>
                         <GroupBox Grid.Row="0" BorderThickness="0" Margin="0,5,0,0">
                             <GroupBox.Header>
-                                <Label Content="Local Databases" FontStyle="Italic"/>
+                                <Label Content="本地数据库" FontStyle="Italic"/>
                             </GroupBox.Header>
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -388,58 +388,58 @@
 
                                 <StackPanel Grid.Column="0" Margin="8,0,0,0">
 
-                                    <CheckBox Content="HMDB (Human)"
+                                    <CheckBox Content="HMDB（人体代谢组）"
                                               IsChecked="{Binding Hmdb.Value}"
                                               Margin="5, 0,0,0"/>
-                                    <CheckBox Content="Serum (Human)"
+                                    <CheckBox Content="Serum（人体血清）"
                                               IsChecked="{Binding Serum.Value}"
                                               Margin="5, 10,0,0"/>
-                                    <CheckBox Content="YMDB (Yeast)"
+                                    <CheckBox Content="YMDB（酵母）"
                                               IsChecked="{Binding Ymdb.Value}"
                                               Margin="5, 10,0,0"/>
-                                    <CheckBox Content="FooDB (Food)"
+                                    <CheckBox Content="FooDB（食物）"
                                               IsChecked="{Binding Foodb.Value}"
                                               Margin="5, 10,0,0"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                                    <CheckBox Content="Urine (Human)"
+                                    <CheckBox Content="Urine（人体尿液）"
                                               IsChecked="{Binding Urine.Value}"
                                               Margin="5, 0,0,0"/>
-                                    <CheckBox Content="CSF (Human)"
+                                    <CheckBox Content="CSF（人体脑脊液）"
                                               IsChecked="{Binding Csf.Value}"
                                               Margin="5, 10,0,0"/>
-                                    <CheckBox Content="ECMDB (E.coli)"
+                                    <CheckBox Content="ECMDB（大肠杆菌）"
                                               IsChecked="{Binding Ecmdb.Value}"
                                               Margin="5, 10,0,0"/>
-                                    <CheckBox Content="PlantCyc (Plant)"
+                                    <CheckBox Content="PlantCyc（植物）"
                                               IsChecked="{Binding Plantcyc.Value}"
                                               Margin="5, 10,0,0"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2" Margin="8,0,0,0">
-                                    <CheckBox Content="Saliva (Human)"
+                                    <CheckBox Content="Saliva（人体唾液）"
                                               IsChecked="{Binding Saliva.Value}"
                                               Margin="5, 0,0,0"/>
-                                    <CheckBox Content="SMPDB (Human)"
+                                    <CheckBox Content="SMPDB（人体通路）"
                                               IsChecked="{Binding Smpdb.Value}"
                                               Margin="5, 10,0,0"/>
-                                    <CheckBox Content="BMDB (Bovine)"
+                                    <CheckBox Content="BMDB（牛代谢组）"
                                               IsChecked="{Binding Bmdb.Value}"
                                               Margin="5, 10,0,0"/>
-                                    <CheckBox Content="ChEBI (Biomolecules)"
+                                    <CheckBox Content="ChEBI（生物分子）"
                                               IsChecked="{Binding Chebi.Value}"
                                               Margin="5, 10,0,0"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="3" Margin="8,0,0,0">
-                                    <CheckBox Content="Feces (Human)"
+                                    <CheckBox Content="Feces（人体粪便）"
                                               IsChecked="{Binding Feces.Value}"
                                               Margin="5, 0,0,0"/>
-                                    <CheckBox Content="LipidMAPS (Lipids)"
+                                    <CheckBox Content="LIPID MAPS（脂质）"
                                               IsChecked="{Binding Lipidmaps.Value}"
                                               Margin="5, 10,0,0"/>
-                                    <CheckBox Content="DrugBank (Drug)"
+                                    <CheckBox Content="DrugBank（药物）"
                                               IsChecked="{Binding Drugbank.Value}"
                                               Margin="5, 10,0,0"/>
-                                    <CheckBox Content="T3DB (Toxin)"
+                                    <CheckBox Content="T3DB（毒素）"
                                               IsChecked="{Binding T3db.Value}"
                                               Margin="5, 10,0,0"/>
                                 </StackPanel>
@@ -453,32 +453,32 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" Margin="8,0,0,0">
-                                    <CheckBox Content="STOFF (Environment)"
+                                    <CheckBox Content="STOFF（环境物质）"
                                               IsChecked="{Binding Stoff.Value}"
                                               Margin="5, 0,0,0"/>
-                                    <CheckBox Content="NANPDB (Natural product)"
+                                    <CheckBox Content="NANPDB（天然产物）"
                                               IsChecked="{Binding Nanpdb.Value}"
                                               Margin="5, 10,0,0"/>
-                                    <CheckBox Content="KNApSAcK (Natural product)"
+                                    <CheckBox Content="KNApSAcK（天然产物）"
                                               IsChecked="{Binding Knapsack.Value}"
                                               Margin="5, 10,0,0"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                                    <CheckBox Content="BLEXP (blood exposome)"
+                                    <CheckBox Content="BLEXP（血液暴露组）"
                                               IsChecked="{Binding Blexp.Value}"
                                               Margin="5, 0,0,0"/>
-                                    <CheckBox Content="COCONUT (Natural product)"
+                                    <CheckBox Content="COCONUT（天然产物）"
                                               IsChecked="{Binding Coconut.Value}"
                                               Margin="5, 10,0,0"/>
-                                    <CheckBox Content="PubChem (Biomolecules)"
+                                    <CheckBox Content="PubChem（生物分子）"
                                               IsChecked="{Binding Pubchem.Value}"
                                               Margin="5, 10,0,0"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2" Margin="8,0,0,0">
-                                    <CheckBox Content="NPA (Natural Products Atlas)"
+                                    <CheckBox Content="NPA（天然产物图谱）"
                                               IsChecked="{Binding Npa.Value}"
                                               Margin="5, 0,0,0"/>
-                                    <CheckBox Content="UNPD (Natural product)"
+                                    <CheckBox Content="UNPD（天然产物）"
                                               IsChecked="{Binding Unpd.Value}"
                                               Margin="5, 36,0,0"
                                               VerticalAlignment="Bottom"/>
@@ -490,18 +490,18 @@
                         </GroupBox>
                         <GroupBox Grid.Row="3" Grid.Column="0" BorderThickness="0" Margin="0,5,0,0">
                             <GroupBox.Header>
-                                <Label Content="MINEs (Metabolic In silico Network Expansions) setting"  FontStyle="Italic"/>
+                                <Label Content="MINEs（代谢理论网络扩展）设置"  FontStyle="Italic"/>
                             </GroupBox.Header>
                             <StackPanel Margin="8,0,0,0" Orientation="Horizontal">
-                                <RadioButton Content="Never use it."
+                                <RadioButton Content="从不使用"
                                              IsChecked="{Binding IsMinesNeverUse.Value}"
                                              Margin="5,0,0,0"
                                              VerticalAlignment="Center"/>
-                                <RadioButton Content="Only use when there is no query in local DBs."
+                                <RadioButton Content="仅当本地数据库无匹配时使用"
                                              IsChecked="{Binding IsMinesOnlyUseForNecessary.Value}"
                                              Margin="5,0,0,0"
                                              VerticalAlignment="Center"/>
-                                <RadioButton Content="Always use it."
+                                <RadioButton Content="始终使用"
                                              IsChecked="{Binding IsMinesAllTime.Value}"
                                              Margin="5,0,0,0"
                                              VerticalAlignment="Center"/>
@@ -509,18 +509,18 @@
                         </GroupBox>
                         <GroupBox Grid.Row="4" Grid.Column="0" BorderThickness="0" Margin="0,5,0,0">
                             <GroupBox.Header>
-                                <Label Content="PubChem Online setting"  FontStyle="Italic"/>
+                                <Label Content="PubChem 在线检索设置"  FontStyle="Italic"/>
                             </GroupBox.Header>
                             <StackPanel Margin="8,0,0,0" Orientation="Horizontal">
-                                <RadioButton Content="Never use it."
+                                <RadioButton Content="从不使用"
                                              IsChecked="{Binding IsPubChemNeverUse.Value}"
                                              Margin="5,0,0,0"
                                              VerticalAlignment="Center"/>
-                                <RadioButton Content="Only use when there is no query in local DBs."
+                                <RadioButton Content="仅当本地数据库无匹配时使用"
                                              IsChecked="{Binding IsPubChemOnlyUseForNecessary.Value}"
                                              Margin="5,0,0,0"
                                              VerticalAlignment="Center"/>
-                                <RadioButton Content="Always use it."
+                                <RadioButton Content="始终使用"
                                              IsChecked="{Binding IsPubChemAllTime.Value}"
                                              Margin="5,0,0,0"
                                              VerticalAlignment="Center"/>
@@ -528,7 +528,7 @@
                         </GroupBox>
                     </Grid>
                 </TabItem>
-                <TabItem Name="TabItem_RetentionTime" Header="Retention time">
+                <TabItem Name="TabItem_RetentionTime" Header="保留时间">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -540,7 +540,7 @@
                             <GroupBox.Header>
                                 <CheckBox IsChecked="{Binding IsUsePredictedRtForStructureElucidation.Value}"
                                           VerticalContentAlignment="Center">
-                                    <Label Content="Use predicted RT/RI values for structure elucidation"/>
+                                    <Label Content="使用预测 RT/RI 值辅助结构解析"/>
                                 </CheckBox>
                             </GroupBox.Header>
                             <StackPanel Margin="8,0,0,0">
@@ -550,13 +550,13 @@
                                     <TextBox IsEnabled="{Binding IsUsePredictedRtForStructureElucidation.Value}"
                                              Text="{Binding RtToleranceForStructureElucidation.Value}"/>
                                 </ui:LabeledContent>
-                                <GroupBox Header="RT resource" IsEnabled="{Binding IsUsePredictedRtForStructureElucidation.Value}">
+                                <GroupBox Header="RT 来源" IsEnabled="{Binding IsUsePredictedRtForStructureElucidation.Value}">
                                     <StackPanel>
                                         <StackPanel Margin="10, 8" Orientation="Horizontal">
-                                            <RadioButton Content="From user-library"
+                                            <RadioButton Content="来自用户谱库"
                                                          IsChecked="{Binding IsUseRtInchikeyLibrary.Value}"
                                                          d:IsChecked="True"/>
-                                            <RadioButton Content="Calculated by XLogP based equation"
+                                            <RadioButton Content="基于 XLogP 方程计算"
                                                          IsChecked="{Binding IsUseXlogpPrediction.Value}"
                                                          Margin="20, 0, 0, 0"/>
                                         </StackPanel>
@@ -577,7 +577,7 @@
                                                     </Setter>
                                                 </Style>
                                             </StackPanel.Resources>
-                                            <GroupBox Header="User-defined InChIKey-RT text library"
+                                            <GroupBox Header="用户自定义 InChIKey-RT 文本库"
                                                       IsEnabled="{Binding IsUseRtInchikeyLibrary.Value}"
                                                       BorderThickness="0"
                                                       FontStyle="Italic">
@@ -588,7 +588,7 @@
                                                         <ColumnDefinition Width="60"/>
                                                     </Grid.ColumnDefinitions>
                                                     <Label Grid.Column="0"
-                                                           Content="File path:"
+                                                           Content="文件路径："
                                                            FontStyle="Italic"
                                                            Margin="8,0,0,0"/>
                                                     <TextBox Grid.Column="1"
@@ -599,24 +599,24 @@
                                                              VerticalAlignment="Center">
                                                         <TextBox.ToolTip>
                                                             <TextBlock>
-                                                                File format (tab-delimited text) <LineBreak />
-                                                                Header: [0] InChIKey [1] RT (min) <LineBreak />
-                                                                From second row (ex.):  <LineBreak />
-                                                                AAAAAAAAAAAAAA-AAAAAAAAAA-A (tab) 3.2 <LineBreak />
-                                                                BBBBBBBBBBBBBB-BBBBBBBBBB-B (tab) 3.5 <LineBreak />
-                                                                CCCCCCCCCCCCCC-CCCCCCCCCC-C (tab) 2.6 <LineBreak />
-                                                                DDDDDDDDDDDDDD-DDDDDDDDDD-D (tab) 3.3
+                                                                文件格式（制表符分隔文本） <LineBreak />
+                                                                表头：[0] InChIKey [1] RT (min) <LineBreak />
+                                                                从第二行起（示例）：  <LineBreak />
+                                                                AAAAAAAAAAAAAA-AAAAAAAAAA-A (制表符) 3.2 <LineBreak />
+                                                                BBBBBBBBBBBBBB-BBBBBBBBBB-B (制表符) 3.5 <LineBreak />
+                                                                CCCCCCCCCCCCCC-CCCCCCCCCC-C (制表符) 2.6 <LineBreak />
+                                                                DDDDDDDDDDDDDD-DDDDDDDDDD-D (制表符) 3.3
                                                             </TextBlock>
                                                         </TextBox.ToolTip>
                                                     </TextBox>
                                                     <Button Grid.Column="2"
                                                             Name="Button_RtInChIKeyDictionaryFilepath_Browse"
-                                                            Content="Select"
+                                                            Content="选择"
                                                             Click="Button_RtInChiKeyDictionaryFilepath_Browse_Click"
                                                             Margin="8,0,0,0"/>
                                                 </Grid>
                                             </GroupBox>
-                                            <GroupBox Header="XLogP based RT prediction and cut off setting for structure elucidation"
+                                            <GroupBox Header="基于 XLogP 的 RT 预测与结构解析阈值设置"
                                                       IsEnabled="{Binding IsUseXlogpPrediction.Value}"
                                                       BorderThickness="0"
                                                       FontStyle="Italic">
@@ -627,7 +627,7 @@
                                                         <ColumnDefinition Width="60"/>
                                                     </Grid.ColumnDefinitions>
                                                     <Label Grid.Column="0"
-                                                           Content="File path:"
+                                                           Content="文件路径："
                                                            FontStyle="Italic"
                                                            Margin="8,0,0,0"/>
                                                     <TextBox Grid.Column="1"
@@ -638,19 +638,19 @@
                                                              VerticalAlignment="Center">
                                                         <TextBox.ToolTip>
                                                             <TextBlock>
-                                                                File format (tab-delimited text) <LineBreak />
-                                                                Header: [0] Name [1] RT (min) [2] SMILES <LineBreak />
-                                                                From second row (ex.):  <LineBreak />
-                                                                Compound A (tab) 3.2 (tab) CCCCO <LineBreak />
-                                                                Compound B (tab) 3.5 (tab) CCOCCO <LineBreak />
-                                                                Compound C (tab) 2.6 (tab) CCCO <LineBreak />
-                                                                Compound D (tab) 3.3 (tab) CCCCN
+                                                                文件格式（制表符分隔文本） <LineBreak />
+                                                                表头：[0] 名称 [1] RT (min) [2] SMILES <LineBreak />
+                                                                从第二行起（示例）：  <LineBreak />
+                                                                化合物 A (制表符) 3.2 (制表符) CCCCO <LineBreak />
+                                                                化合物 B (制表符) 3.5 (制表符) CCOCCO <LineBreak />
+                                                                化合物 C (制表符) 2.6 (制表符) CCCO <LineBreak />
+                                                                化合物 D (制表符) 3.3 (制表符) CCCCN
                                                             </TextBlock>
                                                         </TextBox.ToolTip>
                                                     </TextBox>
                                                     <Button Grid.Column="2"
                                                             Name="Button_RtSmilesDictionaryFilepath_Browse"
-                                                            Content="Select"
+                                                            Content="选择"
                                                             Click="Button_RtSmilesDictionaryFilepath_Browse_Click"
                                                             Margin="8,0,0,0"/>
                                                 </Grid>
@@ -658,7 +658,7 @@
                                         </StackPanel>
                                     </StackPanel>
                                 </GroupBox>
-                                <GroupBox Header="Summary:" BorderThickness="0">
+                                <GroupBox Header="摘要：" BorderThickness="0">
                                     <TextBox Name="TextBox_RtPredictionSummary" 
                                              Text="{Binding RtPredictionSummaryReport.Value}"
                                              Height="25"
@@ -673,18 +673,18 @@
                             <GroupBox.Header>
                                 <CheckBox IsChecked="{Binding IsUseExperimentalRtForSpectralSearching.Value}"
                                           VerticalContentAlignment="Center">
-                                    <Label Content="Use experimental RT/RI values for searching"/>
+                                    <Label Content="使用实验 RT/RI 值进行检索"/>
                                 </CheckBox>
                             </GroupBox.Header>
                             <StackPanel Margin="8,0,0,0">
                                 <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                                     <RadioButton Name="RadioButton_RetentionTime"
-                                                 Content="Retention time"
+                                                 Content="保留时间"
                                                  IsEnabled="{Binding IsUseExperimentalRtForSpectralSearching.Value}"
                                                  IsChecked="{Binding RetentionType.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=RT}"
                                                  d:IsChecked="True"/>
                                     <RadioButton Name="RadioButton_RetentionIndex"
-                                                 Content="Retention index"
+                                                 Content="保留指数"
                                                  IsEnabled="{Binding IsUseExperimentalRtForSpectralSearching.Value}"
                                                  IsChecked="{Binding RetentionType.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=RI}"
                                                  Margin="20,0,0,0"/>
@@ -702,7 +702,7 @@
                             <GroupBox.Header>
                                 <CheckBox IsChecked="{Binding IsUseRtForFilteringCandidates.Value}"
                                           VerticalContentAlignment="Center">
-                                    <Label Content="Use retention time to 'exclude' candidates"/>
+                                    <Label Content="使用保留时间“排除”候选物"/>
                                 </CheckBox>
                             </GroupBox.Header>
                         </GroupBox>
@@ -719,7 +719,7 @@
                             <GroupBox.Header>
                                 <CheckBox IsChecked="{Binding IsUsePredictedCcsForStructureElucidation.Value}"
                                           VerticalContentAlignment="Center">
-                                    <Label Content="Use predicted CCS values for structure elucidation"/>
+                                    <Label Content="使用预测 CCS 值辅助结构解析"/>
                                 </CheckBox>
                             </GroupBox.Header>
                             <StackPanel Margin="8,0,0,0">
@@ -729,7 +729,7 @@
                                     <TextBox IsEnabled="{Binding IsUsePredictedCcsForStructureElucidation.Value}"
                                              Text="{Binding CcsToleranceForStructureElucidation.Value}"/>
                                 </ui:LabeledContent>
-                                <GroupBox Header="User-defined InChIKey-Adduct-CCS text library"
+                                <GroupBox Header="用户自定义 InChIKey-加合离子-CCS 文本库"
                                                       IsEnabled="{Binding IsUsePredictedCcsForStructureElucidation.Value}"
                                                       BorderThickness="0"
                                                       FontStyle="Italic"
@@ -741,7 +741,7 @@
                                             <ColumnDefinition Width="60"/>
                                         </Grid.ColumnDefinitions>
                                         <Label Grid.Column="0"
-                                                           Content="File path:"
+                                                           Content="文件路径："
                                                            FontStyle="Italic"
                                                            Margin="8,0,0,0"/>
                                         <TextBox Grid.Column="1"
@@ -752,19 +752,19 @@
                                                              VerticalAlignment="Center">
                                             <TextBox.ToolTip>
                                                 <TextBlock>
-                                                    File format (tab-delimited text) <LineBreak />
-                                                    Header: [0] InChIKey [1] Adduct type [2] CCS <LineBreak />
-                                                    From second row (ex.):  <LineBreak />
-                                                    AAAAAAAAAAAAAA-AAAAAAAAAA-A (tab) [M+H]+ (tab) 3.2 <LineBreak />
-                                                    BBBBBBBBBBBBBB-BBBBBBBBBB-B (tab) [M+NH4]+ (tab) 3.5 <LineBreak />
-                                                    CCCCCCCCCCCCCC-CCCCCCCCCC-C (tab) [M+Na]+ (tab) 2.6 <LineBreak />
-                                                    DDDDDDDDDDDDDD-DDDDDDDDDD-D (tab) [M+H]+ (tab) 3.3
+                                                    文件格式（制表符分隔文本） <LineBreak />
+                                                    表头：[0] InChIKey [1] 加合类型 [2] CCS <LineBreak />
+                                                    从第二行起（示例）：  <LineBreak />
+                                                    AAAAAAAAAAAAAA-AAAAAAAAAA-A (制表符) [M+H]+ (制表符) 3.2 <LineBreak />
+                                                    BBBBBBBBBBBBBB-BBBBBBBBBB-B (制表符) [M+NH4]+ (制表符) 3.5 <LineBreak />
+                                                    CCCCCCCCCCCCCC-CCCCCCCCCC-C (制表符) [M+Na]+ (制表符) 2.6 <LineBreak />
+                                                    DDDDDDDDDDDDDD-DDDDDDDDDD-D (制表符) [M+H]+ (制表符) 3.3
                                                 </TextBlock>
                                             </TextBox.ToolTip>
                                         </TextBox>
                                         <Button Grid.Column="2"
                                                 Name="Button_CcsAdductInChIKeyDictionaryFilepath_Browse"
-                                                Content="Select"
+                                                Content="选择"
                                                 Click="Button_CcsAdductInChiKeyDictionaryFilepath_Browse_Click"
                                                 Margin="8,0,0,0"/>
                                     </Grid>
@@ -775,7 +775,7 @@
                             <GroupBox.Header>
                                 <CheckBox IsChecked="{Binding IsUseExperimentalCcsForSpectralSearching.Value}"
                                           VerticalContentAlignment="Center">
-                                    <Label Content="Use experimental CCS values for searching"/>
+                                    <Label Content="使用实验 CCS 值进行检索"/>
                                 </CheckBox>
                             </GroupBox.Header>
                             <StackPanel Margin="8,0,0,0">
@@ -791,7 +791,7 @@
                             <GroupBox.Header>
                                 <CheckBox IsChecked="{Binding IsUseCcsForFilteringCandidates.Value}"
                                           VerticalContentAlignment="Center">
-                                    <Label Content="Use CCS to 'exclude' candidates"/>
+                                    <Label Content="使用 CCS “排除”候选物"/>
                                 </CheckBox>
                             </GroupBox.Header>
                         </GroupBox>

@@ -34,11 +34,11 @@
                           Style="{StaticResource VerticalConcatChart}">
             <chart:MultiChart.ContextMenu>
                 <ContextMenu>
-                    <MenuItem Header="Show MS2 spectrum list of all samples"
-                              ToolTip="Draw the MS2 spectrum of every sample of this spot side by side, the representative sample first."
+                    <MenuItem Header="显示所有样品的 MS2 谱图列表"
+                              ToolTip="并排绘制该对齐峰在所有样品中的 MS2 谱图，代表性样品排在首位。"
                               Command="{Binding PlacementTarget.DataContext.ShowMs2SpectrumListCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}, FallbackValue={x:Static common:NeverCommand.Instance}}"/>
                     <Separator/>
-                    <MenuItem Header="Change axis type of upper spectrum into.."
+                    <MenuItem Header="切换上方谱图坐标轴类型为..."
                               ItemsSource="{Binding Path=UpperVerticalAxisSelector.AxisItems}"
                               DisplayMemberPath="Label"
                               behavior:ItemSelectBehavior.SelectedItem="{Binding UpperVerticalAxisSelector.SelectedAxisItem}">
@@ -56,7 +56,7 @@
                             </Style>
                         </MenuItem.ItemContainerStyle>
                     </MenuItem>
-                    <MenuItem Header="Change axis type of lower spectrum into.."
+                    <MenuItem Header="切换下方谱图坐标轴类型为..."
                               ItemsSource="{Binding Path=LowerVerticalAxisSelector.AxisItems}"
                               DisplayMemberPath="Label"
                               behavior:ItemSelectBehavior.SelectedItem="{Binding LowerVerticalAxisSelector.SelectedAxisItem}">
@@ -75,47 +75,47 @@
                         </MenuItem.ItemContainerStyle>
                     </MenuItem>
                     <Separator/>
-                    <MenuItem Header="Show all spectrum peak"
+                    <MenuItem Header="显示所有谱峰"
                               Command="{Binding PlacementTarget.DataContext.SwitchAllSpectrumCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}, FallbackValue={x:Static common:NeverCommand.Instance}}"/>
-                    <MenuItem Header="Show matched spectrum peak"
+                    <MenuItem Header="显示匹配谱峰"
                               Command="{Binding PlacementTarget.DataContext.SwitchCompareSpectrumCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}, FallbackValue={x:Static common:NeverCommand.Instance}}"/>
-                    <MenuItem Header="Save upper spectrum as nist format"
+                    <MenuItem Header="上方谱图另存为 NIST 格式"
                               Command="{Binding PlacementTarget.DataContext.SaveUpperSpectrumCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}, FallbackValue={x:Static common:NeverCommand.Instance}}"/>
-                    <MenuItem Header="Save lower spectrum as nist format"
+                    <MenuItem Header="下方谱图另存为 NIST 格式"
                               Command="{Binding PlacementTarget.DataContext.SaveLowerSpectrumCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}, FallbackValue={x:Static common:NeverCommand.Instance}}"/>
-                    <MenuItem Header="Save matched spectrum as table format"
+                    <MenuItem Header="已匹配谱图另存为表格格式"
                               Command="{Binding PlacementTarget.DataContext.SaveMatchedSpectraCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}, FallbackValue={x:Static common:NeverCommand.Instance}}"/>
                     <Separator/>
-                    <MenuItem Header="Copy upper spectrum as table" Command="{Binding PlacementTarget.DataContext.UpperSpectrumViewModel.CopyAsTableCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                    <MenuItem Header="Save upper spectrum as table" Command="{Binding PlacementTarget.DataContext.UpperSpectrumViewModel.SaveAsTableCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                    <MenuItem Header="Copy lower spectrum as table" Command="{Binding PlacementTarget.DataContext.LowerSpectrumViewModel.CopyAsTableCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                    <MenuItem Header="Save lower spectrum as table" Command="{Binding PlacementTarget.DataContext.LowerSpectrumViewModel.SaveAsTableCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                    <MenuItem Header="Save image as...">
-                        <MenuItem Header="Save formatted image"
+                    <MenuItem Header="将上方谱图复制为表格" Command="{Binding PlacementTarget.DataContext.UpperSpectrumViewModel.CopyAsTableCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                    <MenuItem Header="上方谱图另存为表格" Command="{Binding PlacementTarget.DataContext.UpperSpectrumViewModel.SaveAsTableCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                    <MenuItem Header="将下方谱图复制为表格" Command="{Binding PlacementTarget.DataContext.LowerSpectrumViewModel.CopyAsTableCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                    <MenuItem Header="下方谱图另存为表格" Command="{Binding PlacementTarget.DataContext.LowerSpectrumViewModel.SaveAsTableCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                    <MenuItem Header="图像另存为...">
+                        <MenuItem Header="保存格式化图像"
                                   Command="{StaticResource ReverseMsSpectrumSaveEmfCommand}"
                                   CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                        <MenuItem Header="Save as emf"
+                        <MenuItem Header="保存为 EMF"
                                   Command="{x:Static io:SaveImageAsCommand.EmfInstance}"
                                   CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                        <MenuItem Header="Save as png"
+                        <MenuItem Header="保存为 PNG"
                                   Command="{x:Static io:SaveImageAsCommand.PngInstance}"
                                   CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                     </MenuItem>
-                    <MenuItem Header="Save image using dialog"
+                    <MenuItem Header="通过对话框保存图像"
                               Command="{x:Static io:SaveImageAsWithDialogCommand.Instance}"
                               CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                    <MenuItem Header="Copy image as...">
-                        <MenuItem Header="Copy formatted image"
+                    <MenuItem Header="复制图像为...">
+                        <MenuItem Header="复制格式化图像"
                                   Command="{StaticResource ReverseMsSpectrumCopyEmfCommand}"
                                   CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                        <MenuItem Header="Copy as emf"
+                        <MenuItem Header="复制为 EMF"
                                   Command="{x:Static io:CopyImageAsCommand.EmfInstance}"
                                   CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                        <MenuItem Header="Copy as png"
+                        <MenuItem Header="复制为 PNG"
                                   Command="{x:Static io:CopyImageAsCommand.BitmapInstance}"
                                   CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                     </MenuItem>
-                    <MenuItem Header="Copy image using dialog"
+                    <MenuItem Header="通过对话框复制图像"
                               Command="{x:Static io:CopyImageAsWithDialogCommand.Instance}"
                               CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                 </ContextMenu>
@@ -142,7 +142,7 @@
                                         </Style.Triggers>
                                     </Style>
                                 </StackPanel.Style>
-                                <TextBlock Text="Loading ..." HorizontalAlignment="Center" FontSize="16" Margin="16"/>
+                                <TextBlock Text="正在加载..." HorizontalAlignment="Center" FontSize="16" Margin="16"/>
                                 <ProgressBar IsIndeterminate="True" HorizontalAlignment="Center" Width="160" Height="16"/>
                             </StackPanel>
                             <chart:LineSpectrumControlSlim x:Name="MS2Line"
@@ -159,7 +159,7 @@
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Text="m/z: "/>
                                             <TextBlock Text="{mass:MassBinding FocusedItem.Mass, Format=G}"/>
-                                            <TextBlock Text=" Intensity: "/>
+                                            <TextBlock Text=" 强度："/>
                                             <TextBlock Text="{Binding FocusedItem.Intensity}"/>
                                         </StackPanel>
                                     </ToolTip>
@@ -171,7 +171,7 @@
             </ItemsControl>
 
             <Grid core:ChartBaseControl.FlippedY="False" core:ChartBaseControl.VerticalAxis="{Binding LowerVerticalAxis.Value}">
-                <TextBlock Text="No information" FontSize="24"
+                <TextBlock Text="无信息" FontSize="24"
                            HorizontalAlignment="Center"
                            VerticalAlignment="Center">
                     <TextBlock.Style>
@@ -220,9 +220,9 @@
                 </Grid>
             </Grid>
         </chart:MultiChart>
-        <TextBlock Text="Measurement" FontStyle="Italic" FontFamily="Calibri"
+        <TextBlock Text="测量" FontStyle="Italic" FontFamily="Calibri"
                    VerticalAlignment="Top" HorizontalAlignment="Right" />
-        <TextBlock Text="Reference" FontStyle="Italic" FontFamily="Calibri"
+        <TextBlock Text="参考" FontStyle="Italic" FontFamily="Calibri"
                    VerticalAlignment="Bottom" HorizontalAlignment="Right"
                    Margin="0,0,5,5"/>
     </Grid>

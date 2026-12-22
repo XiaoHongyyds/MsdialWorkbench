@@ -7,33 +7,33 @@
            xmlns:vm="clr-namespace:CompMs.App.Msdial.ViewModel.Core"
            mc:Ignorable="d" 
            d:DataContext="{d:DesignInstance Type={x:Type vm:MethodViewModel}}"
-           Header="Search"
+           Header="检索"
            KeyTip="S">
     <RibbonTab.Resources>
         <ResourceDictionary Source="pack://application:,,,/Msdial;component/View/MainWindowStyle.xaml"/>
     </RibbonTab.Resources>
     <RibbonGroup>
-        <RibbonButton Label="MS/MS fragment searcher" LargeImageSource="{StaticResource Fragment_search_is}"
+        <RibbonButton Label="MS/MS 碎片检索" LargeImageSource="{StaticResource Fragment_search_is}"
                       Command="{Binding ShowFragmentSearchSettingCommand, Mode=OneTime, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="F"
-                      ToolTip="The unique product ion or neutral loss can be examined."/>
-        <RibbonButton Label="Spectral search" LargeImageSource="{StaticResource Spectral_library_search_is}"
+                      ToolTip="可检索特征碎片离子或中性丢失。"/>
+        <RibbonButton Label="谱库检索" LargeImageSource="{StaticResource Spectral_library_search_is}"
                       IsEnabled="False"
                       KeyTip="S"/>
-        <RibbonButton Label="MassQL search" LargeImageSource="{StaticResource MassQL_icon_is}"
+        <RibbonButton Label="MassQL 检索" LargeImageSource="{StaticResource MassQL_icon_is}"
                       Command="{Binding ShowMassqlSearchSettingCommand, Mode=OneTime, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="T"/>
-        <RibbonSplitButton Label="MS-FINDER search" LargeImageSource="{StaticResource Msfinder_is}"
+        <RibbonSplitButton Label="MS-FINDER 检索" LargeImageSource="{StaticResource Msfinder_is}"
                            Command="{Binding ShowMsfinderSettingViewCommand, Mode=OneWay, FallbackValue={x:Static common:NeverCommand.Instance}}"
                            KeyTip="M">
             <RibbonGallery>
-                <RibbonMenuItem Header="Batch analysis" Command="{Binding ShowMsfinderSettingViewCommand, Mode=OneWay, FallbackValue={x:Static common:NeverCommand.Instance}}" KeyTip="B"/>
-                <RibbonMenuItem Header="Parameter setting" Command="{Binding ShowMsfinderSettingViewCommand, Mode=OneWay, FallbackValue={x:Static common:NeverCommand.Instance}}" ToolTip="MS-FINDER setting" KeyTip="P"/>
-                <RibbonMenuItem Header="Use external MS-FINDER" Command="{Binding GoToMsfinderCommand, Mode=OneWay, FallbackValue={x:Static common:NeverCommand.Instance}}" KeyTip="F"/>
+                <RibbonMenuItem Header="批量分析" Command="{Binding ShowMsfinderSettingViewCommand, Mode=OneWay, FallbackValue={x:Static common:NeverCommand.Instance}}" KeyTip="B"/>
+                <RibbonMenuItem Header="参数设置" Command="{Binding ShowMsfinderSettingViewCommand, Mode=OneWay, FallbackValue={x:Static common:NeverCommand.Instance}}" ToolTip="MS-FINDER 设置" KeyTip="P"/>
+                <RibbonMenuItem Header="使用外部 MS-FINDER" Command="{Binding GoToMsfinderCommand, Mode=OneWay, FallbackValue={x:Static common:NeverCommand.Instance}}" KeyTip="F"/>
             </RibbonGallery>
         </RibbonSplitButton>
                            
-        <RibbonButton Label="Find target compounds"
+        <RibbonButton Label="查找目标化合物"
                       Command="{Binding AlignmentViewModel.Value.ShowFindCompoundSpotViewCommand, Mode=OneWay, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="C"/>
     </RibbonGroup>

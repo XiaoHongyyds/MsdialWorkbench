@@ -10,7 +10,7 @@
              d:DesignHeight="450" d:DesignWidth="800">
     <GroupBox BorderThickness="0">
         <GroupBox.Header>
-            <Label Content="Adduct ion setting" FontStyle="Italic"/>
+            <Label Content="加合离子设置" FontStyle="Italic"/>
         </GroupBox.Header>
         <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
             <Grid.RowDefinitions>
@@ -19,7 +19,7 @@
             </Grid.RowDefinitions>
             <StackPanel Grid.Row="0">
                 <StackPanel Orientation="Horizontal" Margin="8,4">
-                    <TextBlock Text="Adduct:"/>
+                    <TextBlock Text="加合离子："/>
                     <TextBox Text="{Binding UserDefinedAdductName.Value, UpdateSourceTrigger=PropertyChanged}"
                              Width="120"
                              Margin="8,0"/>
@@ -31,10 +31,10 @@
                 <StackPanel Orientation="Horizontal"
                             HorizontalAlignment="Right"
                             Margin="8,4">
-                    <Button Content="Add user-defined adduct"
+                    <Button Content="添加自定义加合离子"
                             Command="{Binding AddCommand}"
                             Width="160" />
-                    <Button Content="Remove selected adduct"
+                    <Button Content="移除所选加合离子"
                             Command="{Binding RemoveCommand}"
                             Width="160" Margin="8,0"/>
                 </StackPanel>
@@ -55,11 +55,11 @@
                 </DataGrid.ColumnHeaderStyle>
 
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Molecular species" Width="2*" Binding="{Binding AdductIonName}" IsReadOnly="True" />
-                    <DataGridTextColumn Header="Charge" Width="*" Binding="{Binding ChargeNumber}" IsReadOnly="True" />
-                    <DataGridTextColumn Header="Accurate mass [Da]" Width="2*" Binding="{Binding AdductIonAccurateMass}" IsReadOnly="True" />
+                    <DataGridTextColumn Header="分子种" Width="2*" Binding="{Binding AdductIonName}" IsReadOnly="True" />
+                    <DataGridTextColumn Header="电荷" Width="*" Binding="{Binding ChargeNumber}" IsReadOnly="True" />
+                    <DataGridTextColumn Header="精确质量 [Da]" Width="2*" Binding="{Binding AdductIonAccurateMass}" IsReadOnly="True" />
                    
-                    <DataGridTemplateColumn Width="80" Header="Included">
+                    <DataGridTemplateColumn Width="80" Header="已包含">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <CheckBox IsChecked="{Binding Path=IsIncluded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 

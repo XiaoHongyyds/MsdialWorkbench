@@ -1,4 +1,4 @@
-using CompMs.Common.Components;
+﻿using CompMs.Common.Components;
 using CompMs.Common.Enum;
 using CompMs.Common.Extension;
 using CompMs.Common.Parser;
@@ -91,7 +91,7 @@ internal static class RetentionTimeCorrectionProcess {
         var auditPath = Path.Combine(outputFolder, auditName);
         WriteSelectionFile(auditPath, analysisFiles, detectedRts);
         Console.WriteLine($"RT correction peak selections: {auditPath}");
-        Console.WriteLine("RT correction finished.");
+        Console.WriteLine("RT 校正已完成。");
     }
 
     public static void WriteSelectionFile(

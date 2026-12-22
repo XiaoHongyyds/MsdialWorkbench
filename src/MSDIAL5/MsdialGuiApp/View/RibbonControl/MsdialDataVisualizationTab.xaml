@@ -9,49 +9,49 @@
            xmlns:enum="clr-namespace:CompMs.Common.Enum;assembly=Common"
            mc:Ignorable="d"
            d:DataContext="{d:DesignInstance Type={x:Type vm:MethodViewModel}}"
-           Header="Data visualization"
+           Header="数据可视化"
            KeyTip="D">
     <RibbonTab.Resources>
         <ResourceDictionary Source="pack://application:,,,/Msdial;component/View/MainWindowStyle.xaml"/>
     </RibbonTab.Resources>
     <RibbonGroup>
-        <RibbonButton Label="Normalization" LargeImageSource="{StaticResource Data_normalization_is}"
+        <RibbonButton Label="归一化" LargeImageSource="{StaticResource Data_normalization_is}"
                       Command="{Binding AlignmentViewModel.Value.ShowNormalizationSettingCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="N"/>
-        <RibbonButton Label="MS-CleanR peak filtering" LargeImageSource="{StaticResource MsCleanR_icon_is}"
+        <RibbonButton Label="MS-CleanR 峰筛选" LargeImageSource="{StaticResource MsCleanR_icon_is}"
                       Command="{Binding ShowMscleanrFilterSettingCommand, Mode=OneTime, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="C"/>
-        <RibbonButton Label="Re-run lipid RT check" LargeImageSource="{StaticResource LipidRtCheck_icon_is}"
+        <RibbonButton Label="重新运行脂质 RT 检查" LargeImageSource="{StaticResource LipidRtCheck_icon_is}"
                       Command="{Binding ShowLipidRtCheckSettingCommand, Mode=OneTime, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       ToolTipTitle="Re-run lipid RT check"
                       ToolTipDescription="LC-MS lipidomics: checks the retention-time order of the lipid annotations of the loaded alignment result and updates its automatic Lipid RT check passed tag."
                       KeyTip="L"/>
-        <RibbonButton Label="Tables for Proteomics" LargeImageSource="{StaticResource TreeForProteomics_icon_is}"
+        <RibbonButton Label="蛋白质组学数据表" LargeImageSource="{StaticResource TreeForProteomics_icon_is}"
                       Command="{Binding ShowProteinGroupTableCommand, Mode=OneTime, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="T"/>
-        <RibbonButton Label="Principal component analysis" LargeImageSource="{StaticResource PCA_is}"
+        <RibbonButton Label="主成分分析 (PCA)" LargeImageSource="{StaticResource PCA_is}"
                       Command="{Binding AlignmentViewModel.Value.ShowMultivariateAnalysisSettingCommand, Mode=OneWay, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       CommandParameter="{x:Static enum:MultivariateAnalysisOption.Pca}"
                       KeyTip="P"/>
-        <RibbonButton Label="Partial least squares" LargeImageSource="{StaticResource PLS_is}"
+        <RibbonButton Label="偏最小二乘法 (PLS)" LargeImageSource="{StaticResource PLS_is}"
                       Command="{Binding AlignmentViewModel.Value.ShowMultivariateAnalysisSettingCommand, Mode=OneWay, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       CommandParameter="{x:Static enum:MultivariateAnalysisOption.Plsr}"
                       KeyTip="R"/>
-        <RibbonButton Label="Partial least squares" LargeImageSource="{StaticResource PLS-DA_is}"
+        <RibbonButton Label="偏最小二乘法 (PLS)" LargeImageSource="{StaticResource PLS-DA_is}"
                       Command="{Binding AlignmentViewModel.Value.ShowMultivariateAnalysisSettingCommand, Mode=OneWay, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       CommandParameter="{x:Static enum:MultivariateAnalysisOption.Plsda}"
                       KeyTip="D"/>
-        <RibbonButton Label="Hierarchical clustering analysis" LargeImageSource="{StaticResource HCA_is}"
+        <RibbonButton Label="层次聚类分析 (HCA)" LargeImageSource="{StaticResource HCA_is}"
                       Command="{Binding AlignmentViewModel.Value.ShowMultivariateAnalysisSettingCommand, Mode=OneWay, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       CommandParameter="{x:Static enum:MultivariateAnalysisOption.Hca}"
                       KeyTip="H"/>
-        <RibbonButton Label="Molecular spectrum networking" LargeImageSource="{StaticResource Molecular_networking_is}"
+        <RibbonButton Label="分子质谱网络" LargeImageSource="{StaticResource Molecular_networking_is}"
                       Command="{Binding ShowMolecularNetworkingVisualizationSettingCommand, Mode=OneTime, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="M"/>
-        <RibbonButton Label="Pathway" LargeImageSource="{StaticResource Pathway_is}"
+        <RibbonButton Label="通路" LargeImageSource="{StaticResource Pathway_is}"
                       IsEnabled="False"
                       KeyTip="W"/>
-        <RibbonButton Label="Notame (two-parameter processing tool)" LargeImageSource="{StaticResource Notame_is}"
+        <RibbonButton Label="Notame（双因子处理工具）" LargeImageSource="{StaticResource Notame_is}"
                       Command="{Binding NotameViewModel.ShowSettingViewCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="B"/>
     </RibbonGroup>

@@ -30,8 +30,8 @@
             <ribbon:MsdialApplicationMenu DataContext="{Binding Path=(Window.DataContext), RelativeSource={RelativeSource AncestorType=Window}}"/>
         </Ribbon.ApplicationMenu>
         <Ribbon.ContextualTabGroups>
-            <RibbonContextualTabGroup Header="Graph tools" Visibility="Visible" Background="{StaticResource MainThemeColor}"/>
-            <RibbonContextualTabGroup Header="Imaging" Visibility="Visible" Background="{StaticResource MainThemeColor}"/>
+            <RibbonContextualTabGroup Header="图形工具" Visibility="Visible" Background="{StaticResource MainThemeColor}"/>
+            <RibbonContextualTabGroup Header="成像" Visibility="Visible" Background="{StaticResource MainThemeColor}"/>
         </Ribbon.ContextualTabGroups>
 
         <ribbon:MsdialProcessingTab DataContext="{Binding Path=(Window.DataContext), RelativeSource={RelativeSource AncestorType=Window}}"/>

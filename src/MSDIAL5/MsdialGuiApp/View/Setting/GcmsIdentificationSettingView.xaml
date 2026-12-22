@@ -39,19 +39,19 @@
         <StackPanel>
             <GroupBox>
                 <GroupBox.Header>
-                    <TextBlock Text="Retention time setting" FontStyle="Italic"/>
+                    <TextBlock Text="保留时间设置" FontStyle="Italic"/>
                 </GroupBox.Header>
                 <StackPanel>
                     <ui:LabeledContent PrependLabel="RI or RT:">
                         <StackPanel Orientation="Horizontal" Margin="0">
-                            <RadioButton Content="Use retention index (RI)" IsChecked="{Binding UseRI.Value}"/>
-                            <RadioButton Content="Use retention time (min)" IsChecked="{Binding UseRT.Value}" d:IsChecked="True"/>
+                            <RadioButton Content="使用保留指数 (RI)" IsChecked="{Binding UseRI.Value}"/>
+                            <RadioButton Content="使用保留时间 (min)" IsChecked="{Binding UseRT.Value}" d:IsChecked="True"/>
                         </StackPanel>
                     </ui:LabeledContent>
                     <ui:LabeledContent PrependLabel="Index file:"
-                                       ToolTip="Carbon number and retention time dictionaly for RI calculation">
+                                       ToolTip="用于 RI 计算的碳数-保留时间词典">
                         <StackPanel Orientation="Horizontal" Margin="0">
-                            <Button Content="Set" Command="{Binding Path=IndexFileSetCommand, Mode=OneTime}"
+                            <Button Content="设置" Command="{Binding Path=IndexFileSetCommand, Mode=OneTime}"
                                     Width="64"/>
                             <TextBlock Margin="8,0">
                                 <TextBlock.Style>
@@ -72,17 +72,17 @@
 
             <GroupBox>
                 <GroupBox.Header>
-                    <TextBlock Text="MSP file and identification setting" FontStyle="Italic"/>
+                    <TextBlock Text="MSP 文件与鉴定设置" FontStyle="Italic"/>
                 </GroupBox.Header>
                 <StackPanel>
-                    <ui:ExecutableBar Label="MSP file:"
+                    <ui:ExecutableBar Label="MSP 文件："
                                       ButtonContent="Browse"
                                       Command="{Binding BrowseMspCommand, Mode=OneTime}"
                                       Style="{StaticResource AlignedExecutableBar}">
                         <ui:ExecutableBar.ToolTip>
                             <TextBlock>
-                                If you select FAMEs as RI, you do not have to select a msp since MS-DIAL has the Fiehn library internally.<LineBreak /> 
-                                But of course, you can select your own MSP file from here.
+                                若选择 FAMEs 作为保留指数，无需另选 MSP 文件，MS-DIAL 已内置 Fiehn 谱库。<LineBreak /> 
+                                当然，您也可以在此选择自定义的 MSP 谱库文件。
                             </TextBlock>
                         </ui:ExecutableBar.ToolTip>
                         <TextBox Text="{Binding Path=MspFilePath.Value}" />
@@ -103,7 +103,7 @@
                         <TextBox Text="{Binding SearchParameter.Ms1Tolerance.Value}" IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"/>
                     </ui:LabeledContent>
                     <ui:LabeledContent PrependLabel="Weighted dot product score cut off:"
-                                       ToolTip="EI similarity">
+                                       ToolTip="EI 相似度">
                         <TextBox Text="{Binding SearchParameter.WeightedDotProductCutOff.Value}" IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"/>
                     </ui:LabeledContent>
                     <ui:LabeledContent PrependLabel="Dot product score cut off:">
@@ -116,19 +116,19 @@
                         <TextBox Text="{Binding SearchParameter.TotalScoreCutoff.Value}" IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"/>
                     </ui:LabeledContent>
                     <ui:LabeledContent PrependLabel="Use retention information for scoring:"
-                                       ToolTip="If unchecked, RT similarity is not used in total score.">
+                                       ToolTip="取消勾选后，总分中不再计入 RT 相似度。">
                         <CheckBox IsChecked="{Binding SearchParameter.IsUseTimeForAnnotationScoring.Value}"/>
                     </ui:LabeledContent>
                     <ui:LabeledContent PrependLabel="Use retention information for filtering:"
-                                       ToolTip="If checked, RT is used for filtering candidates out.">
+                                       ToolTip="勾选后，使用 RT 筛选排除候选物。">
                         <CheckBox IsChecked="{Binding SearchParameter.IsUseTimeForAnnotationFiltering.Value}"/>
                     </ui:LabeledContent>
                     <ui:LabeledContent PrependLabel="Use quant masses defined in MSP format file:"
-                                       ToolTip="If checked, the quant mass of identified metabolites was calculated by the information of 'QUANTMASS: ' field in MSP.">
+                                       ToolTip="勾选后，已鉴定代谢物的定量离子将依据 MSP 中的 'QUANTMASS: ' 字段计算。">
                         <CheckBox IsChecked="{Binding UseQuantMassesDefinedInMsp.Value}"/>
                     </ui:LabeledContent>
                     <ui:LabeledContent PrependLabel="Only report the top hit:"
-                                       ToolTip="One result having the top score will be reported as a result of the post identification process.">
+                                       ToolTip="仅报告得分最高的 1 条后鉴定结果。">
                         <CheckBox IsChecked="{Binding OnlyReportTopHit.Value}"/>
                     </ui:LabeledContent>
                 </StackPanel>

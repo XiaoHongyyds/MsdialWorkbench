@@ -28,7 +28,7 @@
     <Grid>
         <Grid.ContextMenu>
             <ContextMenu>
-                <MenuItem Header="Change data source to.."
+                <MenuItem Header="切换数据源为..."
                           ItemsSource="{Binding PlacementTarget.DataContext.BarItemsLoaderDataViewModels, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
                           DisplayMemberPath="Label">
                     <MenuItem.ItemContainerStyle>
@@ -39,25 +39,25 @@
                     </MenuItem.ItemContainerStyle>
                 </MenuItem>
                 <Separator/>
-                <MenuItem Header="Save image using dialog"
+                <MenuItem Header="通过对话框保存图像"
                           Command="{x:Static io:SaveImageAsWithDialogCommand.Instance}"
                           CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                <MenuItem Header="Save image as...">
-                    <MenuItem Header="Save as emf"
+                <MenuItem Header="图像另存为...">
+                    <MenuItem Header="保存为 EMF"
                               Command="{x:Static io:SaveImageAsCommand.EmfInstance}"
                               CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                    <MenuItem Header="Save as png"
+                    <MenuItem Header="保存为 PNG"
                               Command="{x:Static io:SaveImageAsCommand.PngInstance}"
                               CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                 </MenuItem>
-                <MenuItem Header="Copy image using dialog"
+                <MenuItem Header="通过对话框复制图像"
                           Command="{x:Static io:CopyImageAsWithDialogCommand.Instance}"
                           CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                <MenuItem Header="Copy image as...">
-                    <MenuItem Header="Copy as emf"
+                <MenuItem Header="复制图像为...">
+                    <MenuItem Header="复制为 EMF"
                               Command="{x:Static io:CopyImageAsCommand.EmfInstance}"
                               CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                    <MenuItem Header="Copy as png"
+                    <MenuItem Header="复制为 PNG"
                               Command="{x:Static io:CopyImageAsCommand.BitmapInstance}"
                               CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                 </MenuItem>
@@ -94,9 +94,9 @@
                 <chart:BarControl.ToolTip>
                     <ToolTip DataContext="{Binding Path=PlacementTarget, RelativeSource={RelativeSource Self}}">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="Class: "/>
+                            <TextBlock Text="组别："/>
                             <TextBlock Text="{Binding FocusedItem.Class}"/>
-                            <TextBlock Text=" Height: "/>
+                            <TextBlock Text=" 峰高："/>
                             <TextBlock Text="{Binding FocusedItem.Height}"/>
                         </StackPanel>
                     </ToolTip>
@@ -111,7 +111,7 @@
         </chart:MultiChart>
         <StackPanel Visibility="{Binding IsLoading.Value, Converter={StaticResource ResourceKey=BooleanToVisibility}}"
                     VerticalAlignment="Center" MaxWidth="100">
-            <TextBlock Text="Loading..."
+            <TextBlock Text="正在加载..."
                        HorizontalAlignment="Center"
                        FontSize="16"/>
             <ProgressBar IsIndeterminate="True"

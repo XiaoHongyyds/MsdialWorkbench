@@ -28,25 +28,25 @@
 
         <GroupBox BorderThickness="0" Grid.Row="0">
             <GroupBox.Header>
-                <Label Content="Deconvolution parameters" FontStyle="Italic"/>
+                <Label Content="解卷积参数" FontStyle="Italic"/>
             </GroupBox.Header>
             <StackPanel Margin="8,0">
                 <ui:LabeledContent PrependLabel="Sigma window value:"
                                    Style="{StaticResource AlignedContent}"
-                                   ToolTip="Recommend: 0.1-1.0">
+                                   ToolTip="推荐：0.1-1.0">
                     <TextBox Text="{Binding SigmaWindowValue.Value}"
                              IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"/>
                 </ui:LabeledContent>
                 <ui:LabeledContent PrependLabel="MS/MS abundance cut off:"
                                    AppendLabel="amplitude"
-                                   ToolTip="Recommend: 0-100"
+                                   ToolTip="推荐：0-100"
                                    Style="{StaticResource AlignedContent}">
                     <TextBox Text="{Binding AmplitudeCutoff.Value}"
                              IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"/>
                 </ui:LabeledContent>
                 <ui:LabeledContent PrependLabel="MS/MS relative abundance cut off:"
                                    AppendLabel="%"
-                                   ToolTip="Recommend: 0-100"
+                                   ToolTip="推荐：0-100"
                                    Style="{StaticResource AlignedContent}">
                     <TextBox Text="{Binding RelativeAmplitudeCutoff.Value}"
                              IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"/>
@@ -54,7 +54,7 @@
             </StackPanel>
         </GroupBox>
 
-        <Expander Header="Advanced"
+        <Expander Header="高级"
                   Grid.Row="1"
                   d:IsExpanded="True">
 
@@ -63,7 +63,7 @@
                                    Style="{StaticResource AlignedContent}">
                     <CheckBox IsChecked="{Binding Path=RemoveAfterPrecursor.Value}"
                               IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"
-                              ToolTip="If you want to remove the ions after precursor, please check."/>
+                              ToolTip="如需移除母离子 m/z 之后的碎片离子，请勾选。"/>
                 </ui:LabeledContent>
 
                 <ui:LabeledContent PrependLabel="Keep the isotopic ions until:"
@@ -72,14 +72,14 @@
                     <TextBox Text="{Binding KeptIsotopeRange.Value}"
                              IsEnabled="{Binding Path=RemoveAfterPrecursor.Value}"
                              IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"
-                             ToolTip="Recommend: 0.5-3"/>
+                             ToolTip="推荐：0.5-3"/>
                 </ui:LabeledContent>
 
                 <ui:LabeledContent PrependLabel="Keep the isotopic ions w/o MS2Dec:"
                                    Style="{StaticResource AlignedContent}">
                     <CheckBox IsChecked="{Binding Path=KeepOriginalPrecurosrIsotopes.Value}"
                               IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"
-                              ToolTip="If you want to keep the original precursor's isotopic ions, please check."/>
+                              ToolTip="如需保留原母离子的同位素离子，请勾选。"/>
                 </ui:LabeledContent>
 
                 <ui:LabeledContent PrependLabel="Run RT deconvolution:"
@@ -88,7 +88,7 @@
                               IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}" />
                     <ui:LabeledContent.ToolTip>
                         <TextBlock>
-                            If unchecked, chromatogram based deconvolution will not be executed.
+                            取消勾选后，将不执行基于色谱图的解卷积。
                         </TextBlock>
                     </ui:LabeledContent.ToolTip>
                 </ui:LabeledContent>
@@ -100,18 +100,18 @@
                                   IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}" />
                         <ui:LabeledContent.ToolTip>
                             <TextBlock>
-                                If checked, the weakest ions of each MS/MS spectrum are dropped after deconvolution until its spectral entropy
+                                勾选后，解卷积后将丢弃每张 MS/MS 谱图中最弱的离子，直至其谱图熵
                                 <LineBreak/>
-                                (natural logarithm, Li et al. 2021) is at most the maximum below. Ions of equal intensity go together, and a spectrum
+                                （自然对数，Li 等 2021）不超过以下上限。相同强度的离子将一并处理，且一张谱图
                                 <LineBreak/>
-                                that would keep fewer than 3 ions is kept as it is. Annotation, alignment and exports all use the cleaned spectra.
+                                （若清理后剩余峰少于 3 个，则保留原谱图；注释、峰对齐和导出均使用清理后的谱图）。
                             </TextBlock>
                         </ui:LabeledContent.ToolTip>
                     </ui:LabeledContent>
 
                     <ui:LabeledContent PrependLabel="Maximum spectral entropy:"
                                        Style="{StaticResource AlignedContent}"
-                                       ToolTip="Default: 4.5">
+                                       ToolTip="默认：4.5">
                         <TextBox Text="{Binding MsmsMaxSpectralEntropy.Value}"
                                  IsEnabled="{Binding Path=IsDoMsmsEntropyCleanup.Value}"
                                  IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"/>
@@ -120,7 +120,7 @@
                     <ui:LabeledContent PrependLabel="Never drop ions above:"
                                        AppendLabel="% of base peak"
                                        Style="{StaticResource AlignedContent}"
-                                       ToolTip="0 turns this protection off (default).">
+                                       ToolTip="0 表示关闭此保护（默认）。">
                         <TextBox Text="{Binding MsmsEntropyCleanupProtectedPercentOfBasePeak.Value}"
                                  IsEnabled="{Binding Path=IsDoMsmsEntropyCleanup.Value}"
                                  IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"/>

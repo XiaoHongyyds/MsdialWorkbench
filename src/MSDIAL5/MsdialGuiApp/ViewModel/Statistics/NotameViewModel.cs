@@ -104,7 +104,7 @@ namespace CompMs.App.Msdial.ViewModel.Statistics {
 
         private void BrowseDirectory() {
             var win = new Graphics.Window.SelectFolderDialog {
-                Title = "Choose an export folder.",
+                Title = "选择导出文件夹。",
             };
 
             if (win.ShowDialog() == Graphics.Window.DialogResult.OK) {
@@ -117,7 +117,7 @@ namespace CompMs.App.Msdial.ViewModel.Statistics {
 
         private void BrowseRDirectory() {
             var win = new Graphics.Window.SelectFolderDialog {
-                Title = "Choose R directory.",
+                Title = "选择 R 安装目录。",
             };
 
             if (win.ShowDialog() == Graphics.Window.DialogResult.OK) {
@@ -181,10 +181,10 @@ namespace CompMs.App.Msdial.ViewModel.Statistics {
                 packages.Add("TinyTeX (LaTeX distribution for PDF reports, if needed)");
             }
             var answer = MessageBox.Show(
-                "Notame needs these packages to continue.\r\n\r\n  " + string.Join("\r\n  ", packages) +
+                "Notame 需要以下 R 包才能继续：\r\n\r\n  " + string.Join("\r\n  ", packages) +
                 $"\r\n\r\nDownload and install these packages and their required dependencies using R at {requirements.RHome}?" +
-                "\r\n\r\nAfter setup, restart MS-DIAL and run Notame again.",
-                "Install Notame packages", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
+                "\r\n\r\n安装完成后，请重启 MS-DIAL 并再次运行 Notame。",
+                "安装 Notame 依赖包", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
             if (answer != MessageBoxResult.Yes) {
                 return;
             }
@@ -194,7 +194,7 @@ namespace CompMs.App.Msdial.ViewModel.Statistics {
                 using (publisher.Start()) {
                     await Notame.InstallPackagesAsync(requirements);
                 }
-                MessageBox.Show("Setup completed. Restart MS-DIAL and run Notame again.", "Notame");
+                MessageBox.Show("安装完成。请重启 MS-DIAL 并再次运行 Notame。", "Notame");
             }
             catch (System.Exception ex) {
                 NotamePackageDialog.Show("Notame package setup failed", ex.Message);

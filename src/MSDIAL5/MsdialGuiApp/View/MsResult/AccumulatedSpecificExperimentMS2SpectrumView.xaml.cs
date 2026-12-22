@@ -19,7 +19,7 @@ namespace CompMs.App.Msdial.View.MsResult
         private void BatchSaveViews(object sender, System.Windows.RoutedEventArgs e) {
             var sfd = new SelectFolderDialog
             {
-                Title = "Select folder to save images",
+                Title = "选择保存图像的文件夹",
             };
             if (sfd.ShowDialog() != DialogResult.OK) {
                 return;

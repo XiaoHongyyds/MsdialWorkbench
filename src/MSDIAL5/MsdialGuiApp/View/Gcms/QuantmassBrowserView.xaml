@@ -32,11 +32,11 @@
 
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID" Width="*" Binding="{Binding Path=MasterAlignmentID}" IsReadOnly="True" />
-                <DataGridTextColumn Header="Retention index" Width="*" Binding="{Binding Path=RI}" IsReadOnly="True" />
-                <DataGridTextColumn Header="RT(min)" Width="*" Binding="{Binding Path=RT, StringFormat=0.00}" IsReadOnly="True" />
-                <DataGridTextColumn Header="Metabolite name" Width="*" Binding="{Binding Path=Name}" IsReadOnly="True" />
+                <DataGridTextColumn Header="保留指数" Width="*" Binding="{Binding Path=RI}" IsReadOnly="True" />
+                <DataGridTextColumn Header="RT (min)" Width="*" Binding="{Binding Path=RT, StringFormat=0.00}" IsReadOnly="True" />
+                <DataGridTextColumn Header="代谢物名称" Width="*" Binding="{Binding Path=Name}" IsReadOnly="True" />
               
-                <DataGridTemplateColumn SortMemberPath="QuantMass" Width="*" Header="Quant mass" IsReadOnly="False">
+                <DataGridTemplateColumn SortMemberPath="QuantMass" Width="*" Header="定量离子" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBox Style="{StaticResource ResourceKey=ToolTipErrorStyle}" 
@@ -46,7 +46,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
 
-                <DataGridTextColumn Header="Library ID" Width="*" Binding="{Binding Path=ScanMatchResult.LibraryID}" IsReadOnly="True" />
+                <DataGridTextColumn Header="谱库 ID" Width="*" Binding="{Binding Path=ScanMatchResult.LibraryID}" IsReadOnly="True" />
             </DataGrid.Columns>
         </DataGrid>
     </Grid>

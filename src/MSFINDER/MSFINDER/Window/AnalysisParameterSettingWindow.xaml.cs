@@ -79,8 +79,8 @@ namespace Rfx.Riken.OsakaUniv
             if (this.analysisParameterSettingVM == null) return;
 
             var ofd = new OpenFileDialog();
-            ofd.Filter = "TEXT file(*.txt)|*.txt";
-            ofd.Title = "Import your own structure database";
+            ofd.Filter = "文本文件 (*.txt)|*.txt";
+            ofd.Title = "导入自定义结构数据库";
             ofd.RestoreDirectory = true;
 
             if (ofd.ShowDialog() == true)
@@ -94,8 +94,8 @@ namespace Rfx.Riken.OsakaUniv
             if (this.analysisParameterSettingVM == null) return;
 
             var ofd = new OpenFileDialog();
-            ofd.Filter = "MSP file(*.msp)|*.msp";
-            ofd.Title = "Import your own MSP format file";
+            ofd.Filter = "MSP 谱库文件 (*.msp)|*.msp";
+            ofd.Title = "导入自定义 MSP 谱库文件";
             ofd.RestoreDirectory = true;
 
             if (ofd.ShowDialog() == true)
@@ -108,8 +108,8 @@ namespace Rfx.Riken.OsakaUniv
             if (this.analysisParameterSettingVM == null) return;
 
             var ofd = new OpenFileDialog();
-            ofd.Filter = "Text file(*.txt)|*.txt";
-            ofd.Title = "Import your RT and SMILES dictionary";
+            ofd.Filter = "文本文件 (*.txt)|*.txt";
+            ofd.Title = "导入自定义 RT 与 SMILES 词典";
             ofd.RestoreDirectory = true;
 
             if (ofd.ShowDialog() == true) {
@@ -139,8 +139,8 @@ namespace Rfx.Riken.OsakaUniv
             if (this.analysisParameterSettingVM == null) return;
 
             var ofd = new OpenFileDialog();
-            ofd.Filter = "Text file(*.txt)|*.txt";
-            ofd.Title = "Import your RT and InChIKey dictionary";
+            ofd.Filter = "文本文件 (*.txt)|*.txt";
+            ofd.Title = "导入自定义 RT 与 InChIKey 词典";
             ofd.RestoreDirectory = true;
 
             if (ofd.ShowDialog() == true) {
@@ -152,8 +152,8 @@ namespace Rfx.Riken.OsakaUniv
             if (this.analysisParameterSettingVM == null) return;
 
             var ofd = new OpenFileDialog();
-            ofd.Filter = "Text file(*.txt)|*.txt";
-            ofd.Title = "Import your CCS, Adduct and InChIKey dictionary";
+            ofd.Filter = "文本文件 (*.txt)|*.txt";
+            ofd.Title = "导入自定义 CCS、加合离子与 InChIKey 词典";
             ofd.RestoreDirectory = true;
 
             if (ofd.ShowDialog() == true) {

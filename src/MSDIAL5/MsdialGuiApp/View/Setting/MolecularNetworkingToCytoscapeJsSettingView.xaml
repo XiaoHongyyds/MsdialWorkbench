@@ -9,7 +9,7 @@
         xmlns:converter="clr-namespace:CompMs.CommonMVVM.Converter;assembly=CommonMVVM"
         d:DataContext="{d:DesignInstance Type={x:Type vm:MolecularNetworkingSendingToCytoscapeJsSettingViewModel}}"
         mc:Ignorable="d"
-        Title="Visualization setting of molecular spectrum networking data in CytoJS" Height="690" Width="450">
+        Title="CytoJS 分子质谱网络可视化设置" Height="690" Width="450">
     <Grid>
 
         <Grid.RowDefinitions>
@@ -20,7 +20,7 @@
         <local:MolecularNetworkingSettingView DataContext="{Binding Path=SettingViewModel}"
                                               Grid.Row="0" Grid.ColumnSpan="2"/>
 
-        <Button x:Name="Button_Run" Content="Run" 
+        <Button x:Name="Button_Run" Content="运行" 
                 Click="Run_Click"
                 Command="{Binding MolecularNetworkingAsyncCommand, Mode=OneTime}" 
                 Grid.Row="1" 
@@ -30,7 +30,7 @@
                 Width="70" Margin="5,5,80,5" />
 
         <Button x:Name="Button_Cancel" 
-                Content="Cancel" 
+                Content="取消" 
                 Command="ApplicationCommands.Close"
                 Grid.Row="1"
                 HorizontalAlignment="Right" 

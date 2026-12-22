@@ -43,7 +43,7 @@
             <RowDefinition Height="1*" MinHeight="200" />
         </Grid.RowDefinitions>
 
-        <Label Content="File navigator" 
+        <Label Content="文件导航" 
                Foreground="Black" Background="{StaticResource MainThemeColor}"
                VerticalAlignment="Top" HorizontalContentAlignment="Center" 
                Height="28" Grid.Row="0" />
@@ -62,7 +62,7 @@
                  ScrollViewer.VerticalScrollBarVisibility="Auto"
                  Grid.Row="0">
             <ToolTipService.ToolTip>
-                <ToolTip Content="Double click a file to show the result in peak viewer" />
+                <ToolTip Content="双击文件以在峰查看器中打开结果" />
             </ToolTipService.ToolTip>
             <ListBox.ItemTemplate>
                 <DataTemplate>
@@ -99,7 +99,7 @@
 
         <GridSplitter Height="2" VerticalAlignment="Bottom" HorizontalAlignment="Stretch"/>
 
-        <Label Content="Alignment navigator"
+        <Label Content="峰对齐导航"
                Foreground="Black" Background="{StaticResource MainThemeColor}" 
                VerticalAlignment="Top" HorizontalContentAlignment="Center"
                Height="28" Grid.Row="1"/>
@@ -117,7 +117,7 @@
                  ScrollViewer.VerticalScrollBarVisibility="Auto" 
                  Grid.Row="1" >
             <ToolTipService.ToolTip>
-                <ToolTip Content="Double click a alignment file to show the result in alignment viewer" />
+                <ToolTip Content="双击峰对齐文件以在查看器中打开结果" />
             </ToolTipService.ToolTip>
         </ListBox>
     </Grid>

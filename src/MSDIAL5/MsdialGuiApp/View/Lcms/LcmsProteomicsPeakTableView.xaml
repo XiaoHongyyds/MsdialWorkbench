@@ -59,7 +59,7 @@
 
             <StackPanel Grid.Column="0">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="Num of rows:"/>
+                    <TextBlock Text="行数："/>
                     <TextBlock Text="{Binding PeakSpotsView.Count}"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
@@ -161,22 +161,22 @@
                                     Binding="{Binding Path=Mass, StringFormat=F4}"
                                     IsReadOnly="True"
                                     Width="70" />
-                <DataGridTextColumn Header="RT(min)"
+                <DataGridTextColumn Header="RT (min)"
                                     Binding="{Binding Path=ChromXValue, StringFormat=F3}"
                                     IsReadOnly="True"
                                     Width="70" />
-                <DataGridTextColumn Header="Type"
+                <DataGridTextColumn Header="类型"
                                     Binding="{Binding Path=AdductType, Converter={StaticResource AdductIonConverter}}"
                                     Width="*"/>
                 <DataGridTextColumn Header="PG ID"
                                     Binding="{Binding Path=ProteinGroupID}"
                                     IsReadOnly="True" 
                                     Width="50" />
-                <DataGridTextColumn Header="Protein name"
+                <DataGridTextColumn Header="蛋白名称"
                                     Binding="{Binding Path=Protein}"
                                     IsReadOnly="True"
                                     Width="2*" />
-                <DataGridTextColumn Header="Peptide name"
+                <DataGridTextColumn Header="肽段名称"
                                     Binding="{Binding Path=Name}"
                                     IsReadOnly="False"
                                     Width="2*" >
@@ -186,30 +186,30 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Header="Comment"
+                <DataGridTextColumn Header="备注"
                                     Binding="{Binding Path=Comment}"
                                     IsReadOnly="False"
                                     Width="2*" />
-                <DataGridTemplateColumn Header="Tag" IsReadOnly="True"
+                <DataGridTemplateColumn Header="标签" IsReadOnly="True"
                                         Width="Auto"
                                         CellTemplate="{StaticResource EditPeakSpotTag}"/>
-                <DataGridTextColumn Header="Height"
+                <DataGridTextColumn Header="峰高"
                                     Binding="{Binding Path=Intensity, StringFormat=F3}"
                                     IsReadOnly="True"
                                     Width="70" />
-                <DataGridTextColumn Header="Area"
+                <DataGridTextColumn Header="峰面积"
                                     Binding="{Binding Path=PeakArea, StringFormat=F3}"
                                     IsReadOnly="True"
                                     Width="70" />
-                <DataGridTextColumn Header="Annotation method"
+                <DataGridTextColumn Header="注释方法"
                                     Binding="{Binding Path=AnnotatorID}"
                                     IsReadOnly="True"
                                     Width="120"/>
-                <DataGridTextColumn Header="Match score"
+                <DataGridTextColumn Header="匹配得分"
                                     Binding="{Binding Path=ScanMatchResult.TotalScore, StringFormat=F4}"
                                     IsReadOnly="True"
                                     Width="70" />
-                <DataGridTextColumn Header="Gaussian"
+                <DataGridTextColumn Header="高斯"
                                     Binding="{Binding Path=InnerModel.PeakShape.GaussianSimilarityValue, StringFormat=F3}"
                                     IsReadOnly="True"
                                     Width="70" />
@@ -217,7 +217,7 @@
                                     Binding="{Binding Path=InnerModel.PeakShape.SignalToNoise, StringFormat=F1}"
                                     IsReadOnly="True"
                                     Width="70" />
-                <DataGridTemplateColumn Header="Chromatogram"
+                <DataGridTemplateColumn Header="色谱图"
                                         Width="150">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -232,7 +232,7 @@
                                     </chart:SmallEicChart.DataContext>
                                 </chart:SmallEicChart>
                                 <!-- The sample was opened without its raw data, so there is no EIC to draw. -->
-                                <TextBlock Text="No raw data"
+                                <TextBlock Text="无原始数据"
                                            Foreground="Gray"
                                            HorizontalAlignment="Center"
                                            VerticalAlignment="Center">

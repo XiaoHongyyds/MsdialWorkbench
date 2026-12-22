@@ -9,7 +9,7 @@
         xmlns:vm="clr-namespace:CompMs.App.Msdial.ViewModel.Statistics"
         d:DataContext="{d:DesignInstance Type={x:Type vm:MultivariateAnalysisSettingViewModel}}"
         mc:Ignorable="d"
-        Title="Multivariate analysis parameter setting" Height="478" Width="370">
+        Title="多变量统计分析参数设置" Height="478" Width="370">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -38,7 +38,7 @@
         </Grid.RowDefinitions>
 
         <GroupBox Name="GroupBox_VariableSetting"
-                  Header="Scale and Transform"
+                  Header="缩放与变换"
                   Grid.Row="0" 
                   HorizontalAlignment="Stretch" 
                   VerticalAlignment="Stretch">
@@ -49,15 +49,15 @@
                     <ColumnDefinition Width="3*" />
                 </Grid.ColumnDefinitions>
 
-                <Label Content="Components number" FontStyle="Italic" Grid.Column="1" Margin="20, 0, 0,0" />
+                <Label Content="主成分数" FontStyle="Italic" Grid.Column="1" Margin="20, 0, 0,0" />
 
                 <StackPanel Grid.Column="0" Orientation="Vertical" Margin="5,18,0,0">
-                    <CheckBox Content="Auto fit" 
+                    <CheckBox Content="自适应" 
                               IsChecked="{Binding IsAutoFit.Value, Mode=TwoWay}"
                               IsEnabled="False"
                               VerticalAlignment="Center" VerticalContentAlignment="Center"  Height="25" Margin="5,5,5,5"/>
-                    <Label Content="Scale method:" Height="25" Margin="0,5,5,5"/>
-                    <Label Content="Transform method:" Height="25" Margin="0,5,5,5"/>
+                    <Label Content="缩放方法：" Height="25" Margin="0,5,5,5"/>
+                    <Label Content="变换方法：" Height="25" Margin="0,5,5,5"/>
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Orientation="Vertical" Margin="20,18,0,0">
@@ -71,10 +71,10 @@
                               SelectedValue="{Binding ScaleMethod.Value}"
                               Height="25" Margin="5,5,5,5">
                         <ComboBox.Items>
-                            <ComboBoxItem Content="None" DataContext="{x:Static enum:ScaleMethod.None}"/>
-                            <ComboBoxItem Content="Mean center" DataContext="{x:Static enum:ScaleMethod.MeanCenter}"/>
-                            <ComboBoxItem Content="Pareto scale" DataContext="{x:Static enum:ScaleMethod.ParetoScale}"/>
-                            <ComboBoxItem Content="Auto scale" DataContext="{x:Static enum:ScaleMethod.AutoScale}"/>
+                            <ComboBoxItem Content="无" DataContext="{x:Static enum:ScaleMethod.None}"/>
+                            <ComboBoxItem Content="均值中心化" DataContext="{x:Static enum:ScaleMethod.MeanCenter}"/>
+                            <ComboBoxItem Content="Pareto 缩放" DataContext="{x:Static enum:ScaleMethod.ParetoScale}"/>
+                            <ComboBoxItem Content="自动缩放" DataContext="{x:Static enum:ScaleMethod.AutoScale}"/>
                         </ComboBox.Items>
                     </ComboBox>
 
@@ -82,31 +82,31 @@
                               SelectedValue="{Binding TransformMethod.Value}"
                               Height="25" Margin="5,5,5,5">
                         <ComboBox.Items>
-                            <ComboBoxItem Content="None" DataContext="{x:Static enum:TransformMethod.None}"/>
+                            <ComboBoxItem Content="无" DataContext="{x:Static enum:TransformMethod.None}"/>
                             <ComboBoxItem Content="Log10" DataContext="{x:Static enum:TransformMethod.Log10}"/>
-                            <ComboBoxItem Content="Quad root" DataContext="{x:Static enum:TransformMethod.QuadRoot}"/>
+                            <ComboBoxItem Content="四次方根" DataContext="{x:Static enum:TransformMethod.QuadRoot}"/>
                         </ComboBox.Items>
                     </ComboBox>
                 </StackPanel>
             </Grid>
         </GroupBox>
         <GroupBox
-            Header="Metabolite selection"
+            Header="代谢物选择"
             Grid.Row="2" 
             HorizontalAlignment="Stretch" 
             VerticalAlignment="Stretch">
             <StackPanel Orientation="Horizontal" Margin="9,7,0,0">
                 <CheckBox Name="CheckBox_IsIdentifiedImportedInStatistics" 
-                          Content="Ref. matched" Width="100" 
+                          Content="参考库匹配" Width="100" 
                           IsChecked="{Binding IsIdentifiedImportedInStatistics.Value}"/>
-                <CheckBox Name="CheckBox_Annotated" Content="Suggested" Width="100" 
+                <CheckBox Name="CheckBox_Annotated" Content="建议注释" Width="100" 
                           IsChecked="{Binding IsAnnotatedImportedInStatistics.Value}"/>
-                <CheckBox Content="Unknown" Width="90" 
+                <CheckBox Content="未知" Width="90" 
                           IsChecked="{Binding IsUnknownImportedInStatistics.Value}"/>
             </StackPanel>
         </GroupBox>
         
-        <GroupBox Header="Statistics method" Grid.Row="1">
+        <GroupBox Header="统计方法" Grid.Row="1">
             <UniformGrid Columns="4">
                 <UniformGrid.Resources>
                     <Style TargetType="RadioButton">
@@ -117,13 +117,13 @@
                              IsChecked="{Binding MultivariateAnalysisOption.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=Pca}"/>
                 <RadioButton Content="HCA"
                              IsChecked="{Binding MultivariateAnalysisOption.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=Hca}"/>
-                <RadioButton Content="PLSDA"
+                <RadioButton Content="PLS-DA"
                              IsChecked="{Binding MultivariateAnalysisOption.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=Plsda}"/>
-                <RadioButton Content="OPLSDA"
+                <RadioButton Content="OPLS-DA"
                              IsChecked="{Binding MultivariateAnalysisOption.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=Oplsda}"/>
-                <RadioButton Content="PLSR"
+                <RadioButton Content="PLS-R"
                              IsChecked="{Binding MultivariateAnalysisOption.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=Plsr}"/>
-                <RadioButton Content="OPLSR"
+                <RadioButton Content="OPLS-R"
                              IsChecked="{Binding MultivariateAnalysisOption.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=Oplsr}"/>
             </UniformGrid>
         </GroupBox>
@@ -131,8 +131,8 @@
         <Label Grid.Row="3" 
                xml:space="preserve" 
                Margin="10,5,5,5"
-               Content="Below is the tips for PLS.&#10;(1) Set Y (response) variables at menu->option->file property.&#10;(2) For (O)PLS-DA, use a binary (0 or 1) value as the response. &#10;* Non-zero values are recognized as 1 in (O)PLS-DA testing.&#10;(3) For (O)PLS-R, set sequential values." />
+               Content="PLS 使用提示：&#10;(1) 在菜单“选项 -&gt; 文件属性”中设置 Y（响应）变量。&#10;(2) 对于 (O)PLS-DA，请使用二元值（0 或 1）作为响应变量。&#10;* 非零值在 (O)PLS-DA 检验中会被视为 1。&#10;(3) 对于 (O)PLS-R，请设置连续数值。" />
 
-        <Button Name="Button_Finish" Content="Execute" Grid.Row="4" Command="{Binding ExecuteCommand}" Height="25" Width="70" HorizontalAlignment="Right" Margin="5,5,5,5" />
+        <Button Name="Button_Finish" Content="执行" Grid.Row="4" Command="{Binding ExecuteCommand}" Height="25" Width="70" HorizontalAlignment="Right" Margin="5,5,5,5" />
     </Grid>
 </Window>

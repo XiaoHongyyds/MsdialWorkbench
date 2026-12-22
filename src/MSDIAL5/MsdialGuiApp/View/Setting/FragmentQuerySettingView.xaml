@@ -12,7 +12,7 @@
         d:DataContext="{d:DesignInstance Type={x:Type vm:FragmentQuerySettingViewModel}}"
         mc:Ignorable="d"
         Name="FragmentSetView"
-        Title="Fragment search query setting" Height="600" Width="520">
+        Title="碎片检索查询设置" Height="600" Width="520">
     <Window.Resources>
         <ControlTemplate x:Key="InputErrorTemplate">
             <DockPanel>
@@ -66,15 +66,15 @@
 
         <GroupBox Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
             <Grid>
-                <Label Content="Search viewer: " Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0" />
-                <RadioButton Content="Peak spots" 
+                <Label Content="检索查看器：" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0" />
+                <RadioButton Content="特征峰" 
                      Name="RadioButton_PeakSpots" 
                      Grid.Row="0"
                      IsChecked="{Binding Path=IsAlignSpotViewSelected.Value, Converter={StaticResource CBoolNegConverter}}" 
                      HorizontalAlignment="Left" 
                      VerticalAlignment="Center" 
                      VerticalContentAlignment="Center" Margin="100,0,0,0" />
-                <RadioButton Content="Alignment spots"
+                <RadioButton Content="对齐特征峰"
                      Name="RadioButton_AlignmentSpots" 
                      Grid.Row="0" 
                      IsChecked="{Binding Path=IsAlignSpotViewSelected.Value}" 
@@ -87,8 +87,8 @@
 
         <GroupBox Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
             <Grid>
-                <Label Content="Search option: " Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0" />
-                <RadioButton Content="AND" 
+                <Label Content="检索选项：" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0" />
+                <RadioButton Content="与 (AND)" 
                      Name="RadioButton_AND" 
                      Grid.Row="1"
                      IsChecked="{Binding Path=SearchOption.Value, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=AND}" 
@@ -105,7 +105,7 @@
                      Margin="195,0,0,0" />
 
                 <Button x:Name="Button_Clear" 
-                        Content="Clear list" 
+                        Content="清空列表" 
                         Command="{Binding ClearList}" 
                         CommandParameter="{Binding ElementName=FragmentSetView}"
                         HorizontalAlignment="Right" 
@@ -132,7 +132,7 @@
             <DataGrid.Columns>
 
                 <DataGridTemplateColumn SortMemberPath="Mass.Value" Width="1*" 
-                                        Header="Exact mass" IsReadOnly="False" ClipboardContentBinding="{Binding Path=Mass.Value}">
+                                        Header="精确质量" IsReadOnly="False" ClipboardContentBinding="{Binding Path=Mass.Value}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Grid Background="Transparent" ToolTip="{Binding Path=(Validation.Errors)/ErrorContent, ElementName=TextBox_ExactMass}">
@@ -151,7 +151,7 @@
                 </DataGridTemplateColumn>
 
                 <DataGridTemplateColumn SortMemberPath="MassTolerance.Value" Width="*" 
-                                        Header="Mass tolerance [Da]" IsReadOnly="False" ClipboardContentBinding="{Binding Path=MassTolerance.Value}">
+                                        Header="质量容差 [Da]" IsReadOnly="False" ClipboardContentBinding="{Binding Path=MassTolerance.Value}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Grid Background="Transparent" ToolTip="{Binding Path=(Validation.Errors)/ErrorContent, ElementName=TextBox_MassTolerance}">
@@ -170,7 +170,7 @@
                 </DataGridTemplateColumn>
 
                 <DataGridTemplateColumn SortMemberPath="RelativeIntensityCutoff.Value" Width="*" 
-                                        Header="Ion abundance [%]" IsReadOnly="False" ClipboardContentBinding="{Binding Path=RelativeIntensityCutoff.Value}">
+                                        Header="离子丰度 [%]" IsReadOnly="False" ClipboardContentBinding="{Binding Path=RelativeIntensityCutoff.Value}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Grid Background="Transparent" ToolTip="{Binding Path=(Validation.Errors)/ErrorContent, ElementName=TextBox_RelativeIntensityCutoff}">
@@ -188,7 +188,7 @@
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </DataGridTemplateColumn>
 
-                <DataGridComboBoxColumn Width="*" Header="Search type" 
+                <DataGridComboBoxColumn Width="*" Header="检索类型" 
                                         ItemsSource="{Binding Source={StaticResource SearchType}}" 
                                         SelectedItemBinding="{Binding Path=PeakFeatureSearchType.Value}"
                                         ClipboardContentBinding="{Binding Path=PeakFeatureSearchType.Value}" />
@@ -196,7 +196,7 @@
             </DataGrid.Columns>
         </DataGrid>
 
-        <Button x:Name="Cancel" Content="Cancel"
+        <Button x:Name="Cancel" Content="取消"
                 Grid.Row="3" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,20,5">
             <i:Interaction.Triggers>
                 <i:EventTrigger EventName="Click">
@@ -205,7 +205,7 @@
                 </i:EventTrigger>
             </i:Interaction.Triggers>
         </Button>
-        <Button x:Name="Apply" Content="Apply" 
+        <Button x:Name="Apply" Content="应用" 
                 Command="{Binding ApplyCommand, Mode=OneTime}"
                 Grid.Row="3" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,95,5">
             <i:Interaction.Triggers>

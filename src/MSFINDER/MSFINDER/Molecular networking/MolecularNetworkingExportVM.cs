@@ -180,7 +180,7 @@ namespace Rfx.Riken.OsakaUniv {
 
                     var fbd = new System.Windows.Forms.FolderBrowserDialog();
                     fbd.RootFolder = Environment.SpecialFolder.Desktop;
-                    fbd.Description = "Choose a folder where to save the exported files.";
+                    fbd.Description = "选择保存导出文件的文件夹。";
                     fbd.SelectedPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
 
                     if (fbd.ShowDialog() == System.Windows.Forms.DialogResult.OK) {
@@ -204,7 +204,7 @@ namespace Rfx.Riken.OsakaUniv {
                     var param = this.msfinderQueryStorage.AnalysisParameter;
 
                     if (this.OutputFolderPath == null || this.OutputFolderPath == string.Empty || !System.IO.Directory.Exists(this.OutputFolderPath)) {
-                        MessageBox.Show("No output directry.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show("未指定输出目录。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
 
@@ -215,7 +215,7 @@ namespace Rfx.Riken.OsakaUniv {
                     var reactionFiles = System.IO.Directory.GetFiles(Path.Combine(appDirectory, "Resources"), "*.fbt", System.IO.SearchOption.TopDirectoryOnly);
 
                     if (this.IsOntologyNetwork == true && (reactionFiles == null || reactionFiles.Length == 0)) {
-                        MessageBox.Show("No formula reaction file. Please put *.fbt file on Resources folder.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show("缺少分子式反应文件，请将 *.fbt 文件放入 Resources 文件夹。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
 

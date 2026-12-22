@@ -61,7 +61,7 @@ namespace CompMs.App.MsdialConsole.Process
         /// </param>
         public static bool SetProjectProperty(ParameterBase param, string input, out List<AnalysisFileBean> analysisFiles, out AlignmentFileBean alignmentFile, out IReadOnlyList<string> orderProblems, AcquisitionType? acquisitionType = null) {
 
-            Console.WriteLine("Loading analysis files..");
+            Console.WriteLine("正在加载分析文件...");
             var problems = new List<string>();
             orderProblems = problems;
             var acquisitionProblems = new List<string>();
@@ -129,20 +129,20 @@ namespace CompMs.App.MsdialConsole.Process
             }
             if (AnalysisFilesParser.isCsv(input)) {
                 if (acquisitionType is not null) {
-                    Console.WriteLine("Error: --acquisitiontype is for a raw-data folder or file. With an analysis-files CSV, give each file's acquisition type in its acquisition_type column.");
+                    Console.WriteLine("错误: --acquisitiontype 仅用于原始数据文件夹或文件。使用 analysis-files CSV 时，请在 acquisition_type 列为每个文件指定采集模式。");
                     return false;
                 }
                 if (acquisitionProblems.Count > 0) {
                     foreach (var problem in acquisitionProblems) {
                         Console.WriteLine($"Error: {problem}.");
                     }
-                    Console.WriteLine("Error: every file in the analysis-files CSV needs acquisition_type DDA, SWATH or AIF. The run is refused rather than processed as DDA.");
+                    Console.WriteLine("错误: analysis-files CSV 中每个文件的 acquisition_type 都必须是 DDA、SWATH 或 AIF；已拒绝运行，而非默认按 DDA 处理。");
                     return false;
                 }
                 return true;
             }
             if (acquisitionType is not AcquisitionType type || type == AcquisitionType.None) {
-                Console.WriteLine("Error: give the acquisition type of the raw data with --acquisitiontype DDA, SWATH or AIF. To give each file its own, list the files in an analysis-files CSV with an acquisition_type column.");
+                Console.WriteLine("错误: 请通过 --acquisitiontype DDA、SWATH 或 AIF 指定原始数据的采集模式。如需为每个文件单独指定，请使用含 acquisition_type 列的 analysis-files CSV。");
                 return false;
             }
             foreach (var analysisFile in analysisFiles) {

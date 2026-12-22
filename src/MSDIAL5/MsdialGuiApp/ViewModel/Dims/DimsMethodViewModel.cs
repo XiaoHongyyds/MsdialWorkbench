@@ -110,7 +110,7 @@ namespace CompMs.App.Msdial.ViewModel.Dims
                 {
                     FilePrefix = "Msp",
                     FileSuffix = "msp",
-                    Label = "Nist format (*.msp)"
+                    Label = "NIST 格式 (*.msp)"
                 },
                 new SpectraTypeSelectableMsdialAnalysisExportModel(new Dictionary<ExportspectraType, IAnalysisExporter<ChromatogramPeakFeatureCollection>> {
                     [ExportspectraType.deconvoluted] = new AnalysisMgfExporter(file => new MSDecLoader(file.DeconvolutionFilePath, file.DeconvolutionFilePathList)),
@@ -119,7 +119,7 @@ namespace CompMs.App.Msdial.ViewModel.Dims
                 {
                     FilePrefix = "Mgf",
                     FileSuffix = "mgf",
-                    Label = "MASCOT format (*.mgf)"
+                    Label = "MASCOT 格式 (*.mgf)"
                 },
                 new SpectraTypeSelectableMsdialAnalysisExportModel(new Dictionary<ExportspectraType, IAnalysisExporter<ChromatogramPeakFeatureCollection>> {
                     [ExportspectraType.deconvoluted] = new AnalysisSdfExporter(file => new MSDecLoader(file.DeconvolutionFilePath, file.DeconvolutionFilePathList),container.Parameter),

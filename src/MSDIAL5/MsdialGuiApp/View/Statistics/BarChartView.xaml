@@ -9,7 +9,7 @@
         xmlns:vm="clr-namespace:CompMs.App.Msdial.ViewModel.Statistics"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type={x:Type vm:SimpleBarChartViewModel}}"
-        Title="Result chart" Height="400" Width="400">
+        Title="结果图表" Height="400" Width="400">
 
     <Window.Resources>
         <ResourceDictionary>

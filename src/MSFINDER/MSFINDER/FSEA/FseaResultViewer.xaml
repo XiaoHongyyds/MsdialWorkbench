@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:local="clr-namespace:Rfx.Riken.OsakaUniv;assembly=CommonMVVM"
-        Title="FSEA result viewer" Height="800" Width="1250">
+        Title="FSEA 结果查看器" Height="800" Width="1250">
 
     <!--interaction trigers-->
     <i:Interaction.Triggers>
@@ -60,7 +60,7 @@
           
             <DataGrid.Columns>
 
-                <DataGridTemplateColumn SortMemberPath="ChemicalOntology" Width="250" Header="Chemical ontology" 
+                <DataGridTemplateColumn SortMemberPath="ChemicalOntology" Width="250" Header="化学本体" 
                                         ClipboardContentBinding="{Binding Path=ChemicalOntology}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -70,7 +70,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
 
-                <DataGridTemplateColumn SortMemberPath="Pvalue" Width="120" Header="P value" 
+                <DataGridTemplateColumn SortMemberPath="Pvalue" Width="120" Header="P 值" 
                                         ClipboardContentBinding="{Binding Path=Pvalue}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -80,7 +80,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
 
-                <DataGridTemplateColumn SortMemberPath="FoundPerSpectrum" Width="120" Header="Found / Spectrum" 
+                <DataGridTemplateColumn SortMemberPath="FoundPerSpectrum" Width="120" Header="命中 / 谱峰数" 
                                         ClipboardContentBinding="{Binding Path=FoundPerSpectrum}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -90,7 +90,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
 
-                <DataGridTemplateColumn SortMemberPath="FoundPerOntologies" Width="120" Header="Found / Ontologies" 
+                <DataGridTemplateColumn SortMemberPath="FoundPerOntologies" Width="120" Header="命中 / 本体数" 
                                         ClipboardContentBinding="{Binding Path=FoundPerOntologies}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -100,7 +100,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
 
-                <DataGridTemplateColumn SortMemberPath="FragmentOntologies" Width="*" Header="Fragment ontologies" 
+                <DataGridTemplateColumn SortMemberPath="FragmentOntologies" Width="*" Header="碎片本体" 
                                         ClipboardContentBinding="{Binding Path=FragmentOntologies}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

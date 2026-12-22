@@ -26,7 +26,7 @@
                         <Setter Property="VerticalAlignment" Value="Center"/>
                     </Style>
                 </StackPanel.Resources>
-                <RadioButton Content="Alkanes" IsChecked="{Binding UseAlkanes.Value}" d:IsChecked="True"/>
+                <RadioButton Content="正构烷烃" IsChecked="{Binding UseAlkanes.Value}" d:IsChecked="True"/>
                 <RadioButton Content="FAMEs" IsChecked="{Binding UseFAMEs.Value}"/>
             </StackPanel>
         </ui:LabeledContent>
@@ -44,10 +44,10 @@
                 <common:BindingProxy x:Key="RiDictionariesViewModel" Data="{Binding}"/>
             </DataGrid.Resources>
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding FilePath}" SortMemberPath="FilePath" Width="*" Header="File path" IsReadOnly="True"/>
-                <DataGridTextColumn Binding="{Binding FileName}" SortMemberPath="FileName" Width="*" Header="File name" IsReadOnly="True"/>
+                <DataGridTextColumn Binding="{Binding FilePath}" SortMemberPath="FilePath" Width="*" Header="文件路径" IsReadOnly="True"/>
+                <DataGridTextColumn Binding="{Binding FileName}" SortMemberPath="FileName" Width="*" Header="文件名" IsReadOnly="True"/>
 
-                <DataGridTemplateColumn SortMemberPath="DictionaryPath.Value" Width="2*" Header="Carbon-RT(min) dictionary file path" IsReadOnly="False">
+                <DataGridTemplateColumn SortMemberPath="DictionaryPath.Value" Width="2*" Header="碳数-RT(min) 词典文件路径" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Grid>
@@ -61,7 +61,7 @@
                                          VerticalContentAlignment="Center" IsReadOnly="False" HorizontalAlignment="Stretch" Grid.Column="0" >
                                     <TextBox.ContextMenu>
                                         <ContextMenu>
-                                            <MenuItem Header="Auto fill"
+                                            <MenuItem Header="自动填充"
                                                       Command="{Binding Path=Data.AutoFillCommand, Source={StaticResource RiDictionariesViewModel}, Mode=OneWay}"
                                                       CommandParameter="{Binding Path=PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                                         </ContextMenu>

@@ -57,7 +57,7 @@ namespace CompMs.App.Msdial.ViewModel.Setting
             Run = new ReactiveCommand().WithSubscribe(() => {
                 var message = new ShortMessageWindow() {
                     WindowStartupLocation = WindowStartupLocation.CenterScreen,
-                    Title = "MS-FINDER running in the background...",
+                    Title = "MS-FINDER 正在后台运行...",
                     Width = 400,
                     Height = 100
                 };
@@ -76,11 +76,11 @@ namespace CompMs.App.Msdial.ViewModel.Setting
                     Mouse.OverrideCursor = null;
                 }
                 if (inputError is not null) {
-                    MessageBox.Show(inputError.Message, "MS-FINDER input error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(inputError.Message, "MS-FINDER 输入错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 } else if (msfinder is not null) {
                     broker.Publish(new InternalMsFinderViewModel(msfinder, broker));
                 } else {
-                    MessageBox.Show("Please select the alignment result");
+                    MessageBox.Show("请选择峰对齐结果");
                 }
             }).AddTo(Disposables);
 

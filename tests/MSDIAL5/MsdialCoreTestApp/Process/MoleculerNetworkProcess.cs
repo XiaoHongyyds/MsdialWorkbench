@@ -115,7 +115,7 @@ namespace CompMs.App.MsdialConsole.Process.MoleculerNetworking {
             var records = LibraryHandler.ReadMspLibrary(intputfile);
             var cRecords = records.Where(n => n.IonMode.ToString() == ionMode && n.Spectrum?.Count() > 0).ToList();
 
-            Console.WriteLine("Total records count: {0}", cRecords.Count);
+            Console.WriteLine("记录总数: {0}", cRecords.Count);
             foreach (var record in cRecords)
                 record.Spectrum = MsnSettings.Preprocess(param, record.Spectrum, record.PrecursorMz);
             AtomicOutputFile.Write(outputfile, sw => {
@@ -145,7 +145,7 @@ namespace CompMs.App.MsdialConsole.Process.MoleculerNetworking {
             MsnV2.Kernels(parameter, options);
             var query = MsnV2.LoadMsp(inputFile, ionMode);
             var target = targetFile is null ? null : MsnV2.LoadMsp(targetFile, ionMode);
-            Console.WriteLine("Total records count: {0}", query.Records.Count);
+            Console.WriteLine("记录总数: {0}", query.Records.Count);
             MsnV2.Write(outputFile, query, target, ionMode, parameter, options);
             return MsnExitCode.Success;
         }
@@ -243,7 +243,7 @@ namespace CompMs.App.MsdialConsole.Process.MoleculerNetworking {
             var counter = 0;
             var syncObj = new object();
 
-            Console.WriteLine("Total file count: {0}", files.Count);
+            Console.WriteLine("文件总数: {0}", files.Count);
             for (int i = 0; i < files.Count; i++) {
                 var masterSW = Stopwatch.StartNew();
                 var inputA = files[i];
@@ -278,11 +278,11 @@ namespace CompMs.App.MsdialConsole.Process.MoleculerNetworking {
                         null));
                     lock (syncObj) {
                         progress++;
-                        Console.Error.WriteLine("Progress {0} in {1}/{2} by time {3} sec for Query1 {4} vs Query2 {5}", outputName, progress, files.Count, stopwatch.ElapsedMilliseconds * 0.001, recordsA.Count, recordsB.Count);
+                        Console.Error.WriteLine("进度 {0} ({1}/{2})，耗时 {3} 秒：查询1 {4} vs 查询2 {5}", outputName, progress, files.Count, stopwatch.ElapsedMilliseconds * 0.001, recordsA.Count, recordsB.Count);
                     }
                 });
                 counter++;
-                Console.Error.WriteLine("Done {0}/{1} by time {2} sec", counter, files.Count, masterSW.ElapsedMilliseconds * 0.001);
+                Console.Error.WriteLine("已完成 {0}/{1}，耗时 {2} 秒", counter, files.Count, masterSW.ElapsedMilliseconds * 0.001);
             }
             return 0;
         }
@@ -300,7 +300,7 @@ namespace CompMs.App.MsdialConsole.Process.MoleculerNetworking {
             var counter = 0;
             var syncObj = new object();
 
-            Console.WriteLine("Total file count: {0}", files.Count);
+            Console.WriteLine("文件总数: {0}", files.Count);
             for (int i = 0; i < files.Count; i++) {
                 var masterSW = Stopwatch.StartNew();
                 var inputA = files[i];
@@ -340,11 +340,11 @@ namespace CompMs.App.MsdialConsole.Process.MoleculerNetworking {
                     ExportEdges(outputPath, edges, inputA, inputB);
                     lock (syncObj) {
                         progress++;
-                        Console.Error.WriteLine("Progress {0} in {1}/{2} by time {3} sec for Query1 {4} vs Query2 {5}", outputName, progress, files.Count, stopwatch.ElapsedMilliseconds * 0.001, recordsA.Count, recordsB.Count);
+                        Console.Error.WriteLine("进度 {0} ({1}/{2})，耗时 {3} 秒：查询1 {4} vs 查询2 {5}", outputName, progress, files.Count, stopwatch.ElapsedMilliseconds * 0.001, recordsA.Count, recordsB.Count);
                     }
                 });
                 counter++;
-                Console.Error.WriteLine("Done {0}/{1} by time {2} sec", counter, files.Count, masterSW.ElapsedMilliseconds * 0.001);
+                Console.Error.WriteLine("已完成 {0}/{1}，耗时 {2} 秒", counter, files.Count, masterSW.ElapsedMilliseconds * 0.001);
             }
             return 0;
         }

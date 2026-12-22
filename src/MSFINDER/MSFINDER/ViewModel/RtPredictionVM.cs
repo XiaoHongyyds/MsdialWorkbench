@@ -21,21 +21,21 @@ namespace Rfx.Riken.OsakaUniv {
             var loadedFilepath = param.RtSmilesDictionaryFilepath;
             Mouse.OverrideCursor = Cursors.Wait;
             if (!System.IO.File.Exists(loadedFilepath)) {
-                MessageBox.Show("File not exist.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("文件不存在。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 Mouse.OverrideCursor = null;
                 return;
             }
 
             var queries = RtPrediction.ReadQueries(loadedFilepath);
             if (queries == null || queries.Count == 0) {
-                MessageBox.Show("No suitable RT-SMILES query.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("没有合适的 RT-SMILES 查询数据。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 Mouse.OverrideCursor = null;
                 return;
             }
 
             this.result = RtPrediction.GetRtPredictionResult(queries);
             if (this.result == null) {
-                MessageBox.Show("No result returned.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("未返回任何结果。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 Mouse.OverrideCursor = null;
                 return;
             }

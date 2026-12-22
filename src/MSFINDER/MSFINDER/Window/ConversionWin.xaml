@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Rfx.Riken.OsakaUniv;assembly=CommonMVVM"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
-        Title="File conversion window" Height="155" Width="550">
+        Title="文件转换窗口" Height="155" Width="550">
 
     <i:Interaction.Behaviors>
         <local:ValidationBehavior HasViewError="{Binding HasViewError, Mode=OneWayToSource}" />
@@ -34,28 +34,28 @@
         </Grid.RowDefinitions>
 
 
-        <Label Content="Import file path: " Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,5,5,5" />
+        <Label Content="导入文件路径：" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,5,5,5" />
         <TextBox Name="TextBox_FilePath" Grid.Row="0" 
                  Text="" 
                  HorizontalAlignment="Stretch" 
                  VerticalContentAlignment="Center"
                  VerticalAlignment="Center" 
                  IsEnabled="False" Height="24" Margin="115, 0, 70, 0" />
-        <Button Name="Button_SelectExportFilePath" Content="Browse" Grid.Row="0" 
+        <Button Name="Button_SelectExportFilePath" Content="浏览" Grid.Row="0" 
                 Click="Click_BrowseFilePath" HorizontalAlignment="Right" VerticalAlignment="Center" Height="24" Width="60" Margin="0,0,5,0" />
 
-        <Label Content="Export folder path: " Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,5,5,5" />
+        <Label Content="导出文件夹路径：" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,5,5,5" />
         <TextBox Name="TextBox_FolderPath" Grid.Row="1" 
                  Text="" 
                  HorizontalAlignment="Stretch" 
                  VerticalAlignment="Center" 
                  IsEnabled="False" Height="24" Margin="115, 0, 70, 0" />
-        <Button Name="Button_SelectExportFolderPath" Content="Browse" Grid.Row="1" 
+        <Button Name="Button_SelectExportFolderPath" Content="浏览" Grid.Row="1" 
                 Click="Click_BrowseFolderPath" HorizontalAlignment="Right" VerticalAlignment="Center" Height="24" Width="60" Margin="0,0,5,0" />
 
-        <Button x:Name="Cancel" Content="Cancel" Click="Click_Cancel" Grid.Row="2" 
+        <Button x:Name="Cancel" Content="取消" Click="Click_Cancel" Grid.Row="2" 
                 Height="25" Width="60" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,5,5" />
-        <Button x:Name="Finish" Content="Convert" Click="Convert_Click" Grid.Row="2" 
+        <Button x:Name="Finish" Content="转换" Click="Convert_Click" Grid.Row="2" 
                 Height="25" Width="60" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,70,5" />
 
     </Grid>

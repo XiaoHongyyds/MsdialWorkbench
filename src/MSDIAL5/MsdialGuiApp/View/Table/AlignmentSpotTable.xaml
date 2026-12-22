@@ -14,7 +14,7 @@
         xmlns:gcv="clr-namespace:CompMs.App.Msdial.View.Gcms"
         xmlns:gcvm="clr-namespace:CompMs.App.Msdial.ViewModel.Gcms"
         mc:Ignorable="d"
-        Title="Peak spot table" Height="450" Width="1250">
+        Title="特征峰表格" Height="450" Width="1250">
     <ContentControl Content="{Binding}">
         <ContentControl.Resources>
             <DataTemplate DataType="{x:Type lcvm:LcmsAnalysisPeakTableViewModel}">

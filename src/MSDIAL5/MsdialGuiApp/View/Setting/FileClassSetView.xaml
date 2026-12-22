@@ -30,16 +30,16 @@
     </UserControl.Resources>
     <DataGrid ItemsSource="{Binding FileClassProperties}">
         <DataGrid.Columns>
-            <DataGridTextColumn Header="Class name"
+            <DataGridTextColumn Header="组别名称"
                                 Binding="{Binding Name}"
                                 IsReadOnly="True"
                                 Width="*"/>
-            <DataGridTemplateColumn Header="Color" Width="*">
+            <DataGridTemplateColumn Header="颜色" Width="*">
                 <DataGridTemplateColumn.CellTemplate>
                     <DataTemplate DataType="{x:Type vm:FileClassPropertyViewModel}">
                         <ui:CompositeColorPicker SelectedColor="{Binding Color.Value, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
                                                  ContentWidth="256" ContentHeight="232">
-                            <ui:CompositeColorPickerItem Label="List">
+                            <ui:CompositeColorPickerItem Label="列表">
                                 <ui:ListColorPicker/>
                             </ui:CompositeColorPickerItem>
                             <ui:CompositeColorPickerItem Label="HSV">
@@ -55,7 +55,7 @@
                     <Binding Path="Color.Value" Converter="{StaticResource StringToColorConverter}" />
                 </DataGridTemplateColumn.ClipboardContentBinding>
             </DataGridTemplateColumn>
-            <DataGridTextColumn Header="Order"
+            <DataGridTextColumn Header="顺序"
                                 Binding="{Binding Order.Value, UpdateSourceTrigger=PropertyChanged}"
                                 Width="*"/>
         </DataGrid.Columns>

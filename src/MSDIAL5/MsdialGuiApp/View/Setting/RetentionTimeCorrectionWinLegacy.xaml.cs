@@ -196,7 +196,7 @@ namespace CompMs.App.Msdial.View.Setting {
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e) {
             if (this.DialogResult == true) return;
 
-            var result = MessageBox.Show("Continue to process your project after closed?", "Question", MessageBoxButton.YesNoCancel);
+            var result = MessageBox.Show("关闭窗口后是否在后台继续处理项目？", "询问", MessageBoxButton.YesNoCancel);
             if (result == MessageBoxResult.Yes) {
                 this.DialogResult = true;
             }

@@ -33,10 +33,10 @@
 
         <DockPanel IsEnabled="{Binding Copy.Value, Converter={StaticResource NegativeConverter}}"
                    Margin="8,0" Grid.Row="0">
-            <TextBlock Text="Save as:" FontSize="14"
+            <TextBlock Text="另存为：" FontSize="14"
                        Width="64" VerticalAlignment="Center"
                        DockPanel.Dock="Left"/>
-            <Button Content="Browse"
+            <Button Content="浏览"
                     Click="BrowseFile"
                     Width="64" Height="32" VerticalAlignment="Center"
                     DockPanel.Dock="Right"/>
@@ -66,8 +66,8 @@
                     <CheckBox IsChecked="{Binding ExportParameter.ExportOtherCandidates.Value}" VerticalContentAlignment="Center"/>
                     <ui:LabeledContent.ToolTip>
                         <TextBlock>
-                            If checked, all other candidates having more than an identification score are exported.<LineBreak />
-                            This option is available when 'se reference spectrum to make MRMPROBS library' is checked.
+                            勾选后，同时导出所有超过鉴定得分阈值的其他候选物。<LineBreak />
+                            仅在勾选“使用参考谱图构建 MRMPROBS 谱库”时可用。
                         </TextBlock>
                     </ui:LabeledContent.ToolTip>
                 </ui:LabeledContent>
@@ -89,18 +89,18 @@
             </GroupBox.Header>
 
             <StackPanel>
-                <CheckBox Content="Include MS1 sequence as the reference output"
+                <CheckBox Content="在参考输出中包含 MS1 序列"
                           IsChecked="{Binding IncludeMsLevel1.Value}"
-                          ToolTip="MS1 information will be also included in this output."/>
-                <CheckBox Content="Use MS1 sequence as the quant mass of target metabolite"
+                          ToolTip="此输出也将包含 MS1 信息。"/>
+                <CheckBox Content="使用 MS1 序列作为目标代谢物定量离子"
                           IsChecked="{Binding UseMs1LevelForQuant.Value}"
-                          ToolTip="Ion abundance of MS1 information will be set as the quant mass in reference."/>
-                <CheckBox Content="Export the focused (target) peak spot"
+                          ToolTip="将 MS1 离子丰度设为参考中的定量离子。"/>
+                <CheckBox Content="导出当前焦点特征峰"
                           IsChecked="{Binding FocusedSpotOutput.Value}"
-                          ToolTip="If unchecked, all of identified spots are exported."/>
-                <CheckBox Content="Use reference spectrum to make MRMPROBS library"
+                          ToolTip="取消勾选后，将导出所有已鉴定特征峰。"/>
+                <CheckBox Content="使用参考谱图构建 MRMPROBS 谱库"
                           IsChecked="{Binding ReferenceBaseOutput.Value}"
-                          ToolTip="If unchecked, the experimental spectrum is used as the output."/>
+                          ToolTip="取消勾选后，输出将直接使用实验谱图。"/>
             </StackPanel>
         </GroupBox>
     </Grid>

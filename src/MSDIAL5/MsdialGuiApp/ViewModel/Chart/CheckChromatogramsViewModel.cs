@@ -185,7 +185,7 @@ internal sealed class CheckChromatogramsViewModel : ViewModelBase, IDialogProper
         var request = new SaveFileNameRequest(name => fileName = name)
         {
             AddExtension = true,
-            Filter = "tab separated values|*.txt",
+            Filter = "制表符分隔值 (TSV)|*.txt",
             RestoreDirectory = true,
         };
         _broker.Publish(request);

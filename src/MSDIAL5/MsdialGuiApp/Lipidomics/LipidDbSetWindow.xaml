@@ -10,7 +10,7 @@
         xmlns:common="clr-namespace:CompMs.Common.Enum;assembly=Common"
         xmlns:validator="clr-namespace:CompMs.CommonMVVM.Validator;assembly=CommonMVVM"
         Name="LipidDbSetView"
-        Title="Lipid database setting" Height="490" Width="535">
+        Title="脂质数据库设置" Height="490" Width="535">
 
     <Window.Resources>
         
@@ -37,7 +37,7 @@
             <RowDefinition Height="40" />
         </Grid.RowDefinitions>
 
-        <Label Content="Solvent type: " Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0" />
+        <Label Content="溶剂类型：" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0" />
         <ComboBox Name="ComboBox_SolventType" 
                   ItemsSource="{Binding Source={StaticResource SolventType}}" 
                   SelectedValue="{Binding Path=QueryVM.SolventType}" 
@@ -45,7 +45,7 @@
                   VerticalAlignment="Center" Margin="100,0,0,0" >
         </ComboBox>
 
-        <Label Content="Collision type: " Grid.Row="0" HorizontalAlignment="Left" 
+        <Label Content="碰撞类型：" Grid.Row="0" HorizontalAlignment="Left" 
                VerticalAlignment="Center" Margin="235,0,0,0" Visibility="Hidden" />
         
         <ComboBox Name="ComboBox_CollistionType" 
@@ -55,12 +55,12 @@
                   Visibility="Hidden"
                   HorizontalAlignment="Left" VerticalAlignment="Center" Margin="325,0,0,0" />
 
-        <Button Content="Check all" Grid.Row="1" 
+        <Button Content="全选" Grid.Row="1" 
                 Command="{Binding CheckAllCommand}"
                 Height="25" Width="70" 
                 HorizontalAlignment="Left" 
                 VerticalAlignment="Center" Margin="10,5,5,5" />
-        <Button Content="Remove all" Grid.Row="1" 
+        <Button Content="全部移除" Grid.Row="1" 
                 Command="{Binding RemoveAllCommand}"
                 Height="25" Width="70" 
                 HorizontalAlignment="Left" 
@@ -80,10 +80,10 @@
 
             <DataGrid.Columns>
               
-                <DataGridTextColumn Header="Lipid class" Width="*" Binding="{Binding LbmClass}" IsReadOnly="True" />
-                <DataGridTextColumn Header="Adduct type" Width="*" Binding="{Binding AdductType.AdductIonName}" IsReadOnly="True" />
+                <DataGridTextColumn Header="脂质类别" Width="*" Binding="{Binding LbmClass}" IsReadOnly="True" />
+                <DataGridTextColumn Header="加合类型" Width="*" Binding="{Binding AdductType.AdductIonName}" IsReadOnly="True" />
                 
-                <DataGridTemplateColumn Width="*" Header="Select">
+                <DataGridTemplateColumn Width="*" Header="选择">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <CheckBox IsChecked="{Binding Path=IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -160,13 +160,13 @@
         </TabControl>
         -->
        
-        <Button x:Name="Cancel" Content="Cancel"
+        <Button x:Name="Cancel" Content="取消"
                 Command="{Binding CancelProcessCommand}" CommandParameter="{Binding ElementName=LipidDbSetView}"
                 HorizontalAlignment="Right" VerticalAlignment="Center"
                 Height="25" Width="70" Margin="5,5,5,5"
                 Grid.Row="3" />
         
-        <Button x:Name="Finish" Content="Finish"
+        <Button x:Name="Finish" Content="完成"
                 Command="{Binding ContinueProcessCommand}" CommandParameter="{Binding ElementName=LipidDbSetView}"
                 HorizontalAlignment="Right" VerticalAlignment="Center"
                 Margin="5,5,80,5" Height="25" Width="70"

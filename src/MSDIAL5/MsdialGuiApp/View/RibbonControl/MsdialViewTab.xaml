@@ -6,36 +6,36 @@
            mc:Ignorable="d"
            xmlns:vm="clr-namespace:CompMs.App.Msdial.ViewModel.Core"
            xmlns:common="clr-namespace:CompMs.CommonMVVM;assembly=CommonMVVM"
-           Header="View"
+           Header="视图"
            KeyTip="V"
            d:DataContext="{d:DesignInstance Type={x:Type vm:MethodViewModel}}">
     <RibbonTab.Resources>
         <ResourceDictionary Source="pack://application:,,,/Msdial;component/View/MainWindowStyle.xaml"/>
     </RibbonTab.Resources>
     <RibbonGroup>
-        <RibbonSplitButton Label="Show ion table"
+        <RibbonSplitButton Label="显示离子表"
                            LargeImageSource="{StaticResource Ion_table_is}"
                            KeyTip="I"
                            Command="{Binding SelectedViewModel.Value.ShowIonTableCommand, FallbackValue={x:Static common:NeverCommand.Instance}}">
-            <RibbonMenuItem Header="File table view" Command="{Binding AnalysisViewModel.Value.ShowIonTableCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"/>
-            <RibbonMenuItem Header="Alignment table view" Command="{Binding AlignmentViewModel.Value.ShowIonTableCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"/>
+            <RibbonMenuItem Header="文件表格视图" Command="{Binding AnalysisViewModel.Value.ShowIonTableCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"/>
+            <RibbonMenuItem Header="峰对齐表格视图" Command="{Binding AlignmentViewModel.Value.ShowIonTableCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"/>
         </RibbonSplitButton>
-        <RibbonButton Label="Display total ion chromatogram" LargeImageSource="{StaticResource Total_ion_chromatogram_is}"
+        <RibbonButton Label="显示总离子流色谱图 (TIC)" LargeImageSource="{StaticResource Total_ion_chromatogram_is}"
                       Command="{Binding ShowTicCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="T"/>
-        <RibbonButton Label="Display extracted ion chromatogram" LargeImageSource="{StaticResource Extracted_ion_chromatogram_is}"
+        <RibbonButton Label="显示提取离子流色谱图 (EIC)" LargeImageSource="{StaticResource Extracted_ion_chromatogram_is}"
                       Command="{Binding ShowEicCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="E"/>
-        <RibbonButton Label="Display base peak chromatogram" LargeImageSource="{StaticResource Base_peak_chromatogram_is}"
+        <RibbonButton Label="显示基峰色谱图 (BPC)" LargeImageSource="{StaticResource Base_peak_chromatogram_is}"
                       Command="{Binding ShowBpcCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="B"/>
-        <RibbonButton Label="Display TIC, BPC, and most abundant ion's EIC" LargeImageSource="{StaticResource TIC_BPC_and_most_abundanct_EIC_is}"
+        <RibbonButton Label="显示 TIC、BPC 及最强离子 EIC" LargeImageSource="{StaticResource TIC_BPC_and_most_abundanct_EIC_is}"
                       Command="{Binding ShowTicBpcRepEICCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="C"/>
-        <RibbonButton Label="Show experiment spectrum"
+        <RibbonButton Label="显示实验谱图"
                       Command="{Binding ShowExperimentSpectrumCommand, Mode=OneTime, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="X"/>
-        <RibbonButton Label="Display retention time correction window"
+        <RibbonButton Label="显示保留时间校正窗口"
                       IsEnabled="false"
                       KeyTip="R"/>
     </RibbonGroup>

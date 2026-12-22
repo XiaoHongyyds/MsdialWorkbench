@@ -83,7 +83,7 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-            <TextBlock Text="Database setting" FontStyle="Italic"
+            <TextBlock Text="数据库设置" FontStyle="Italic"
                        Margin="8,4"
                        Grid.Row="0"/>
             <StackPanel Orientation="Horizontal"
@@ -115,7 +115,7 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-            <TextBlock Text="Annotation method setting" FontStyle="Italic"
+            <TextBlock Text="注释方法设置" FontStyle="Italic"
                        Margin="8,4"
                        Grid.Row="0"/>
             <StackPanel Orientation="Horizontal"
@@ -179,11 +179,11 @@
                     </Style> 
                 </ResourceDictionary>
             </StackPanel.Resources>
-                <GroupBox Header="DataBase">
+                <GroupBox Header="数据库">
                     <ContentControl Content="{Binding Path=DataBaseViewModel.Value, Mode=OneWay}"
                                     IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"/>
                 </GroupBox>
-                <GroupBox Header="Annotation method">
+                <GroupBox Header="注释方法">
                     <ContentControl Content="{Binding Path=AnnotatorViewModel.Value, Mode=OneWay}"
                                     IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"/>
                 </GroupBox>

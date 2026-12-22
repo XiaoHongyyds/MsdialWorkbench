@@ -8,11 +8,11 @@
         mc:Ignorable="d"
         Closing="Window_Closing"
         Name="RtCorrectionWin"
-        Title="Retention time correction" Height="680" Width="1074">
+        Title="保留时间校正" Height="680" Width="1074">
     <Window.Resources>
         <ContextMenu x:Key="menuDefaultUC">
-            <MenuItem Header="Save image as.." Click="contextMenu_SaveImageAs_Click" />
-            <MenuItem Header="Copy image as.." Click="contextMenu_CopyImageAs_Click" />
+            <MenuItem Header="图像另存为..." Click="contextMenu_SaveImageAs_Click" />
+            <MenuItem Header="复制图像为..." Click="contextMenu_CopyImageAs_Click" />
         </ContextMenu>
 
         <!-- Combobox style: https://stackoverflow.com/questions/22695145/wpf-change-background-color-of-a-combobox -->
@@ -78,7 +78,7 @@
                 <RowDefinition Height="35" MinHeight="35"/>
             </Grid.RowDefinitions>
 
-            <Label Content="Retention time correction settings" Background="LightSteelBlue" 
+            <Label Content="保留时间校正设置" Background="LightSteelBlue" 
                    Height="28"
                    Foreground="Black" 
                    VerticalAlignment="Top"
@@ -86,28 +86,28 @@
                    HorizontalContentAlignment="Center" Grid.Column="0"/>
             <Grid Name="Setting" Grid.Row="0" Grid.Column="0">
 
-                <Label Content="Interpolation method: " Height="30" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,30,5,0" />
-                <Label Content="Extrapolation method to RT begin: " Height="30" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,60,0,0" />
-                <Label Content="Intercepts at 0 min (sample - reference): " Height="30" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,90,0,0" />
+                <Label Content="插值方法：" Height="30" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,30,5,0" />
+                <Label Content="RT 起点外推方法：" Height="30" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,60,0,0" />
+                <Label Content="0 min 处截距（样品 - 参考）：" Height="30" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,90,0,0" />
                 <Label Content="min"  FontSize="10" Height="30" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,90,5,0" />
-                <Label Content="Extrapolation method to RT end: "  Height="30" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,120,0,0" />
-                <Label Content="Calculation method of RT difference: "  Height="30" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,150,0,0" />
-                <Label Content="Smoothing (simple moving average, 50 datapoints): " Height="30" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5,180,0,0"/>
-                <Label Content="Do not confirm the RT correction result: " Height="30" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5, 210,0,0"/>
+                <Label Content="RT 终点外推方法："  Height="30" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,120,0,0" />
+                <Label Content="RT 差异计算方法："  Height="30" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,150,0,0" />
+                <Label Content="平滑（简单移动平均，50 个数据点）：" Height="30" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5,180,0,0"/>
+                <Label Content="不确认 RT 校正结果：" Height="30" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5, 210,0,0"/>
 
 
-                <Button Content="Browse Ref file" Command="{Binding LoadLibrary}" 
+                <Button Content="浏览参考文件" Command="{Binding LoadLibrary}" 
                         Height="25" Width="100" VerticalAlignment="Bottom" 
                         HorizontalAlignment="Left" Margin="10,5,0,5">
 
                     <ToolTipService.ToolTip>
                         <ToolTip>
                             <TextBlock>
-                                Please prepare the following format file saved as tab-delimited text.
+                                请准备如下格式的制表符分隔文本文件。
                                  <LineBreak />
-                                The first row should be the header like below
+                                第一行应为如下所示的表头
                                  <LineBreak />
-                                [0]Name [1]Retention time (min) [2]RT tolerance (min) [3]m/z(Da) [4]m/z tolerance(Da) [5]Minimu peak height [6]Include(True or False)
+                                [0]名称 [1]保留时间(min) [2]RT容差(min) [3]m/z(Da) [4]m/z容差(Da) [5]最小峰高 [6]包含(True或False)
                                  <LineBreak />
                                  Name A\t2.0\t0.1\t100.000\t0.01\t1000\tTRUE
                                  <LineBreak />
@@ -123,7 +123,7 @@
 
 
 
-                <Button Content="RT correction" Command="{Binding RtCorrection}" CommandParameter="{Binding Path=StandardData}"  
+                <Button Content="RT 校正" Command="{Binding RtCorrection}" CommandParameter="{Binding Path=StandardData}"  
                         Height="25" Width="100" VerticalAlignment="Bottom"
                         HorizontalAlignment="Left" Margin="120,5,5,5"/>
 
@@ -167,11 +167,11 @@
                     <ToolTipService.ToolTip>
                         <ToolTip>
                             <TextBlock>
-                                If you do not need to check the RT correction behaviors, please check this.
+                                如无需手动核查 RT 校正过程，请勾选此项。
                                  <LineBreak />
-                                When really large data sets (~2000 samples) are imported, the viewer of right panels will become very busy. 
+                                导入超大规模数据集（约 2000 个样品）时，右侧面板视图会非常拥挤。 
                                  <LineBreak />
-                                In such case, this option can be used. But basically, this option should be unchecked to curate the RT corrected data.
+                                此情形下可启用该选项，但通常建议保持不勾选以便人工审查 RT 校正结果。
                             </TextBlock>
                         </ToolTip>
                     </ToolTipService.ToolTip>
@@ -181,7 +181,7 @@
 
             <Grid Name="Grid_TableView" Grid.Row="1">
                 <TabControl Name="TabControl_TableViewer" Margin="0,0,0,0" >
-                    <TabItem Header="Reference compound information" 
+                    <TabItem Header="参考化合物信息" 
                            Background="LightSteelBlue" 
                            Height="28">
 
@@ -201,7 +201,7 @@
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="ID" Width="40" Binding="{Binding Path=ReferenceId}" IsReadOnly="True" />
 
-                                <DataGridTemplateColumn SortMemberPath="MetaboliteName" Width="2*" Header="Name" IsReadOnly="False" ClipboardContentBinding="{Binding Path=MetaboliteName}">
+                                <DataGridTemplateColumn SortMemberPath="MetaboliteName" Width="2*" Header="名称" IsReadOnly="False" ClipboardContentBinding="{Binding Path=MetaboliteName}">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBox Name="TextBox_Std_Name" 
@@ -244,7 +244,7 @@
                                 </DataGridTemplateColumn>
 
                                 <DataGridTemplateColumn SortMemberPath="RetentionTimeTolerance"
-                                                    Width="*" Header="RT tol.&#13; (min)" IsReadOnly="False" ClipboardContentBinding="{Binding Path=RetentionTimeTolerance}">
+                                                    Width="*" Header="RT 容差&#13;(min)" IsReadOnly="False" ClipboardContentBinding="{Binding Path=RetentionTimeTolerance}">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBox Name="TextBox_Std_RtTol" Text="{Binding Path=RetentionTimeTolerance, ValidatesOnDataErrors=True, UpdateSourceTrigger=LostFocus, NotifyOnValidationError=True}" VerticalContentAlignment="Stretch"  HorizontalAlignment="Stretch" TextAlignment="Center" BorderThickness="0"/>
@@ -277,7 +277,7 @@
                                 </DataGridTemplateColumn>
 
                                 <DataGridTemplateColumn SortMemberPath="AccurateMassTolerance" 
-                                                    Width="*" Header="m/z tol.&#13;  (Da)" IsReadOnly="False" ClipboardContentBinding="{Binding Path=AccurateMassTolerance}">
+                                                    Width="*" Header="m/z 容差&#13;(Da)" IsReadOnly="False" ClipboardContentBinding="{Binding Path=AccurateMassTolerance}">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBox Name="TextBox_Std_AMtol" Text="{Binding Path=AccurateMassTolerance, ValidatesOnDataErrors=True, UpdateSourceTrigger=LostFocus, NotifyOnValidationError=True}" VerticalContentAlignment="Stretch"  HorizontalAlignment="Stretch" TextAlignment="Center" BorderThickness="0"/>
@@ -294,7 +294,7 @@
                                 </DataGridTemplateColumn>
 
                                 <DataGridTemplateColumn SortMemberPath="MinimumPeakHeight" 
-                                                    Width="*" Header="Minimum&#13;   height" IsReadOnly="False" ClipboardContentBinding="{Binding Path=MinimumPeakHeight}">
+                                                    Width="*" Header="最小&#13;峰高" IsReadOnly="False" ClipboardContentBinding="{Binding Path=MinimumPeakHeight}">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBox Name="TextBox_Std_minHeight" Text="{Binding Path=MinimumPeakHeight, ValidatesOnDataErrors=True, UpdateSourceTrigger=LostFocus, NotifyOnValidationError=True}" VerticalContentAlignment="Stretch"  HorizontalAlignment="Stretch" TextAlignment="Center" BorderThickness="0"/>
@@ -321,7 +321,7 @@
                             </DataGrid.Columns>
                         </DataGrid>
                     </TabItem>
-                    <TabItem Header="Result table" 
+                    <TabItem Header="结果表格" 
                            Background="LightSteelBlue" 
                            Height="28">
                         <Grid Name="Grid_SampleData">
@@ -359,25 +359,25 @@
 
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="ID" Width="40" Binding="{Binding Path=SampleID}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="FileName" Width="100" Binding="{Binding Path=FileName}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Class" Width="60" Binding="{Binding Path=SampleClass}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Num Hit" Width="60" Binding="{Binding Path=NumHit}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="文件名" Width="100" Binding="{Binding Path=FileName}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="组别" Width="60" Binding="{Binding Path=SampleClass}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="命中数" Width="60" Binding="{Binding Path=NumHit}" IsReadOnly="True" />
                                 </DataGrid.Columns>
                             </DataGrid>
-                            <Button Content="Auto fill" Command="{Binding AutoFill}"
+                            <Button Content="自动填充" Command="{Binding AutoFill}"
                                     CommandParameter="{Binding Path=Processed}"  
                                     Height="25" Width="100" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0, 0, 115, 2">
                                 <ToolTipService.ToolTip>
-                                    <ToolTip Content="Replace 0 values (red cells) by previous samples, auto-filled cell color is blue" />
+                                    <ToolTip Content="用前一样品替换 0 值（红色单元格），自动填充单元格显示为蓝色" />
                                 </ToolTipService.ToolTip>
                             </Button>
-                            <Button Content="Recalculate RTs" 
+                            <Button Content="重新计算 RT" 
                                     Command="{Binding UpdateRtTune}" 
                                     CommandParameter="{Binding Path=Processed}"  
                                     Height="25" Width="100" VerticalAlignment="Bottom" 
                                     HorizontalAlignment="Right" Margin="0, 0, 5, 2">
                                 <ToolTipService.ToolTip>
-                                    <ToolTip Content="Recalculate predicted RTs after editing detected RT values in the Result table" />
+                                    <ToolTip Content="在结果表中编辑实测 RT 后重新计算预测 RT" />
                                 </ToolTipService.ToolTip>
                             </Button>
                         </Grid>
@@ -385,11 +385,11 @@
                 </TabControl>
             </Grid>
             <Grid Name="ButtonSpace" Grid.Row="2">
-                <Button Content="Run" Command="{Binding Next}"  CommandParameter="{Binding Path=Processed}"  Height="25" Width="60" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,5,5,0"/>
+                <Button Content="运行" Command="{Binding Next}"  CommandParameter="{Binding Path=Processed}"  Height="25" Width="60" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,5,5,0"/>
                 <!--             <Button Content="Cancel" Command="{Binding Cancel}"  Height="25" Width="60" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,5,5,0"/>
         -->
                 <CheckBox Name="CheckBox_canRtCorrection" Height="20" IsChecked="{Binding CheckBox_RunWithRtCorrection}" Width="20" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,8,0,0"/>
-                <Label Name="Label_checkbox1" Content="Run the processing with RT corrections" Height="25" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="25,2,0,0"/>
+                <Label Name="Label_checkbox1" Content="带 RT 校正运行处理" Height="25" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="25,2,0,0"/>
             </Grid>
         </Grid>
 
@@ -404,7 +404,7 @@
                            VerticalAlignment="Top"/>
 
             <TabControl Name="TabControl_CorrectedRes" SelectionChanged="TabControl_CorrectedRes_SelectionChanged" Margin="0,0,0,0" >
-                <TabItem Header="Overview RT shift" 
+                <TabItem Header="RT 偏移总览" 
                         Height="26"
                         Name="TabItem_CorrectedRetentionTime_OverView" Background="LightSteelBlue">
                     <Grid>
@@ -412,7 +412,7 @@
                     </Grid>
                 </TabItem>
 
-                <TabItem Header="RT shift for each" 
+                <TabItem Header="各样品 RT 偏移" 
                         Height="26"
                         Name="TabItem_CorrectedRetentionTIme" Background="LightSteelBlue">
                     <Grid>
@@ -420,20 +420,20 @@
                     </Grid>
                 </TabItem>
 
-                <TabItem Header="Abundance plots" 
+                <TabItem Header="丰度图" 
                         Height="26"
                         Name="TabItem_StdIntensity" Background="LightSteelBlue">
                     <ScrollViewer Name="Scroll_EachStdPeakHeight" Content="{Binding Path=StackPanel_EachStdPeakHeightUc}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" />
                 </TabItem>
 
-                <TabItem Header="Chromatograms" 
+                <TabItem Header="色谱图" 
                         Height="26"
                         Name="TabItem_StdEIC" Background="LightSteelBlue">
                     <ScrollViewer Name="Scroll_EachStdEIC" Content="{Binding Path=Grid_EachStdEICUc}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" />
                 </TabItem>
 
             </TabControl>
-            <Label Name="Label_RtDiff_Label" Content="Label:" Margin="0,3,64,0" 
+            <Label Name="Label_RtDiff_Label" Content="标签：" Margin="0,3,64,0" 
                    HorizontalAlignment="Right" VerticalAlignment="Top" Height="25" Width="40"/>
             <ComboBox Name="ComboBox_RtDiff_Label" Style="{StaticResource ColorPickerStyle}"
                       SelectedIndex="0" HorizontalContentAlignment="Center"

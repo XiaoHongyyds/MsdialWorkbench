@@ -1,4 +1,4 @@
-<Window x:Class="CompMs.App.Msdial.View.Statistics.NotamePackageDialog"
+﻿<Window x:Class="CompMs.App.Msdial.View.Statistics.NotamePackageDialog"
         x:ClassModifier="internal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -13,7 +13,7 @@
                  AutomationProperties.Name="Package setup details"
                  IsReadOnly="True" TextWrapping="NoWrap" FontFamily="Consolas"
                  HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" />
-        <Button Grid.Row="1" Content="Close" MinWidth="80" Margin="0,12,0,0" Padding="12,4"
+        <Button Grid.Row="1" Content="关闭" MinWidth="80" Margin="0,12,0,0" Padding="12,4"
                 HorizontalAlignment="Right" IsDefault="True" IsCancel="True" Click="Close_Click" />
     </Grid>
 </Window>

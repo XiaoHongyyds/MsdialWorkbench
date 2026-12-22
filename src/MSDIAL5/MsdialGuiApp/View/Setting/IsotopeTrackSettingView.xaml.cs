@@ -16,8 +16,8 @@ namespace CompMs.App.Msdial.View.Setting
         private void Open_Executed(object sender, ExecutedRoutedEventArgs e) {
             var fbd = new OpenFileDialog
             {
-                Title = "Import target formulas library",
-                Filter = "Text file(*.txt)|*.txt;",
+                Title = "导入目标分子式库",
+                Filter = "文本文件 (*.txt)|*.txt;",
                 RestoreDirectory = true,
                 Multiselect = false,
             };

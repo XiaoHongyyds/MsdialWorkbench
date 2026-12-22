@@ -85,7 +85,7 @@ namespace CompMs.App.Msdial.ViewModel.Imms
                 .ToReactiveCommand().WithSubscribe(() => {
                     var message = new ShortMessageWindow() {
                         WindowStartupLocation = WindowStartupLocation.CenterScreen,
-                        Title = "MS-FINDER running in the background...",
+                        Title = "MS-FINDER 正在后台运行...",
                         Width = 400,
                         Height = 100
                     };
@@ -158,8 +158,8 @@ namespace CompMs.App.Msdial.ViewModel.Imms
         private void SaveSpectra() {
             var request = new SaveFileNameRequest(_model.SaveSpectra)
             {
-                Title = "Save spectra",
-                Filter = "NIST format(*.msp)|*.msp", // MassBank format(*.txt)|*.txt;|MASCOT format(*.mgf)|*.mgf;
+                Title = "保存谱图",
+                Filter = "NIST 格式 (*.msp)|*.msp", // MassBank format(*.txt)|*.txt;|MASCOT format(*.mgf)|*.mgf;
                 RestoreDirectory = true,
                 AddExtension = true,
             };

@@ -36,7 +36,7 @@
                       IsChecked="{Binding Path=TrackingIsotopeLabels.Value}"
                       IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"
                       HorizontalAlignment="Left" VerticalAlignment="Center"
-                      ToolTip="Check this option if you want to track isotope labels."/>
+                      ToolTip="如需追踪同位素标记，请勾选此项。"/>
         </ui:LabeledContent>
 
         <Border BorderBrush="Gray" BorderThickness=".5"
@@ -67,10 +67,10 @@
                                   ButtonContent="Select"
                                   Command="ApplicationCommands.Open"
                                   CommandIsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"
-                                  ToolTip="Text file should include a compound list consisting of formula (first column), accurate mass (second column), retention time (third), and adduct type (forth). A row header is considered.">
+                                  ToolTip="文本文件应包含化合物列表：第 1 列分子式、第 2 列精确质量、第 3 列保留时间、第 4 列加合类型，并包含表头行。">
                     <ui:ExecutableBar.Label>
                         <CheckBox x:Name="CheckBox_UseTargetLibrary"
-                                  Content="Use target formula library: " 
+                                  Content="使用目标分子式库：" 
                                   VerticalContentAlignment="Center" 
                                   IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"
                                   IsChecked="{Binding Path=UseTargetFormulaLibrary.Value}"/>
@@ -85,7 +85,7 @@
                 </ui:ExecutableBar>
                 <ui:LabeledBar LabelWidth="200">
                     <ui:LabeledBar.Label>
-                        <CheckBox Content="Set fully-labeled reference file: " 
+                        <CheckBox Content="设置完全标记参考文件：" 
                                   VerticalContentAlignment="Center" 
                                   IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"
                                   IsChecked="{Binding Path=SetFullyLabeledReferenceFile.Value}"/>

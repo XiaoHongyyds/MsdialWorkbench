@@ -1,4 +1,4 @@
-<UserControl x:Class="CompMs.App.Msdial.View.Search.InternalMsFinderSingleSpotView"
+﻿<UserControl x:Class="CompMs.App.Msdial.View.Search.InternalMsFinderSingleSpotView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -41,13 +41,13 @@
 
                 </Grid.RowDefinitions>
                 <Grid Grid.Row="0">
-                    <Label Content="Molecular formula finder" 
+                    <Label Content="分子式预测" 
                            Foreground="Black" Background="{StaticResource MainThemeColor}"
                            VerticalAlignment="Top" HorizontalContentAlignment="Center" 
                            Height="25"/>
-                    <Button Content="Search structure" Command="{Binding _model.RunFindStructure}" 
+                    <Button Content="检索结构" Command="{Binding _model.RunFindStructure}" 
                             Background="AliceBlue" BorderThickness="2" 
-                            Height="25" Width="100" HorizontalAlignment="Right" ToolTip="Find molecular formula button"/>
+                            Height="25" Width="100" HorizontalAlignment="Right" ToolTip="查找分子式按钮"/>
                 </Grid>
                 <Grid Grid.Row="1">
                     <DataGrid CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserSortColumns="True" SelectionUnit="FullRow" HeadersVisibility="All" AutoGenerateColumns="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
@@ -58,7 +58,7 @@
                             </Style>
                         </DataGrid.ColumnHeaderStyle>
                         <DataGrid.Columns>
-                            <DataGridTemplateColumn SortMemberPath="Formula" Width="3*" Header="Formula" IsReadOnly="True">
+                            <DataGridTemplateColumn SortMemberPath="Formula" Width="3*" Header="分子式" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBox Text="{Binding Path=Formula.FormulaString, Mode=OneWay}" VerticalContentAlignment="Center" IsReadOnly="True" />
@@ -66,7 +66,7 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
 
-                            <DataGridTemplateColumn SortMemberPath="MassError" Width="2*" Header="Error [mDa]" IsReadOnly="True">
+                            <DataGridTemplateColumn SortMemberPath="MassError" Width="2*" Header="误差 [mDa]" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBox Text="{Binding Path=MassDiffmDa, StringFormat=0.0000, Mode=OneWay}" VerticalContentAlignment="Center" IsReadOnly="True" />
@@ -74,14 +74,14 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
 
-                            <DataGridTemplateColumn SortMemberPath="PpmError" Width="2*" Header="Error [ppm]" IsReadOnly="True">
+                            <DataGridTemplateColumn SortMemberPath="PpmError" Width="2*" Header="误差 [ppm]" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBox Text="{Binding Path=MassDiffPpm, StringFormat=0.0000, Mode=OneWay}" VerticalContentAlignment="Center" IsReadOnly="True" />
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTemplateColumn SortMemberPath="TotalScore" Width="2*" Header="Score" IsReadOnly="True">
+                            <DataGridTemplateColumn SortMemberPath="TotalScore" Width="2*" Header="得分" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBox Text="{Binding Path=TotalScore, StringFormat=0.0000, Mode=OneWay}" VerticalContentAlignment="Center" IsReadOnly="True" />
@@ -89,7 +89,7 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
 
-                            <DataGridTemplateColumn SortMemberPath="Resource" Width="3*" Header="Resource" IsReadOnly="True">
+                            <DataGridTemplateColumn SortMemberPath="Resource" Width="3*" Header="来源" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBox Text="{Binding Path=ResourceNames, Mode=OneWay}" VerticalContentAlignment="Center" IsReadOnly="True" />
@@ -97,7 +97,7 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
 
-                            <DataGridTemplateColumn Width="1.5*" Header="Select">
+                            <DataGridTemplateColumn Width="1.5*" Header="选择">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <CheckBox IsChecked="{Binding Path=IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
@@ -113,7 +113,7 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0">
-                        <Label Content="Formula hit count: " Height="30"/>
+                        <Label Content="分子式命中数：" Height="30"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1">
                         <TextBox Name="TextBox_FormulaHitCount" Text="{Binding Path=_model.FormulaList.Count, Mode=OneWay}" Height="30" Style="{StaticResource ReadOnlyTextBox}" />
@@ -130,7 +130,7 @@
                         <RowDefinition Height="25"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
-                    <Label Content="MS spectrum" 
+                    <Label Content="MS 谱图" 
                         Foreground="Black" Background="{StaticResource MainThemeColor}"
                         VerticalAlignment="Top" HorizontalContentAlignment="Center" 
                         Height="25" Grid.Row="0"/>
@@ -145,11 +145,11 @@
                         <StackPanel Orientation="Vertical" Grid.Column="1">
                             <RadioButton Name="Button_ShowMs1RawSpectrum" Command="{Binding _model.ShowRawMs1SpectrumCommand}"
                                          Content="/Resources/RawDataButton.ico"
-                                         ToolTip="Show raw data spectrum" 
+                                         ToolTip="显示原始谱图" 
                                          Style="{StaticResource IconRadioButton}"/>
                             <RadioButton Name="Button_ShowIsotopeSpectrum" Command="{Binding _model.ShowIsotopeSpectrumCommand}"
                                          Content="/Resources/IsotopeButton.ico"
-                                         ToolTip="Show isotope spectrum"
+                                         ToolTip="显示同位素谱图"
                                          Style="{StaticResource IconRadioButton}"/>
                         </StackPanel>
                     </Grid>
@@ -161,7 +161,7 @@
                         <RowDefinition Height="25"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
-                    <Label Content="MS/MS spectrum" 
+                    <Label Content="MS/MS 谱图" 
                            Foreground="Black" Background="{StaticResource MainThemeColor}"
                            VerticalAlignment="Top" HorizontalContentAlignment="Center" 
                            Height="25" Grid.Row="0" />
@@ -176,23 +176,23 @@
                         <StackPanel Grid.Column="1" Orientation="Vertical">
                             <RadioButton Name="Button_ShowMs2RawSpectrum" Command="{Binding _model.ShowRawMs2SpectrumCommand}"
                                          Content="/Resources/RawDataButton.ico"
-                                         ToolTip="Show raw data spectrum"
+                                         ToolTip="显示原始谱图"
                                          Style="{StaticResource IconRadioButton}"/>
                             <RadioButton Name="Button_ShowProductIonSpectrum" Command="{Binding _model.ShowProductIonSpectrumCommand}"
                                          Content="/Resources/ProductIonButton.ico"
-                                         ToolTip="Show product ions"
+                                         ToolTip="显示碎片离子"
                                          Style="{StaticResource IconRadioButton}"/>
                             <RadioButton Name="Button_ShowNeutralLossSpectrum" Command="{Binding _model.ShowNeutralLossSpectrumCommand}"
                                          Content="/Resources/NeutralLossButton.ico"
-                                         ToolTip="Show neutral loss ions"
+                                         ToolTip="显示中性丢失离子"
                                          Style="{StaticResource IconRadioButton}"/>
                             <RadioButton Name="Button_FseaResultViewer" Command="{Binding _model.ShowFseaResultViewerCommand}"
                                          Content="/Resources/FseaResultViewer.ico"
-                                         ToolTip="Show the result of fragment set enrichment analysis (FSEA): manuscript preparation"
+                                         ToolTip="显示碎片集富集分析 (FSEA) 结果"
                                          Style="{StaticResource IconRadioButton}"/>
                             <RadioButton Name="Button_ShowSubstructureViewer" Command="{Binding _model.ShowSubstructureCommand}"
                                          Content="/Resources/SubstructureViewer.ico"
-                                         ToolTip="Show assigned substructures"
+                                         ToolTip="显示已指认亚结构"
                                          Style="{StaticResource IconRadioButton}"/>
                         </StackPanel>
                     </Grid>
@@ -213,10 +213,10 @@
                     <RowDefinition Height="25"/>
                 </Grid.RowDefinitions>
                 <Grid Grid.Row="0">
-                    <Label Content="Structure finder" FontStyle="Normal" Height="25" Grid.Row="0" VerticalAlignment="Top" HorizontalContentAlignment="Center" Background="{StaticResource MainThemeColor}" />
-                    <Button Content="Reflect to MS-DIAL" Command="{Binding _model.ReflectToMsdialCommand}" 
+                    <Label Content="结构解析" FontStyle="Normal" Height="25" Grid.Row="0" VerticalAlignment="Top" HorizontalContentAlignment="Center" Background="{StaticResource MainThemeColor}" />
+                    <Button Content="写回 MS-DIAL" Command="{Binding _model.ReflectToMsdialCommand}" 
                             Background="IndianRed" BorderThickness="2" FontWeight="Bold"
-                            Height="25" Width="120" HorizontalAlignment="Right" ToolTip="Reflect to MS-DIAL result"/>
+                            Height="25" Width="120" HorizontalAlignment="Right" ToolTip="写回 MS-DIAL 结果"/>
                 </Grid>
                 <Grid Grid.Row="1">
                     <DataGrid CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserSortColumns="True" SelectionUnit="FullRow" HeadersVisibility="All" AutoGenerateColumns="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
@@ -227,7 +227,7 @@
                             </Style>
                         </DataGrid.ColumnHeaderStyle>
                         <DataGrid.Columns>
-                            <DataGridTemplateColumn SortMemberPath="Name" Width="*" Header="Name" IsReadOnly="True">
+                            <DataGridTemplateColumn SortMemberPath="Name" Width="*" Header="名称" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBox Text="{Binding Path=Title, Mode=OneWay}" VerticalContentAlignment="Center" IsReadOnly="True" />
@@ -235,8 +235,8 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
 
-                            <DataGridTextColumn Header="Score (max=10)" Width="*" Binding="{Binding Path=TotalScore, StringFormat=0.00, Mode=OneWay}" IsReadOnly="True"/>
-                            <DataGridTemplateColumn SortMemberPath="Ontology" Width="1.5*" Header="Ontology" IsReadOnly="True">
+                            <DataGridTextColumn Header="得分（满分 10）" Width="*" Binding="{Binding Path=TotalScore, StringFormat=0.00, Mode=OneWay}" IsReadOnly="True"/>
+                            <DataGridTemplateColumn SortMemberPath="Ontology" Width="1.5*" Header="本体分类" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBox Text="{Binding Path=Ontology, Mode=OneWay}" VerticalContentAlignment="Center" IsReadOnly="True" />
@@ -259,7 +259,7 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0">
-                        <Label Content="Total structure hit count: " Height="30"/>
+                        <Label Content="结构总命中数：" Height="30"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1">
                         <TextBox Name="TextBox_StructureHitCount" Text="{Binding Path=_model.StructureList.Count, Mode=OneWay}" Height="30" Style="{StaticResource ReadOnlyTextBox}" />
@@ -268,13 +268,13 @@
             </Grid>
             <GridSplitter Height="2" Grid.Column="1" VerticalAlignment="Bottom" HorizontalAlignment="Stretch"/>
             <TabControl Grid.Row="1">
-                <TabItem Header="Spectrum">
+                <TabItem Header="谱图">
                     <chart:MsSpectrumViewWithSubstructureImage DataContext="{Binding MsSpectrumViewModel}"/>
                 </TabItem>
-                <TabItem Header="Structure" Height="20" VerticalAlignment="Top">
+                <TabItem Header="结构" Height="20" VerticalAlignment="Top">
                     <infoview:MoleculeStructureView DataContext="{Binding MoleculeStructureViewModel}"/>
                 </TabItem>
-                <TabItem Header="Meta data">
+                <TabItem Header="元数据">
                     <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="160" />
@@ -290,17 +290,17 @@
                             </Style>
                         </Grid.Resources>
                         <StackPanel Grid.Column="0" Orientation="Vertical">
-                            <Label Content="Name: " Height="30" Margin="5,0,0,0" />
-                            <Label Content="InChIKey: " Height="30" Margin="5,0,0,0" />
-                            <Label Content="Substructure inChIKeys: " Height="30" Margin="5,0,0,0" />
-                            <Label Content="SMILES: " Height="30" Margin="5,0,0,0" />
-                            <Label Content="Bond-dissociation energy: " Height="30" Margin="5,0,0,0" />
-                            <Label Content="Retention time / Score: " Height="30" Margin="5,0,0,0" />
-                            <Label Content="CCS / Score: " Height="30" Margin="5,0,0,0" />
-                            <Label Content="Fragmenter score: " Height="30" Margin="5,0,0,0" />
-                            <Label Content="Database score: " Height="30" Margin="5,0,0,0" />
-                            <Label Content="Substructure score: " Height="30" Margin="5,0,0,0" />
-                            <Label Content="Resources: " Height="30" Margin="5,0,0,0" />
+                            <Label Content="名称：" Height="30" Margin="5,0,0,0" />
+                            <Label Content="InChIKey：" Height="30" Margin="5,0,0,0" />
+                            <Label Content="亚结构 InChIKey：" Height="30" Margin="5,0,0,0" />
+                            <Label Content="SMILES：" Height="30" Margin="5,0,0,0" />
+                            <Label Content="键解离能：" Height="30" Margin="5,0,0,0" />
+                            <Label Content="保留时间 / 得分：" Height="30" Margin="5,0,0,0" />
+                            <Label Content="CCS / 得分：" Height="30" Margin="5,0,0,0" />
+                            <Label Content="碎裂器得分：" Height="30" Margin="5,0,0,0" />
+                            <Label Content="数据库得分：" Height="30" Margin="5,0,0,0" />
+                            <Label Content="亚结构得分：" Height="30" Margin="5,0,0,0" />
+                            <Label Content="资源：" Height="30" Margin="5,0,0,0" />
                         </StackPanel>
                         <StackPanel Orientation="Vertical" Grid.Column="1">
                             <TextBox Name="TextBox_Structure_Name" Text="{Binding Path=_model.SelectedStructure.Title, Mode=OneWay}" Height="30" Style="{StaticResource ReadOnlyTextBox}" />

@@ -71,7 +71,7 @@ namespace CompMs.App.Msdial.ViewModel.Statistics
             if (MultivariateAnalysisOption.Value == CompMs.Common.Enum.MultivariateAnalysisOption.Pca) {
                 model.ExecutePCA();
                 if (model.PCAPLSResultModel == null) {
-                    MessageBox.Show("No variables for statistical analyses", "Error", MessageBoxButton.OK);
+                    MessageBox.Show("无可用于统计分析的变量", "错误", MessageBoxButton.OK);
                     return;
                 }
                 var vm = new PCAPLSResultViewModel(model.PCAPLSResultModel, _broker);
@@ -80,7 +80,7 @@ namespace CompMs.App.Msdial.ViewModel.Statistics
             else if (MultivariateAnalysisOption.Value == CompMs.Common.Enum.MultivariateAnalysisOption.Hca) {
                 model.ExecuteHCA();
                 if (model.HCAResult == null) {
-                    MessageBox.Show("No HCA result", "Error", MessageBoxButton.OK);
+                    MessageBox.Show("无 HCA 结果", "错误", MessageBoxButton.OK);
                     return;
                 }
                 var window = new HcaResultWin(model.HCAResult);
@@ -89,7 +89,7 @@ namespace CompMs.App.Msdial.ViewModel.Statistics
             else {
                 model.ExecutePLS();
                 if (model.PCAPLSResultModel == null) {
-                    MessageBox.Show("No variables for statistical analyses", "Error", MessageBoxButton.OK);
+                    MessageBox.Show("无可用于统计分析的变量", "错误", MessageBoxButton.OK);
                     return;
                 }
                 var vm = new PCAPLSResultViewModel(model.PCAPLSResultModel, _broker);

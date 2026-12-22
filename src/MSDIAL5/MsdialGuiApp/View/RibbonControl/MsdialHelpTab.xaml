@@ -6,20 +6,20 @@
            xmlns:vm="clr-namespace:CompMs.App.Msdial.ViewModel.Core"
            xmlns:common="clr-namespace:CompMs.CommonMVVM;assembly=CommonMVVM"
            mc:Ignorable="d" 
-           Header="Help"
+           Header="帮助"
            KeyTip="H"
            d:DataContext="{d:DesignInstance Type={x:Type vm:MainWindowVM}}">
     <RibbonTab.Resources>
         <ResourceDictionary Source="pack://application:,,,/Msdial;component/View/MainWindowStyle.xaml"/>
     </RibbonTab.Resources>
     <RibbonGroup>
-        <RibbonButton Label="About" LargeImageSource="{StaticResource Version_is}"
+        <RibbonButton Label="关于" LargeImageSource="{StaticResource Version_is}"
                       Command="{Binding ShowAboutCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="A"/>
-        <RibbonButton Label="Licence" LargeImageSource="{StaticResource Licence_is}"
+        <RibbonButton Label="许可证" LargeImageSource="{StaticResource Licence_is}"
                       Command="{Binding GoToLicenceCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="L"/>
-        <RibbonButton Label="Tutorial" LargeImageSource="{StaticResource Tutorial_is}"
+        <RibbonButton Label="教程" LargeImageSource="{StaticResource Tutorial_is}"
                       Command="{Binding GoToTutorialCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="T"/>                
     </RibbonGroup>

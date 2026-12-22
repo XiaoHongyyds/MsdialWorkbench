@@ -369,15 +369,15 @@ namespace Rfx.Riken.OsakaUniv
                 }
             }
             if (diagnosticRun != null) return true;
-            MessageBox.Show("Diagnostic-ion rules are on, but the export cannot write their files, so nothing was exported.\r\n" + error,
-                "Diagnostic-ion rules", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show("诊断离子规则已开启，但导出无法写入相关文件，因此未导出任何内容。\r\n" + error,
+                "诊断离子规则", MessageBoxButton.OK, MessageBoxImage.Error);
             return false;
         }
 
         /// <summary>Stops a GUI export after a Strict evaluation failure (OQ08): closes the rule files and says why.</summary>
         private static void abortDiagnosticRuleRun(DiagnosticRuleRun diagnosticRun, DiagnosticRuleQuery diagnosticQuery)
         {
-            MessageBox.Show(diagnosticRun.Abort(diagnosticQuery), "Diagnostic-ion rules", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(diagnosticRun.Abort(diagnosticQuery), "诊断离子规则", MessageBoxButton.OK, MessageBoxImage.Error);
         }
 
         /// <summary>The per-file structure result in rule-adjusted order (base order at w = 0) with the appended columns.</summary>

@@ -9,7 +9,7 @@
         d:DataContext="{d:DesignInstance Type={x:Type vm:NormalizationSetViewModel}}"
         Width="800"
         SizeToContent="Height"
-        Title="Normalization setting">
+        Title="归一化设置">
     <Window.Resources>
         <ResourceDictionary Source="pack://application:,,,/Msdial;component/View/MainWindowStyle.xaml"/>
     </Window.Resources>
@@ -22,9 +22,9 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <CheckBox Content="Apply factor"
+        <CheckBox Content="应用系数"
                   IsChecked="{Binding ApplyDilutionFactor.Value}"
-                  ToolTip="Multiply the value of factor set in the file property after Normalization is performed."
+                  ToolTip="归一化后乘以文件属性中设置的系数。"
                   Margin="8" Grid.Row="0"/>
 
         <GroupBox BorderThickness="1" BorderBrush="LightGray"
@@ -39,13 +39,13 @@
                         <Setter Property="Margin" Value="0,4"/>
                     </Style>
                 </StackPanel.Resources>
-                <RadioButton Content="None" IsChecked="{Binding IsNormalizeNone.Value, Mode=TwoWay}" IsEnabled="True"/>
-                <RadioButton Content="Internal standard" IsChecked="{Binding IsNormalizeIS.Value, Mode=TwoWay}" IsEnabled="True"/>
+                <RadioButton Content="无" IsChecked="{Binding IsNormalizeNone.Value, Mode=TwoWay}" IsEnabled="True"/>
+                <RadioButton Content="内标" IsChecked="{Binding IsNormalizeIS.Value, Mode=TwoWay}" IsEnabled="True"/>
                 <RadioButton Content="LOWESS" IsChecked="{Binding IsNormalizeLowess.Value, Mode=TwoWay}" IsEnabled="True"/>
-                <RadioButton Content="Internal standard + LOWESS" IsChecked="{Binding IsNormalizeIsLowess.Value, Mode=TwoWay}" IsEnabled="True"/>
+                <RadioButton Content="内标 + LOWESS" IsChecked="{Binding IsNormalizeIsLowess.Value, Mode=TwoWay}" IsEnabled="True"/>
                 <RadioButton Content="SPLASH lipidomix" IsChecked="{Binding IsNormalizeSplash.Value, Mode=TwoWay}"/>
-                <RadioButton Content="Total ion chromatogram (TIC)" IsChecked="{Binding IsNormalizeTic.Value, Mode=TwoWay}" IsEnabled="True"/>
-                <RadioButton Content="mTIC: TIC of identified metabolites" IsChecked="{Binding IsNormalizeMTic.Value, Mode=TwoWay}" IsEnabled="True"/>
+                <RadioButton Content="总离子流色谱图 (TIC)" IsChecked="{Binding IsNormalizeTic.Value, Mode=TwoWay}" IsEnabled="True"/>
+                <RadioButton Content="mTIC：已鉴定代谢物总离子流" IsChecked="{Binding IsNormalizeMTic.Value, Mode=TwoWay}" IsEnabled="True"/>
             </StackPanel>
         </GroupBox>
 
@@ -91,7 +91,7 @@
                         </StackPanel>
                     </ControlTemplate>
                 </UniformGrid.Resources>
-                <ContentControl Content="Unique Analytical Order"
+                <ContentControl Content="唯一进样顺序"
                                 Template="{StaticResource FlagContent}"
                                 Tag="{Binding FileCollection.IsAnalyticalOrderUnique.Value, Mode=OneWay}">
                     <ContentControl.ToolTip>
@@ -99,14 +99,14 @@
                         No two samples within the same batch should share the same Analytical order.
                     </ContentControl.ToolTip>
                 </ContentControl>
-                <ContentControl Content="Minimum of Two QCs"
+                <ContentControl Content="至少两个 QC"
                                 Template="{StaticResource FlagContent}"
                                 Tag="{Binding FileCollection.ContainsQualityCheck.Value, Mode=OneWay}">
                     <ContentControl.ToolTip>
                         Each batch must contain at least two Quality Control (QC) samples to ensure proper validation of the batch's analytical results.
                     </ContentControl.ToolTip>
                 </ContentControl>
-                <ContentControl Content="QC at Start and End"
+                <ContentControl Content="首尾 QC"
                                 Template="{StaticResource FlagContent}"
                                 Tag="{Binding FileCollection.AreFirstAndLastQualityCheck.Value, Mode=OneWay}">
                     <ContentControl.ToolTip>
@@ -140,11 +140,11 @@
                     <Setter Property="Width" Value="80"/>
                 </Style>
             </StackPanel.Resources>
-            <Button Content="Apply setting" Command="{Binding IsSetViewModel.ApplyCommand}"
+            <Button Content="应用设置" Command="{Binding IsSetViewModel.ApplyCommand}"
                     Visibility="{Binding IsSetViewModelVisible.Value, Converter={StaticResource BooleanToVisibility}}"
                     Width="80"/>
-            <Button Content="Normalize" Command="{Binding NormalizeCommand}" Click="Invoke_Normalize"/>
-            <Button Content="Cancel" Command="{Binding CancelCommand}" Click="Click_Cancel"/>
+            <Button Content="执行归一化" Command="{Binding NormalizeCommand}" Click="Invoke_Normalize"/>
+            <Button Content="取消" Command="{Binding CancelCommand}" Click="Click_Cancel"/>
         </StackPanel>
     </Grid>
 </Window>

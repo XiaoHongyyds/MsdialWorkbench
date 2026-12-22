@@ -424,7 +424,7 @@ namespace CompMs.App.Msdial.View.Core
                 var dialog = new SettingDialog() {
                     DataContext = viewmodel,
                     Height = 600, Width = 800,
-                    Title = "Retention index dictionary setting",
+                    Title = "保留指数词典设置",
                     Owner = this,
                     WindowStartupLocation = WindowStartupLocation.CenterOwner,
                     Content = new RetentionIndexDictionarySettingView(),
@@ -469,7 +469,7 @@ namespace CompMs.App.Msdial.View.Core
             var window = new ShortMessageWindow() {
                 Owner = this,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,
-                Text = "Checking for updates.."
+                Text = "正在检查更新..."
             };
             window.Show();
             VersionUpdateNotificationService.CheckForUpdates(latestVersion => {
@@ -487,10 +487,10 @@ namespace CompMs.App.Msdial.View.Core
 
             if (DataContext is MainWindowVM vm && vm.TaskProgressCollection.Any()) {
                 var result = MessageBox.Show(
-                    "A process is running in the background.\n" +
-                    "If the application is terminated, the project may be corrupted.\n" +
-                    "Do you want to close the application?",
-                    "Warning",
+                    "后台正在运行处理任务。\n" +
+                    "如果此时强行终止程序，项目文件可能会损坏。\n" +
+                    "确定要退出程序吗？",
+                    "警告",
                     MessageBoxButton.OKCancel);
                 if (result != MessageBoxResult.OK) {
                     e.Cancel = true;

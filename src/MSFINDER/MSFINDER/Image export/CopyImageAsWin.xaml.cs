@@ -51,13 +51,13 @@ namespace Rfx.Riken.OsakaUniv
         {
             if (!double.TryParse(this.TextBox_HorizontalResolution.Text, out this.horizontalDpi))
             {
-                MessageBox.Show("Enter the dpi(Dots Per Inch) value for horizontal resolution.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("输入水平分辨率 DPI（每英寸点数）。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
             if (!double.TryParse(this.TextBox_VerticalResolution.Text, out this.verticalDpi))
             {
-                MessageBox.Show("Enter the dpi(Dots Per Inch) value for vertical resolution.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("输入垂直分辨率 DPI（每英寸点数）。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 

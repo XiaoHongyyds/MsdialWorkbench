@@ -1,4 +1,4 @@
-using CompMs.App.MsdialConsole.Parser;
+﻿using CompMs.App.MsdialConsole.Parser;
 using CompMs.Common.Extension;
 using CompMs.MsdialCore.Parameter;
 using System;
@@ -102,12 +102,12 @@ internal static class MethodFileValidation
         string? recordPath = null;
         if (keysOutput is not null) {
             if (mode == "msn") {
-                Console.Error.WriteLine("--output: a molecular-networking method file has no key record.");
+                Console.Error.WriteLine("--output: 分子网络方法文件不包含键名记录。");
                 return WouldBeRefused;
             }
             recordPath = Path.GetFullPath(keysOutput);
             if (string.Equals(recordPath, methodPath, StringComparison.OrdinalIgnoreCase)) {
-                Console.Error.WriteLine("--output names the method file itself; give another file for the key record.");
+                Console.Error.WriteLine("--output 指向了方法文件本身；请为键名记录指定另一个文件路径。");
                 return WouldBeRefused;
             }
         }
@@ -137,11 +137,11 @@ internal static class MethodFileValidation
         Summarise(mode, record, recordPath is not null);
         var warnings = record.Unrecognised.Count + record.Unusable.Count + record.NotApplicable.Count + missingFiles.Count;
         if (record.IsRead && recordPath is not null && record.WrittenTo is null) {
-            Console.WriteLine("Key record: NOT written to --output (see the message above).");
+            Console.WriteLine("键名记录：未写入 --output（详见上方提示）。");
             warnings++;
         }
         if (missingFiles.Count > 0) {
-            Console.WriteLine("Files the method file names that do not exist:");
+            Console.WriteLine("方法文件中引用的以下文件不存在：");
             foreach (var missing in missingFiles) {
                 Console.WriteLine($"  {missing}");
             }
@@ -285,12 +285,12 @@ internal static class MethodFileValidation
 
     private static void Summarise(string mode, MethodFileKeyRecord record, bool recordPathGiven) {
         if (mode == "msn") {
-            Console.WriteLine("Molecular networking: only the networking keys are judged; no key record is written.");
+            Console.WriteLine("分子网络：仅检查分子网络相关键名；不写入键名记录。");
             return;
         }
         if (!record.IsRead) {
             // A binary parameter file, or a text file that could not be read at all.
-            Console.WriteLine("No key record: the method was not read as a text method file.");
+            Console.WriteLine("无键名记录：方法文件未作为文本方法文件读取。");
             return;
         }
         Console.WriteLine(
@@ -309,7 +309,7 @@ internal static class MethodFileValidation
             Console.WriteLine($"Key record: {written}");
         }
         else if (!recordPathGiven) {
-            Console.WriteLine("Key record: not written; give --output to write it. Nothing is written beside the method file.");
+            Console.WriteLine("键名记录：未写入；请指定 --output 以输出记录。不会在方法文件旁写入任何文件。");
         }
     }
 

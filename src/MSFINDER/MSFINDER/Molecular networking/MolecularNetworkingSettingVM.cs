@@ -202,7 +202,7 @@ namespace Rfx.Riken.OsakaUniv {
                     var reactionFiles = System.IO.Directory.GetFiles(Path.Combine(appDirectory, "Resources"), "*.fbt", System.IO.SearchOption.TopDirectoryOnly);
 
                     if (this.IsOntologyNetwork == true && (reactionFiles == null || reactionFiles.Length == 0)) {
-                        MessageBox.Show("No formula reaction file. Please put *.fbt file on Resources folder.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show("缺少分子式反应文件，请将 *.fbt 文件放入 Resources 文件夹。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
 

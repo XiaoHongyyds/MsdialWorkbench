@@ -7,7 +7,7 @@
         xmlns:vm="clr-namespace:CompMs.App.Msdial.ViewModel.Setting"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type={x:Type vm:ProcessSettingViewModel}}"
-        Title="Setting project parameters" Height="600" Width="1000">
+        Title="设置项目参数" Height="600" Width="1000">
     <Window.CommandBindings>
         <CommandBinding Command="ApplicationCommands.Close"
                         Executed="Close_Executed"/>
@@ -42,55 +42,55 @@
                  Grid.Column="0">
             <ListBox.Resources>
                 <DataTemplate DataType="{x:Type vm:ProjectParameterSettingViewModel}">
-                    <Label Content="Project parameters"/>
+                    <Label Content="项目参数"/>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:DatasetFileSettingViewModel}">
-                    <Label Content="Raw measurement files" IsEnabled="{Binding IsEnabled.Value}"/>
+                    <Label Content="原始测量文件" IsEnabled="{Binding IsEnabled.Value}"/>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:DatasetParameterSettingViewModel}">
-                    <Label Content="Measurement parameters" IsEnabled="{Binding IsEnabled.Value}"/>
+                    <Label Content="测量参数" IsEnabled="{Binding IsEnabled.Value}"/>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:DataCollectionSettingViewModel}">
-                    <Label Content="Data collection" IsEnabled="{Binding IsEnabled.Value}"/>
+                    <Label Content="数据采集" IsEnabled="{Binding IsEnabled.Value}"/>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:GcmsDataCollectionSettingViewModel}">
-                    <Label Content="Data collection" IsEnabled="{Binding IsEnabled.Value}"/>
+                    <Label Content="数据采集" IsEnabled="{Binding IsEnabled.Value}"/>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:PeakDetectionSettingViewModel}">
-                    <Label Content="Peak detection" IsEnabled="{Binding IsEnabled.Value}"/>
+                    <Label Content="峰检测" IsEnabled="{Binding IsEnabled.Value}"/>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:GcmsPeakDetectionSettingViewModel}">
-                    <Label Content="Peak detection" IsEnabled="{Binding IsEnabled.Value}"/>
+                    <Label Content="峰检测" IsEnabled="{Binding IsEnabled.Value}"/>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:DeconvolutionSettingViewModel}">
-                    <Label Content="Spectrum deconvolution" IsEnabled="{Binding IsEnabled.Value}"/>
+                    <Label Content="谱图解卷积" IsEnabled="{Binding IsEnabled.Value}"/>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:GcmsDeconvolutionSettingViewModel}">
-                    <Label Content="Spectrum deconvolution" IsEnabled="{Binding IsEnabled.Value}"/>
+                    <Label Content="谱图解卷积" IsEnabled="{Binding IsEnabled.Value}"/>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:IdentifySettingViewModel}">
-                    <Label Content="Identification" IsEnabled="{Binding IsEnabled.Value}"/>
+                    <Label Content="化合物鉴定" IsEnabled="{Binding IsEnabled.Value}"/>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:GcmsIdentificationSettingViewModel}">
-                    <Label Content="Identification" IsEnabled="{Binding IsEnabled.Value}"/>
+                    <Label Content="化合物鉴定" IsEnabled="{Binding IsEnabled.Value}"/>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:MassRecalibrationSettingViewModel}">
-                    <Label Content="Mass recalibration" IsEnabled="{Binding IsEnabled.Value}"/>
+                    <Label Content="质量重校准" IsEnabled="{Binding IsEnabled.Value}"/>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:AdductIonSettingViewModel}">
-                    <Label Content="Adduct ion" IsEnabled="{Binding IsEnabled.Value}"/>
+                    <Label Content="加合离子" IsEnabled="{Binding IsEnabled.Value}"/>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:AlignmentParameterSettingViewModel}">
-                    <Label Content="Alignment parameters" IsEnabled="{Binding IsEnabled.Value}"/>
+                    <Label Content="峰对齐参数" IsEnabled="{Binding IsEnabled.Value}"/>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:GcmsAlignmentParameterSettingViewModel}">
-                    <Label Content="Alignment parameters" IsEnabled="{Binding IsEnabled.Value}"/>
+                    <Label Content="峰对齐参数" IsEnabled="{Binding IsEnabled.Value}"/>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:MobilitySettingViewModel}">
-                    <Label Content="Mobility parameters" IsEnabled="{Binding IsEnabled.Value}"/>
+                    <Label Content="离子淌度参数" IsEnabled="{Binding IsEnabled.Value}"/>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:IsotopeTrackSettingViewModel}">
-                    <Label Content="Isotope tracking" IsEnabled="{Binding IsEnabled.Value}"/>
+                    <Label Content="同位素示踪" IsEnabled="{Binding IsEnabled.Value}"/>
                 </DataTemplate>
             </ListBox.Resources>
         </ListBox>
@@ -109,7 +109,7 @@
                         <Setter Property="Width" Value="64"/>
                     </Style>
                 </StackPanel.Resources>
-                <Button Content="Load parameter"
+                <Button Content="加载参数"
                         Command="{Binding MethodSettingViewModel.Value.LoadParameterCommand}">
                     <Button.Style>
                         <Style TargetType="Button">
@@ -123,9 +123,9 @@
                         </Style>
                     </Button.Style>
                 </Button>
-                <Button Content="Next" Command="{Binding ContinueCommand, Mode=OneTime}"/>
-                <Button Content="Run" Command="{Binding RunCommand, Mode=OneTime}" Click="RunButton_Click"/>
-                <Button Content="Cancel" Command="ApplicationCommands.Close"/>
+                <Button Content="下一个" Command="{Binding ContinueCommand, Mode=OneTime}"/>
+                <Button Content="运行" Command="{Binding RunCommand, Mode=OneTime}" Click="RunButton_Click"/>
+                <Button Content="取消" Command="ApplicationCommands.Close"/>
             </StackPanel>
             <Border BorderBrush="LightGray" BorderThickness=".5" Margin="4,0">
                 <ContentControl Content="{Binding /, Source={StaticResource SettingViewModels}}"

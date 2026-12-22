@@ -33,14 +33,14 @@
         </Style>
         
         <ContextMenu x:Key="datagrid_FormulaResult_ContextMenu">
-            <MenuItem Header="Show the detail..." Click="contextMenu_ShowFormulaResultDetail_Click" />
-            <MenuItem Header="Search the structures..." Click="contextMenu_SearchStructures_Click" />
+            <MenuItem Header="查看详情..." Click="contextMenu_ShowFormulaResultDetail_Click" />
+            <MenuItem Header="检索候选结构..." Click="contextMenu_SearchStructures_Click" />
         </ContextMenu>
 
         <ContextMenu x:Key="control_MassSpectrogram">
-            <MenuItem Header="Save image as.." Click="contextMenu_SaveImageAs_Click" />
-            <MenuItem Header="Copy image as.." Click="contextMenu_CopyImageAs_Click" />
-            <MenuItem Header="Save image as (for publication).." Click="contextMenu_SaveImageForPublication_Click" />
+            <MenuItem Header="图像另存为..." Click="contextMenu_SaveImageAs_Click" />
+            <MenuItem Header="复制图像为..." Click="contextMenu_CopyImageAs_Click" />
+            <MenuItem Header="另存为出版级图像..." Click="contextMenu_SaveImageForPublication_Click" />
         </ContextMenu>
 
         <ObjectDataProvider x:Key="IonMode" MethodName="GetValues" ObjectType="{x:Type system:Enum}">
@@ -61,89 +61,89 @@
     <DockPanel Name="DockPanel_MainWindow">
         <Menu Name="Menu_MainMenuBar" Height ="25" DockPanel.Dock="Top">
             
-            <MenuItem Header="_File">
-                <MenuItem Name="MenuItem_Import" Header="_Import..." Click="menuItem_Import_Click">
+            <MenuItem Header="文件(_F)">
+                <MenuItem Name="MenuItem_Import" Header="导入(_I)..." Click="menuItem_Import_Click">
                     <ToolTipService.ToolTip>
-                        <ToolTip Content="Select a folder including MAT, MSP or MassBank record files." />
+                        <ToolTip Content="选择包含 MAT、MSP 或 MassBank 记录文件的文件夹。" />
                     </ToolTipService.ToolTip>
                 </MenuItem>
 
-                <MenuItem Name="MenuItem_Create" Header="_Create a query..." Click="menuItem_Create_Click">
+                <MenuItem Name="MenuItem_Create" Header="新建查询(_C)..." Click="menuItem_Create_Click">
                     <ToolTipService.ToolTip>
-                        <ToolTip Content="Create a query for MS-FINDER program." />
+                        <ToolTip Content="新建 MS-FINDER 查询文件。" />
                     </ToolTipService.ToolTip>
                 </MenuItem>
             </MenuItem>
-            <MenuItem Header="_Analysis">
-                <MenuItem x:Name="MenuItem_Analysis" Header="_Compound annotation (batch job)" Click="menuItem_BatchJob_Click">
+            <MenuItem Header="分析(_A)">
+                <MenuItem x:Name="MenuItem_Analysis" Header="化合物注释（批处理）(_C)" Click="menuItem_BatchJob_Click">
                     <ToolTipService.ToolTip>
-                        <ToolTip Content="Start a batch job." />
+                        <ToolTip Content="启动批处理任务。" />
                     </ToolTipService.ToolTip>
                 </MenuItem>
 
-                <MenuItem x:Name="MenuItem_PeakAssignmentSingle" Header="_Fragment annotation (single)" Click="menuItem_PeakAssignmentSingle_Click">
+                <MenuItem x:Name="MenuItem_PeakAssignmentSingle" Header="碎片注释（单条）(_F)" Click="menuItem_PeakAssignmentSingle_Click">
                     <ToolTipService.ToolTip>
-                        <ToolTip Content="Start a peak assignment." />
+                        <ToolTip Content="启动峰指认。" />
                     </ToolTipService.ToolTip>
                 </MenuItem>
 
-                <MenuItem x:Name="MenuItem_PeakAssignmentBatchJob" Header="_Fragment annotation (batch job)" Click="menuItem_PeakAssignmentBatchJob_Click">
+                <MenuItem x:Name="MenuItem_PeakAssignmentBatchJob" Header="碎片注释（批处理）(_F)" Click="menuItem_PeakAssignmentBatchJob_Click">
                     <ToolTipService.ToolTip>
-                        <ToolTip Content="The records that include formula and SMILES information will be examined." />
+                        <ToolTip Content="将对包含分子式和 SMILES 信息的记录进行碎片注释。" />
                     </ToolTipService.ToolTip>
                 </MenuItem>
 
-                <MenuItem x:Name="MenuItem_MolecularNetworking" Header="_Molecular spectrum networking" Click="menuItem_MolecularNetworking_Click">
+                <MenuItem x:Name="MenuItem_MolecularNetworking" Header="分子质谱网络(_M)" Click="menuItem_MolecularNetworking_Click">
                     <ToolTipService.ToolTip>
-                        <ToolTip Content="The network analysis is performed by the MS/MS similarity, ontology similarity, and formula based bioreaction." />
+                        <ToolTip Content="网络分析基于 MS/MS 相似度、本体相似度及基于分子式的生物反应进行。" />
                     </ToolTipService.ToolTip>
                 </MenuItem>
             </MenuItem>
 
-            <MenuItem Header="_Setting">
+            <MenuItem Header="设置(_S)">
                
-                <MenuItem Name="MenuItem_Setting" Header="_Parameter setting" Click="menuItem_ParameterSetting_Click">
+                <MenuItem Name="MenuItem_Setting" Header="参数设置(_P)" Click="menuItem_ParameterSetting_Click">
                     <ToolTipService.ToolTip>
-                        <ToolTip Content="Set the analysis parameters." />
+                        <ToolTip Content="设置分析参数。" />
                     </ToolTipService.ToolTip>
                 </MenuItem>
 
-                <MenuItem Name="MenuItem_UserDefinedAdduct" Header="_User-defined adduct setting" Click="menuItem_UserDefinedAdduct_Click">
+                <MenuItem Name="MenuItem_UserDefinedAdduct" Header="用户自定义加合离子设置(_U)" Click="menuItem_UserDefinedAdduct_Click">
                     <ToolTipService.ToolTip>
-                        <ToolTip Content="Set the user-defined adduct." />
+                        <ToolTip Content="设置用户自定义加合离子。" />
                     </ToolTipService.ToolTip>
                 </MenuItem>
 
-                <MenuItem Name="MenuItem_FseaParameterset" Header="_FSEA parameter setting" Click="menuItem_FseaParameterSet_Click">
+                <MenuItem Name="MenuItem_FseaParameterset" Header="FSEA 参数设置(_F)" Click="menuItem_FseaParameterSet_Click">
                     <ToolTipService.ToolTip>
-                        <ToolTip Content="Set the FSEA parameters." />
+                        <ToolTip Content="设置 FSEA 参数。" />
                     </ToolTipService.ToolTip>
                 </MenuItem>
 
 
             </MenuItem>
 
-            <MenuItem Name="MenuItem_Export" Header="_Export">
-                <MenuItem Name="MenuItem_BatchResultExport" Header="Export batch results" Click="menuItem_BatchResultExport_Click" IsEnabled="True" />
-                <MenuItem Name="MenuItem_PeakAnnotationResultExportAsMsp" Header="Export peak annotation result as MSP format" Click="menuItem_PeakAnnotationResultExportAsMsp_Click" IsEnabled="True" />
-                <MenuItem Name="MenuItem_PeakAnnotationResultExportAsMassBankRecord" Header="Export peak annotation result as MassBank record format" Click="menuItem_PeakAnnotationResultExportAsMassBankRecord_Click" IsEnabled="True" />
-                <MenuItem Name="MenuItem_MolecularNetworkExport" Header="Export nodes and edges for molecular spectrum network" Click="menuItem_MolecularNetworkExport_Click" IsEnabled="True" />
-                <MenuItem Name="MenuItem_CopyScreenshotToClipBoard" Header="Copy screenshot to clipboard" Click="menuItem_CopyScreenshotToClipboard_Click" IsEnabled="True" />
+            <MenuItem Name="MenuItem_Export" Header="导出(_E)">
+                <MenuItem Name="MenuItem_BatchResultExport" Header="导出批处理结果" Click="menuItem_BatchResultExport_Click" IsEnabled="True" />
+                <MenuItem Name="MenuItem_PeakAnnotationResultExportAsMsp" Header="将峰注释结果导出为 MSP 格式" Click="menuItem_PeakAnnotationResultExportAsMsp_Click" IsEnabled="True" />
+                <MenuItem Name="MenuItem_PeakAnnotationResultExportAsMassBankRecord" Header="将峰注释结果导出为 MassBank 记录格式" Click="menuItem_PeakAnnotationResultExportAsMassBankRecord_Click" IsEnabled="True" />
+                <MenuItem Name="MenuItem_MolecularNetworkExport" Header="导出分子质谱网络的节点与边" Click="menuItem_MolecularNetworkExport_Click" IsEnabled="True" />
+                <MenuItem Name="MenuItem_CopyScreenshotToClipBoard" Header="复制截图到剪贴板" Click="menuItem_CopyScreenshotToClipboard_Click" IsEnabled="True" />
             </MenuItem>
 
-            <MenuItem Name="MenuItem_Tool" Header="_Tool">
-                <MenuItem Name="MenuItem_MspToSeparatedMSPs" Header="MSP to separated MSP files" Click="menuItem_MspToSeparatedMSPs_Click" IsEnabled="True" />
-                <MenuItem Name="MenuItem_MgfToSepecratedMSPs" Header="MGF to separated MSP files" Click="menuItem_MgfToSeaparatedMSPs_Click" IsEnabled="True" />
-                <MenuItem Name="MenuItem_ReflectMfResultToOriginalFiles" Header="Reflect MS-FINDER result to MSP/MAT file" 
+            <MenuItem Name="MenuItem_Tool" Header="工具(_T)">
+                <MenuItem Name="MenuItem_MspToSeparatedMSPs" Header="MSP 拆分为独立 MSP 文件" Click="menuItem_MspToSeparatedMSPs_Click" IsEnabled="True" />
+                <MenuItem Name="MenuItem_MgfToSepecratedMSPs" Header="MGF 拆分为独立 MSP 文件" Click="menuItem_MgfToSeaparatedMSPs_Click" IsEnabled="True" />
+                <MenuItem Name="MenuItem_ReflectMfResultToOriginalFiles" Header="将 MS-FINDER 结果写回 MSP/MAT 文件" 
                           Click="menuItem_ReflectMsfinderResultToMspFile_Click" IsEnabled="True">
                     <ToolTipService.ToolTip>
-                        <ToolTip Content="Information of Top 1 candidate is reflected to MSP/MAT file." />
+                        <ToolTip Content="排名第 1 的候选物信息将写回 MSP/MAT 文件。" />
                     </ToolTipService.ToolTip>
                 </MenuItem>
             </MenuItem>
 
-            <MenuItem Name="MenuItem_Help" Header="_Help">
-                <MenuItem Name="MenuItem_HelpAbout" Header="...About" Click="menuItem_HelpAbout_Click" />
+            <MenuItem Name="MenuItem_Help" Header="帮助(_H)">
+                <MenuItem Name="MenuItem_HelpAbout" Header="关于..." Click="menuItem_HelpAbout_Click" />
                 <!--<MenuItem Name="MenuItem_Test" Header="Accuracy test" Click="menuItem_Test_Click" IsEnabled="True" />-->
                 <!--<MenuItem Name="MenuItem_VariableTest" Header="Variable test" Click="menuItem_VariableTest_Click" IsEnabled="True" /> -->
                 <!--<MenuItem Name="MenuItem_ScoreExport" Header="Score export" Click="menuItem_ScoreExport_Click" IsEnabled="True" />-->
@@ -171,11 +171,11 @@
                     <RowDefinition Height="Auto" MinHeight="430" />
                 </Grid.RowDefinitions>
 
-                <Label Content="File navigator" FontStyle="Normal" Grid.Row="0" Height="25" VerticalAlignment="Top" HorizontalContentAlignment="Center" Background="LightSteelBlue" />
+                <Label Content="文件导航" FontStyle="Normal" Grid.Row="0" Height="25" VerticalAlignment="Top" HorizontalContentAlignment="Center" Background="LightSteelBlue" />
                 <ListBox Name="ListBox_FileName" Grid.Row="0" ItemsSource="{Binding}" BorderThickness="0"
                          ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" Margin="2,25,2,2" >
                     <ToolTipService.ToolTip>
-                        <ToolTip Content="Double click a file to search it." />
+                        <ToolTip Content="双击文件以检索。" />
                     </ToolTipService.ToolTip>
 
                     <ListBox.ItemContainerStyle>
@@ -186,7 +186,7 @@
                     
                 </ListBox>
 
-                <Label Content="File information" FontStyle="Normal" Height="25" HorizontalContentAlignment="Center" Background="LightSteelBlue" Grid.Row="1" VerticalAlignment="Top" Margin="0,0,0,0"/>
+                <Label Content="文件信息" FontStyle="Normal" Height="25" HorizontalContentAlignment="Center" Background="LightSteelBlue" Grid.Row="1" VerticalAlignment="Top" Margin="0,0,0,0"/>
 
                 <Grid Grid.Row="1">
                     
@@ -206,23 +206,23 @@
                     </Grid.Resources>
                     
                     <StackPanel Orientation="Vertical" Grid.Column="0" Grid.Row="1" Margin="5,25,0,0">
-                        <Label Content="Name:" Height="25" />
-                        <Label Content="Scan number:" Height="25"/>
-                        <Label Content="Retention time (min):" Height="25"/>
-                        <Label Content="CCS (Å^2):" Height="25"/>
-                        <Label Content="Precursor m/z:" Height="25"/>
-                        <Label Content="Precursor type:" Height="25"/>
-                        <Label Content="Ion mode:" Height="25"/>
-                        <Label Content="Spectrum type:" Height="25"/>
-                        <Label Content="Collision energy:" Height="25"/>
-                        <Label Content="Formula:" Height="25"/>
-                        <Label Content="Ontology:" Height="25"/>
-                        <Label Content="SMILES:" Height="25" />
-                        <Label Content="InChIKey:" Height="25"/>
-                        <Label Content="Comment:" Height="25"/>
+                        <Label Content="名称：" Height="25" />
+                        <Label Content="扫描号：" Height="25"/>
+                        <Label Content="保留时间 (min)：" Height="25"/>
+                        <Label Content="CCS (Å²)：" Height="25"/>
+                        <Label Content="母离子 m/z：" Height="25"/>
+                        <Label Content="母离子类型：" Height="25"/>
+                        <Label Content="离子模式：" Height="25"/>
+                        <Label Content="谱图类型：" Height="25"/>
+                        <Label Content="碰撞能量：" Height="25"/>
+                        <Label Content="分子式：" Height="25"/>
+                        <Label Content="本体分类：" Height="25"/>
+                        <Label Content="SMILES：" Height="25" />
+                        <Label Content="InChIKey：" Height="25"/>
+                        <Label Content="备注：" Height="25"/>
                         <!--<Label Content="Marked:" Height="25"/>-->
-                        <Label Content="MS1 peak number:" Height="25"/>
-                        <Label Content="MS2 peak number:" Height="25"/>
+                        <Label Content="MS1 峰数：" Height="25"/>
+                        <Label Content="MS2 峰数：" Height="25"/>
                     </StackPanel>
 
                     <StackPanel Orientation="Vertical" Grid.Column="1" Grid.Row="1" Margin="5,25,0,0">
@@ -268,7 +268,7 @@
                     <RowDefinition Height="*" MinHeight="100" />
                 </Grid.RowDefinitions>
 
-                <Label Content="Molecular formula finder" FontStyle="Normal" Height="25" Grid.Row="0" VerticalAlignment="Top" HorizontalContentAlignment="Center" Background="LightSteelBlue" />
+                <Label Content="分子式预测" FontStyle="Normal" Height="25" Grid.Row="0" VerticalAlignment="Top" HorizontalContentAlignment="Center" Background="LightSteelBlue" />
                 
                 <DataGrid Name="DataGrid_FormulaResult" Grid.Row="1" ItemsSource="{Binding Path=FormulaResultVMs}" 
                           ContextMenu="{DynamicResource ResourceKey=datagrid_FormulaResult_ContextMenu}" 
@@ -284,7 +284,7 @@
                     </DataGrid.ColumnHeaderStyle>
                     <DataGrid.Columns>
 
-                        <DataGridTemplateColumn SortMemberPath="Formula" Width="3*" Header="Formula" IsReadOnly="True">
+                        <DataGridTemplateColumn SortMemberPath="Formula" Width="3*" Header="分子式" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBox Text="{Binding Path=Formula, Mode=OneWay}" VerticalContentAlignment="Center" IsReadOnly="True" />
@@ -292,7 +292,7 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
 
-                        <DataGridTemplateColumn SortMemberPath="MassError" Width="2*" Header="Error [mDa]" IsReadOnly="True">
+                        <DataGridTemplateColumn SortMemberPath="MassError" Width="2*" Header="误差 [mDa]" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBox Text="{Binding Path=MassError, StringFormat=0.0000, Mode=OneWay}" VerticalContentAlignment="Center" IsReadOnly="True" />
@@ -300,7 +300,7 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
 
-                        <DataGridTemplateColumn SortMemberPath="PpmError" Width="2*" Header="Error [ppm]" IsReadOnly="True">
+                        <DataGridTemplateColumn SortMemberPath="PpmError" Width="2*" Header="误差 [ppm]" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBox Text="{Binding Path=PpmError, StringFormat=0.0000, Mode=OneWay}" VerticalContentAlignment="Center" IsReadOnly="True" />
@@ -309,7 +309,7 @@
                         </DataGridTemplateColumn>
 
 
-                        <DataGridTemplateColumn SortMemberPath="TotalScore" Width="2*" Header="Score" IsReadOnly="True">
+                        <DataGridTemplateColumn SortMemberPath="TotalScore" Width="2*" Header="得分" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBox Text="{Binding Path=TotalScore, StringFormat=0.0000, Mode=OneWay}" VerticalContentAlignment="Center" IsReadOnly="True" />
@@ -317,7 +317,7 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
 
-                        <DataGridTemplateColumn SortMemberPath="Resource" Width="3*" Header="Resource" IsReadOnly="True">
+                        <DataGridTemplateColumn SortMemberPath="Resource" Width="3*" Header="来源" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBox Text="{Binding Path=Resource, Mode=OneWay}" VerticalContentAlignment="Center" IsReadOnly="True" />
@@ -325,7 +325,7 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
 
-                        <DataGridTemplateColumn Width="1.5*" Header="Select">
+                        <DataGridTemplateColumn Width="1.5*" Header="选择">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <CheckBox IsChecked="{Binding Path=IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
@@ -351,7 +351,7 @@
                                 <Image Source="Resources/RawDataButton.ico" />
                             </ToggleButton.Content>
                             <ToolTipService.ToolTip>
-                                <ToolTip Content="Show raw data spectrum" />
+                                <ToolTip Content="显示原始谱图" />
                             </ToolTipService.ToolTip>
                         </ToggleButton>
 
@@ -360,7 +360,7 @@
                                 <Image Source="Resources/IsotopeButton.ico" />
                             </ToggleButton.Content>
                             <ToolTipService.ToolTip>
-                                <ToolTip Content="Show raw data spectrum" />
+                                <ToolTip Content="显示原始谱图" />
                             </ToolTipService.ToolTip>
                         </ToggleButton>
                     </StackPanel>
@@ -380,7 +380,7 @@
                                 <Image Source="Resources/RawDataButton.ico" />
                             </ToggleButton.Content>
                             <ToolTipService.ToolTip>
-                                <ToolTip Content="Show raw data spectrum" />
+                                <ToolTip Content="显示原始谱图" />
                             </ToolTipService.ToolTip>
                         </ToggleButton>
 
@@ -389,7 +389,7 @@
                                 <Image Source="Resources/ProductIonButton.ico" />
                             </ToggleButton.Content>
                             <ToolTipService.ToolTip>
-                                <ToolTip Content="Show product ions" />
+                                <ToolTip Content="显示碎片离子" />
                             </ToolTipService.ToolTip>
                         </ToggleButton>
 
@@ -398,7 +398,7 @@
                                 <Image Source="Resources/NeutralLossButton.ico" />
                             </ToggleButton.Content>
                             <ToolTipService.ToolTip>
-                                <ToolTip Content="Show neutral loss ions" />
+                                <ToolTip Content="显示中性丢失离子" />
                             </ToolTipService.ToolTip>
                         </ToggleButton>
 
@@ -415,7 +415,7 @@
                             </Button.Content>
 
                             <ToolTipService.ToolTip>
-                                <ToolTip Content="Show the result of fragment set enrichment analysis (FSEA): manuscript preparation" />
+                                <ToolTip Content="显示碎片集富集分析 (FSEA) 结果" />
                             </ToolTipService.ToolTip>
                         </Button>
 
@@ -431,7 +431,7 @@
                             </Button.Content>
                             
                             <ToolTipService.ToolTip>
-                                <ToolTip Content="Show assigned substructures" />
+                                <ToolTip Content="显示已指认亚结构" />
                             </ToolTipService.ToolTip>
                         </Button>
                     </StackPanel>
@@ -452,7 +452,7 @@
                     <RowDefinition Height="2*" MinHeight="100" />
                 </Grid.RowDefinitions>
 
-                <Label Content="Structure finder" FontStyle="Normal" Height="25" Grid.Row="0" VerticalAlignment="Top" HorizontalContentAlignment="Center" Background="LightSteelBlue" />
+                <Label Content="结构解析" FontStyle="Normal" Height="25" Grid.Row="0" VerticalAlignment="Top" HorizontalContentAlignment="Center" Background="LightSteelBlue" />
                 <DataGrid Name="DataGrid_FragmenterResult" Grid.Row="1" ItemsSource="{Binding Path=FragmenterResultVMs}" SelectedItem="{Binding Path=SelectedFragmenterVM}" SelectionChanged="DataGrid_FragmenterResult_SelectionChanged" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserSortColumns="True" SelectionUnit="FullRow" IsReadOnly="False" HeadersVisibility="All" AutoGenerateColumns="False" Margin="0,0,0,0">
                     <DataGrid.ColumnHeaderStyle>
                         <Style TargetType="DataGridColumnHeader" >
@@ -461,7 +461,7 @@
                     </DataGrid.ColumnHeaderStyle>
                     <DataGrid.Columns>
                         
-                        <DataGridTemplateColumn SortMemberPath="Name" Width="*" Header="Name" IsReadOnly="True">
+                        <DataGridTemplateColumn SortMemberPath="Name" Width="*" Header="名称" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBox Text="{Binding Path=Name, Mode=OneWay}" VerticalContentAlignment="Center" IsReadOnly="True" />
@@ -469,11 +469,11 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
 
-                        <DataGridTextColumn Header="Score (max=10)" Width="*" Binding="{Binding Path=TotalScore, StringFormat=0.00, Mode=OneWay}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="得分（满分 10）" Width="*" Binding="{Binding Path=TotalScore, StringFormat=0.00, Mode=OneWay}" IsReadOnly="True" />
 
-                        <DataGridTextColumn x:Name="DataGridColumn_DiagnosticRuleTerm" Header="Rule term" Width="0.6*" Binding="{Binding Path=RuleTerm, Mode=OneWay}" IsReadOnly="True" Visibility="Collapsed" />
-                        <DataGridTextColumn x:Name="DataGridColumn_DiagnosticMatchedMotifs" Header="Matched motifs" Width="*" Binding="{Binding Path=MatchedMotifs, Mode=OneWay}" IsReadOnly="True" Visibility="Collapsed" />
-                        <DataGridTextColumn x:Name="DataGridColumn_DiagnosticRuleAgreement" Header="Rule agreement" Width="1.5*" Binding="{Binding Path=RuleAgreement, Mode=OneWay}" IsReadOnly="True" Visibility="Collapsed" />
+                        <DataGridTextColumn x:Name="DataGridColumn_DiagnosticRuleTerm" Header="规则项" Width="0.6*" Binding="{Binding Path=RuleTerm, Mode=OneWay}" IsReadOnly="True" Visibility="Collapsed" />
+                        <DataGridTextColumn x:Name="DataGridColumn_DiagnosticMatchedMotifs" Header="匹配基序" Width="*" Binding="{Binding Path=MatchedMotifs, Mode=OneWay}" IsReadOnly="True" Visibility="Collapsed" />
+                        <DataGridTextColumn x:Name="DataGridColumn_DiagnosticRuleAgreement" Header="规则一致性" Width="1.5*" Binding="{Binding Path=RuleAgreement, Mode=OneWay}" IsReadOnly="True" Visibility="Collapsed" />
 
                         <!--<DataGridTemplateColumn SortMemberPath="TotalScore" Width="*" Header="Total score" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
@@ -492,7 +492,7 @@
                         </DataGridTemplateColumn>-->
 
 
-                        <DataGridTemplateColumn SortMemberPath="Ontology" Width="1.5*" Header="Ontology" IsReadOnly="True">
+                        <DataGridTemplateColumn SortMemberPath="Ontology" Width="1.5*" Header="本体分类" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBox Text="{Binding Path=Ontology, Mode=OneWay}" VerticalContentAlignment="Center" IsReadOnly="True" />
@@ -513,13 +513,13 @@
                 </DataGrid>
 
                 <TabControl Grid.Row="2" Name="TabControl_Structure" SelectionChanged="TabControl_Structure_SelectionChanged" >
-                    <TabItem Header="Spectrum">
+                    <TabItem Header="谱图">
                         <massSpectrogram:MassSpectrogramWithReferenceUI Name="ActuralVsTheoreticalSpectrumUI" Margin="0,0,2,0" ContextMenu="{DynamicResource ResourceKey=control_MassSpectrogram}" />
                     </TabItem>
-                    <TabItem Header="Structure" Name="TabItem_StructureImage">
+                    <TabItem Header="结构" Name="TabItem_StructureImage">
                         <Image Name="Image_Structure" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" />
                     </TabItem>
-                    <TabItem Header="Meta data">
+                    <TabItem Header="元数据">
 
                         <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
                            
@@ -539,17 +539,17 @@
                             </Grid.Resources>
 
                             <StackPanel Grid.Column="0" Orientation="Vertical">
-                                <Label Content="Name: " Height="30" Margin="5,0,0,0" />
-                                <Label Content="InChIKey: " Height="30" Margin="5,0,0,0" />
-                                <Label Content="Substructure inChIKeys: " Height="30" Margin="5,0,0,0" />
-                                <Label Content="SMILES: " Height="30" Margin="5,0,0,0" />
-                                <Label Content="Bond-dissociation energy: " Height="30" Margin="5,0,0,0" />
-                                <Label Content="Retention time / Score: " Height="30" Margin="5,0,0,0" />
-                                <Label Content="CCS / Score: " Height="30" Margin="5,0,0,0" />
-                                <Label Content="Fragmenter score: " Height="30" Margin="5,0,0,0" />
-                                <Label Content="Database score: " Height="30" Margin="5,0,0,0" />
-                                <Label Content="Substructure score: " Height="30" Margin="5,0,0,0" />
-                                <Label Content="Resources: " Height="30" Margin="5,0,0,0" />
+                                <Label Content="名称：" Height="30" Margin="5,0,0,0" />
+                                <Label Content="InChIKey：" Height="30" Margin="5,0,0,0" />
+                                <Label Content="亚结构 InChIKey：" Height="30" Margin="5,0,0,0" />
+                                <Label Content="SMILES：" Height="30" Margin="5,0,0,0" />
+                                <Label Content="键解离能：" Height="30" Margin="5,0,0,0" />
+                                <Label Content="保留时间 / 得分：" Height="30" Margin="5,0,0,0" />
+                                <Label Content="CCS / 得分：" Height="30" Margin="5,0,0,0" />
+                                <Label Content="碎裂器得分：" Height="30" Margin="5,0,0,0" />
+                                <Label Content="数据库得分：" Height="30" Margin="5,0,0,0" />
+                                <Label Content="亚结构得分：" Height="30" Margin="5,0,0,0" />
+                                <Label Content="资源：" Height="30" Margin="5,0,0,0" />
                             </StackPanel>
 
                             <StackPanel Orientation="Vertical" Grid.Column="1">
@@ -568,7 +568,7 @@
                         </Grid>
                         
                     </TabItem>
-                    <TabItem Header="Diagnostic rules" Name="TabItem_DiagnosticRules" Visibility="{Binding Path=DiagnosticRulesTabVisibility}">
+                    <TabItem Header="诊断规则" Name="TabItem_DiagnosticRules" Visibility="{Binding Path=DiagnosticRulesTabVisibility}">
                         <Grid DataContext="{Binding Path=DiagnosticRuleEvidenceVM}">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
@@ -581,38 +581,38 @@
                             <TextBlock Grid.Row="1" Text="{Binding Path=Banners, Mode=OneWay}" Visibility="{Binding Path=BannersVisibility}" Background="LightYellow" TextWrapping="Wrap" Padding="4,2" />
                             <DataGrid Grid.Row="2" ItemsSource="{Binding Path=Outcomes}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" SelectionUnit="FullRow">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="Outcome" Width="*" Binding="{Binding Path=Outcome, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Rule" Width="1.5*" Binding="{Binding Path=RuleId, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Motif" Width="1.5*" Binding="{Binding Path=MotifId, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Eligible" Width="*" Binding="{Binding Path=ClaimEligible, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Hypothesis" Width="*" Binding="{Binding Path=HypothesisId, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Adduct" Width="*" Binding="{Binding Path=Adduct, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Neutral formula" Width="*" Binding="{Binding Path=NeutralFormula, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Hypothesis m/z" Width="*" Binding="{Binding Path=HypothesisMz, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Score" Width="*" Binding="{Binding Path=Score, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Fired/tested" Width="*" Binding="{Binding Path=HypothesesFired, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="结果" Width="*" Binding="{Binding Path=Outcome, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="规则" Width="1.5*" Binding="{Binding Path=RuleId, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="基序" Width="1.5*" Binding="{Binding Path=MotifId, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="符合条件" Width="*" Binding="{Binding Path=ClaimEligible, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="假设" Width="*" Binding="{Binding Path=HypothesisId, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="加合离子" Width="*" Binding="{Binding Path=Adduct, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="中性分子式" Width="*" Binding="{Binding Path=NeutralFormula, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="假设 m/z" Width="*" Binding="{Binding Path=HypothesisMz, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="得分" Width="*" Binding="{Binding Path=Score, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="触发/检测" Width="*" Binding="{Binding Path=HypothesesFired, Mode=OneWay}" IsReadOnly="True" />
                                 </DataGrid.Columns>
                             </DataGrid>
                             <DataGrid Grid.Row="3" ItemsSource="{Binding Path=Terms}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" SelectionUnit="FullRow">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="Rule" Width="1.5*" Binding="{Binding Path=RuleId, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Term" Width="1.5*" Binding="{Binding Path=Term, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Role" Width="*" Binding="{Binding Path=Role, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Peak" Width="*" Binding="{Binding Path=PeakIndex, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Observed m/z" Width="*" Binding="{Binding Path=ObservedMz, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Theoretical m/z" Width="*" Binding="{Binding Path=TheoreticalMz, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Error (mDa)" Width="*" Binding="{Binding Path=ErrorMDa, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Error (ppm)" Width="*" Binding="{Binding Path=ErrorPpm, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Rel" Width="*" Binding="{Binding Path=Rel, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="规则" Width="1.5*" Binding="{Binding Path=RuleId, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="条目" Width="1.5*" Binding="{Binding Path=Term, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="角色" Width="*" Binding="{Binding Path=Role, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="峰" Width="*" Binding="{Binding Path=PeakIndex, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="实测 m/z" Width="*" Binding="{Binding Path=ObservedMz, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="理论 m/z" Width="*" Binding="{Binding Path=TheoreticalMz, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="误差 (mDa)" Width="*" Binding="{Binding Path=ErrorMDa, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="误差 (ppm)" Width="*" Binding="{Binding Path=ErrorPpm, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="相对" Width="*" Binding="{Binding Path=Rel, Mode=OneWay}" IsReadOnly="True" />
                                 </DataGrid.Columns>
                             </DataGrid>
                             <DataGrid Grid.Row="4" ItemsSource="{Binding Path=ChemOnt}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" SelectionUnit="FullRow" MaxHeight="120">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="Rule" Width="1.5*" Binding="{Binding Path=RuleId, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Motif" Width="1.5*" Binding="{Binding Path=MotifId, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="FSEA top term" Width="*" Binding="{Binding Path=TopFormula, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Base rank 1" Width="*" Binding="{Binding Path=BaseRank1, Mode=OneWay}" IsReadOnly="True" />
-                                    <DataGridTextColumn Header="Ranked rank 1" Width="*" Binding="{Binding Path=RankedRank1, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="规则" Width="1.5*" Binding="{Binding Path=RuleId, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="基序" Width="1.5*" Binding="{Binding Path=MotifId, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="FSEA 最高匹配词条" Width="*" Binding="{Binding Path=TopFormula, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="基准第 1 名" Width="*" Binding="{Binding Path=BaseRank1, Mode=OneWay}" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="重排第 1 名" Width="*" Binding="{Binding Path=RankedRank1, Mode=OneWay}" IsReadOnly="True" />
                                 </DataGrid.Columns>
                             </DataGrid>
                         </Grid>

@@ -9,7 +9,7 @@
         xmlns:local="clr-namespace:CompMs.App.Msdial.View.Table"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type={x:Type pgvm:ProteinGroupTableViewModel}}"
-        Title="ProtainGroupTable" Height="450" Width="800">
+        Title="蛋白组表" Height="450" Width="800">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition/>
@@ -17,17 +17,17 @@
         </Grid.RowDefinitions>
         <!--<TabControl Grid.Row="0">
             <TabItem Header="Protein Groups">-->
-        <GroupBox Header="Protein Groups">
+        <GroupBox Header="蛋白组">
             <DataGrid x:Name="CustomerGrid"
                       Margin="8"
                       ItemsSource="{Binding Groups}"
                       AutoGenerateColumns="False"
                       IsSynchronizedWithCurrentItem="True" AlternatingRowBackground="LightBlue" AlternationCount="2">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="GroupID" IsReadOnly="True" Binding="{Binding GroupId, Mode=OneTime}" />
-                    <DataGridTextColumn Header="NumberOfProteins" IsReadOnly="True" Binding="{Binding NumberOfProteins, Mode=OneTime}" />
-                    <DataGridTextColumn Header="NumberOfUniquePeptides" IsReadOnly="True" Binding="{Binding NumberOfUniquePeptides, Mode=OneTime}" />
-                    <DataGridTextColumn Header="NumberOfPeptides" IsReadOnly="True" Binding="{Binding NumberOfPeptides, Mode=OneTime}" />
+                    <DataGridTextColumn Header="组 ID" IsReadOnly="True" Binding="{Binding GroupId, Mode=OneTime}" />
+                    <DataGridTextColumn Header="蛋白数" IsReadOnly="True" Binding="{Binding NumberOfProteins, Mode=OneTime}" />
+                    <DataGridTextColumn Header="唯一肽段数" IsReadOnly="True" Binding="{Binding NumberOfUniquePeptides, Mode=OneTime}" />
+                    <DataGridTextColumn Header="肽段数" IsReadOnly="True" Binding="{Binding NumberOfPeptides, Mode=OneTime}" />
                 </DataGrid.Columns>
             </DataGrid>
 
@@ -36,7 +36,7 @@
             --><!--<TabItem Header="Peptide Groups"/>--><!--
         </TabControl>-->
         <TabControl Grid.Row="1">
-            <TabItem Header="Proteins" Visibility="Visible">
+            <TabItem Header="蛋白质" Visibility="Visible">
                 <StackPanel DataContext="{Binding Groups/}">
 
                     <DataGrid Margin="8" ItemsSource="{Binding ProteinViewModels}" IsSynchronizedWithCurrentItem="True" />
@@ -44,7 +44,7 @@
                     
                 </StackPanel>
             </TabItem>
-            <TabItem Header="Peptide Groups">
+            <TabItem Header="肽段组">
                 <DataGrid ItemsSource="{Binding DataContext.Groups/PeptideViewModels, RelativeSource={RelativeSource AncestorType=Window}}"
                           DataContext="{Binding Target}"
                           SelectedValuePath="AnnotatedSpot"
@@ -52,19 +52,19 @@
                           AutoGenerateColumns="False"
                           Margin="8">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="PeptideSeq" Binding="{Binding PeptideSeq}" IsReadOnly="True"/>
-                        <DataGridTextColumn Header="AdductType" Binding="{Binding AdductType}" />
-                        <DataGridTextColumn Header="DatabaseOrigin" Binding="{Binding DatabaseOrigin}" />
-                        <DataGridTextColumn Header="DatabaseOriginID" Binding="{Binding DatabaseOriginID}" />
-                        <DataGridTextColumn Header="ModifiedSequence" Binding="{Binding ModifiedSequence}" />
-                        <DataGridTextColumn Header="Position" Binding="{Binding Position}" />
-                        <DataGridTextColumn Header="Formula" Binding="{Binding Formula}" />
-                        <DataGridTextColumn Header="ExactMass" Binding="{Binding ExactMass}" />
-                        <DataGridTextColumn Header="IsProteinNterminal" Binding="{Binding IsProteinNterminal}" />
-                        <DataGridTextColumn Header="IsProteinCterminal" Binding="{Binding IsProteinCterminal}" />
-                        <DataGridTextColumn Header="IsDecoy" Binding="{Binding IsDecoy}" />
-                        <DataGridTextColumn Header="MissedCleavages" Binding="{Binding MissedCleavages}" />
-                        <DataGridTextColumn Header="SamePeptideNumberInSearchedProteins" Binding="{Binding SamePeptideNumberInSearchedProteins}" />                        
+                        <DataGridTextColumn Header="肽段序列" Binding="{Binding PeptideSeq}" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="加合类型" Binding="{Binding AdductType}" />
+                        <DataGridTextColumn Header="数据库来源" Binding="{Binding DatabaseOrigin}" />
+                        <DataGridTextColumn Header="数据库来源 ID" Binding="{Binding DatabaseOriginID}" />
+                        <DataGridTextColumn Header="修饰序列" Binding="{Binding ModifiedSequence}" />
+                        <DataGridTextColumn Header="位置" Binding="{Binding Position}" />
+                        <DataGridTextColumn Header="分子式" Binding="{Binding Formula}" />
+                        <DataGridTextColumn Header="精确质量" Binding="{Binding ExactMass}" />
+                        <DataGridTextColumn Header="蛋白 N 端" Binding="{Binding IsProteinNterminal}" />
+                        <DataGridTextColumn Header="蛋白 C 端" Binding="{Binding IsProteinCterminal}" />
+                        <DataGridTextColumn Header="是否为诱饵" Binding="{Binding IsDecoy}" />
+                        <DataGridTextColumn Header="漏切数" Binding="{Binding MissedCleavages}" />
+                        <DataGridTextColumn Header="检索蛋白中共用肽段数" Binding="{Binding SamePeptideNumberInSearchedProteins}" />                        
                     </DataGrid.Columns>
                 </DataGrid>
 

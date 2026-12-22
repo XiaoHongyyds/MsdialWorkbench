@@ -79,7 +79,7 @@
             
             <DataGrid.Columns>
 
-                <DataGridTemplateColumn SortMemberPath="FileNameSortValue" Width="1*" Header="File name" IsReadOnly="False" ClipboardContentBinding="{Binding Path=AnalysisFileName.Value}">
+                <DataGridTemplateColumn SortMemberPath="FileNameSortValue" Width="1*" Header="文件名" IsReadOnly="False" ClipboardContentBinding="{Binding Path=AnalysisFileName.Value}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Grid Background="Transparent" ToolTip="{Binding Path=(Validation.Errors)/ErrorContent, ElementName=TextBox_FileName}">
@@ -98,11 +98,11 @@
 
                 </DataGridTemplateColumn>
 
-                <DataGridComboBoxColumn Width="100" Header="Type" ItemsSource="{Binding Source={StaticResource FileType}}" 
+                <DataGridComboBoxColumn Width="100" Header="类型" ItemsSource="{Binding Source={StaticResource FileType}}" 
                                         SelectedItemBinding="{Binding Path=AnalysisFileType.Value}"
                                         ClipboardContentBinding="{Binding Path=AnalysisFileType.Value}" />
 
-                <DataGridTemplateColumn Width="0.8*" Header="Class ID" IsReadOnly="False" ClipboardContentBinding="{Binding Path=AnalysisFileClass.Value}">
+                <DataGridTemplateColumn Width="0.8*" Header="组别 ID" IsReadOnly="False" ClipboardContentBinding="{Binding Path=AnalysisFileClass.Value}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Grid Background="Transparent" ToolTip="{Binding Path=(Validation.Errors)/ErrorContent, ElementName=TextBox_FileClass}">
@@ -120,7 +120,7 @@
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </DataGridTemplateColumn>
 
-                <DataGridTemplateColumn SortMemberPath="BatchSortValue" Width="0.5*" Header="Batch" IsReadOnly="False" ClipboardContentBinding="{Binding Path=AnalysisBatch.Value}">
+                <DataGridTemplateColumn SortMemberPath="BatchSortValue" Width="0.5*" Header="批处理" IsReadOnly="False" ClipboardContentBinding="{Binding Path=AnalysisBatch.Value}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Grid Background="Transparent" ToolTip="{Binding Path=(Validation.Errors)/ErrorContent, ElementName=TextBox_AnalyticalBatch}">
@@ -138,7 +138,7 @@
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </DataGridTemplateColumn>
                 
-                <DataGridTemplateColumn SortMemberPath="AnalyticalOrderSortValue" Width="1*" Header="Analytical order" IsReadOnly="False" ClipboardContentBinding="{Binding Path=AnalysisFileAnalyticalOrder.Value}">
+                <DataGridTemplateColumn SortMemberPath="AnalyticalOrderSortValue" Width="1*" Header="进样顺序" IsReadOnly="False" ClipboardContentBinding="{Binding Path=AnalysisFileAnalyticalOrder.Value}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Grid Background="Transparent" ToolTip="{Binding Path=(Validation.Errors)/ErrorContent, ElementName=TextBox_AnalyticalOrder}">
@@ -157,7 +157,7 @@
                 </DataGridTemplateColumn>
 
                 <DataGridTemplateColumn SortMemberPath="DilutionFactorSortValue" Width="1*"
-                                        Header="Factor" IsReadOnly="False" ClipboardContentBinding="{Binding Path=DilutionFactor.Value}">
+                                        Header="系数" IsReadOnly="False" ClipboardContentBinding="{Binding Path=DilutionFactor.Value}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Grid Background="Transparent"
@@ -171,14 +171,14 @@
                         <DataTemplate>
                             <Grid  FocusManager.FocusedElement="{Binding ElementName=TextBox_DilutionFactor}">
                                 <TextBox Name="TextBox_DilutionFactor" VerticalContentAlignment="Center" Text="{Binding DilutionFactor.Value, UpdateSourceTrigger=PropertyChanged}"
-                                         ToolTipService.ToolTip="Multiply this value after Normalization is performed."/>
+                                         ToolTipService.ToolTip="归一化后乘以该数值。"/>
                             </Grid>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </DataGridTemplateColumn>
 
                 <DataGridTemplateColumn SortMemberPath="ResponseVariableSortValue" Width="1*"
-                                        Header="Y variable" IsReadOnly="False" ClipboardContentBinding="{Binding Path=ResponseVariable.Value}">
+                                        Header="Y 变量" IsReadOnly="False" ClipboardContentBinding="{Binding Path=ResponseVariable.Value}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Grid Background="Transparent" ToolTip="{Binding Path=(Validation.Errors)/ErrorContent, ElementName=TextBox_ResponseVariable}">
@@ -196,7 +196,7 @@
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </DataGridTemplateColumn>
 
-                <DataGridTemplateColumn Width="0.7*" Header="Included" ClipboardContentBinding="{Binding Path=AnalysisFileIncluded.Value}">
+                <DataGridTemplateColumn Width="0.7*" Header="已包含" ClipboardContentBinding="{Binding Path=AnalysisFileIncluded.Value}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <CheckBox IsChecked="{Binding Path=AnalysisFileIncluded.Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"

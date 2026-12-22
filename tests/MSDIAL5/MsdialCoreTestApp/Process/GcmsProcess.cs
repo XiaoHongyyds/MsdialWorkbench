@@ -135,7 +135,7 @@ public sealed class GcmsProcess
             Console.WriteLine($"GC-MS MSP reference library: {param.MspFilePath} ({mspDB.Database.Count} records)");
         }
         else {
-            Console.WriteLine("GC-MS reference matching is disabled because 'Msp file path' is empty.");
+            Console.WriteLine("由于 'Msp file path' 为空，已禁用 GC-MS 参考谱库匹配。");
         }
 
         
@@ -168,7 +168,7 @@ public sealed class GcmsProcess
         container.DataBases = dbStorage;
         container.DataBases.SetDataBaseMapper(container.DataBaseMapper);
 
-        Console.WriteLine("Start processing..");
+        Console.WriteLine("开始处理...");
         return ExecuteAsync(container, outputFolder, isProjectStore).Result;
     }
 

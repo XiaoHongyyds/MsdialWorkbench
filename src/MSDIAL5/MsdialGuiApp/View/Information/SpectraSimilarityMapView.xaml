@@ -37,7 +37,7 @@
 
         <StackPanel Orientation="Horizontal"  HorizontalAlignment="Center" Grid.Row="1">
             <ComboBox x:Name="AxisOrderSelector" SelectedIndex="1">
-                <ComboBoxItem Content="No ordered">
+                <ComboBoxItem Content="不排序">
                     <ComboBoxItem.DataContext>
                         <MultiBinding Converter="{StaticResource MultiId}">
                             <Binding Path="HeatmapVerticalAxis" Mode="OneWay"/>
@@ -45,7 +45,7 @@
                         </MultiBinding>
                     </ComboBoxItem.DataContext>
                 </ComboBoxItem>
-                <ComboBoxItem Content="Ward2 clustered">
+                <ComboBoxItem Content="Ward2 聚类">
                     <ComboBoxItem.DataContext>
                         <MultiBinding Converter="{StaticResource MultiId}">
                             <Binding Path="HeatmapClusteredVerticalAxis" Mode="OneWay"/>
@@ -86,7 +86,7 @@
         </chart:SimpleChartControl>
 
         <TabControl Grid.Row="0" Grid.Column="1">
-            <TabItem Header="Matches">
+            <TabItem Header="匹配项">
                 <ContentControl >
                     <Grid>
                         <Grid.RowDefinitions>
@@ -120,7 +120,7 @@
                 </ContentControl>
             </TabItem>
 
-            <TabItem Header="Spectra">
+            <TabItem Header="谱图">
                 <chart:MultiChart HorizontalAxis="{Binding SpectrumHorizontalAxis}"
                                   Style="{StaticResource VerticalConcatChart}">
                     <Grid core:ChartBaseControl.VerticalAxis="{Binding SpectrumUpperVerticalAxis}">
@@ -136,7 +136,7 @@
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="m/z: "/>
                                         <TextBlock Text="{Binding FocusedItem.Mass}"/>
-                                        <TextBlock Text=" Intensity: "/>
+                                        <TextBlock Text=" 强度："/>
                                         <TextBlock Text="{Binding FocusedItem.Intensity}"/>
                                     </StackPanel>
                                 </ToolTip>
@@ -166,7 +166,7 @@
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="m/z: "/>
                                         <TextBlock Text="{Binding FocusedItem.Mass}"/>
-                                        <TextBlock Text=" Intensity: "/>
+                                        <TextBlock Text=" 强度："/>
                                         <TextBlock Text="{Binding FocusedItem.Intensity}"/>
                                     </StackPanel>
                                 </ToolTip>

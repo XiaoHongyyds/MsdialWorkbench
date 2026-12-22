@@ -49,14 +49,14 @@
 
         <StackPanel Orientation="Horizontal"
                     Grid.Row="0">
-            <Label Content="Analysis file paths" HorizontalAlignment="Left" VerticalAlignment="Center" Height="24" Margin="8,0"/>
-            <Button x:Name="Button_AnalysisFilePathsSelect" Content="Browse"
+            <Label Content="分析文件路径" HorizontalAlignment="Left" VerticalAlignment="Center" Height="24" Margin="8,0"/>
+            <Button x:Name="Button_AnalysisFilePathsSelect" Content="浏览"
                     Command="{x:Static local:DatasetFileSettingView.OpenDialogCommand}"
                     IsEnabled="{Binding IsReadOnly, Converter={StaticResource NegativeConverter}}"
                     HorizontalAlignment="Left" VerticalAlignment="Center" Height="24" Width="64" Margin="8,0"
                     Grid.Row="0">
                 <ToolTipService.ToolTip>
-                    <ToolTip Content="Select analysis files. Here, you have the only chance to change the name of your samples. You should change the type of samples especially for quality control samples which are also utilized for peak alignment. The remaining properties including Class ID, Analytical order, and Included can be changed after data processing." />
+                    <ToolTip Content="请选择分析文件。此处是唯一可修改样品名称的步骤；请务必正确设置样品类型（特别是用于峰对齐的质控样品）。其余属性（如组别 ID、进样顺序、是否包含）可在数据处理后修改。" />
                 </ToolTipService.ToolTip>
             </Button>
         </StackPanel>
@@ -71,12 +71,12 @@
                       Width="80">
                 <ComboBox.ToolTip>
                     <TextBlock>
-                        DDA: When you analyze a data set from data dependent MS/MS, select this option.<LineBreak />
-                        SWATH, AIF: When you analyze a data set from data independent MS/MS, select this option.
+                        DDA：分析数据依赖采集 (DDA) MS/MS 数据时请选择此项。<LineBreak />
+                        SWATH、AIF：分析数据非依赖采集 (DIA) MS/MS 数据时请选择此项。
                     </TextBlock>  
                 </ComboBox.ToolTip>
             </ComboBox>
-            <Button Content="Set to all"
+            <Button Content="应用至全部"
                     Command="{Binding SetSelectedAcquisitionTypeCommand, Mode=OneTime}"
                     Padding="4"
                     Margin="8,0"/>
@@ -105,7 +105,7 @@
             </DataGrid.ColumnHeaderStyle>
             
             <DataGrid.Columns>
-                <DataGridTemplateColumn SortMemberPath="FilePathSortValue" Width="2*" Header="File path" IsReadOnly="True" ClipboardContentBinding="{Binding Path=AnalysisFilePath.Value}">
+                <DataGridTemplateColumn SortMemberPath="FilePathSortValue" Width="2*" Header="文件路径" IsReadOnly="True" ClipboardContentBinding="{Binding Path=AnalysisFilePath.Value}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Grid Background="Transparent" ToolTip="{Binding Path=AnalysisFilePath.Value}">
@@ -115,7 +115,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
 
-                <DataGridTemplateColumn SortMemberPath="FileNameSortValue" Width="1*" Header="File name" IsReadOnly="False" ClipboardContentBinding="{Binding Path=AnalysisFileName.Value}">
+                <DataGridTemplateColumn SortMemberPath="FileNameSortValue" Width="1*" Header="文件名" IsReadOnly="False" ClipboardContentBinding="{Binding Path=AnalysisFileName.Value}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Grid Background="Transparent" ToolTip="{Binding Path=(Validation.Errors)/ErrorContent, ElementName=TextBox_FileName}">
@@ -134,11 +134,11 @@
 
                 </DataGridTemplateColumn>
 
-                <DataGridComboBoxColumn Width="100" Header="Type" ItemsSource="{Binding Source={StaticResource FileType}}" 
+                <DataGridComboBoxColumn Width="100" Header="类型" ItemsSource="{Binding Source={StaticResource FileType}}" 
                                         SelectedItemBinding="{Binding Path=AnalysisFileType.Value}"
                                         ClipboardContentBinding="{Binding Path=AnalysisFileType.Value}" />
 
-                <DataGridTemplateColumn Width="0.8*" Header="Class ID" IsReadOnly="False" ClipboardContentBinding="{Binding Path=AnalysisFileClass.Value}">
+                <DataGridTemplateColumn Width="0.8*" Header="组别 ID" IsReadOnly="False" ClipboardContentBinding="{Binding Path=AnalysisFileClass.Value}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Grid Background="Transparent" ToolTip="{Binding Path=(Validation.Errors)/ErrorContent, ElementName=TextBox_FileClass}">
@@ -157,7 +157,7 @@
                 </DataGridTemplateColumn>
 
                 <DataGridComboBoxColumn ItemsSource="{Binding Source={StaticResource AcquisitionTypes}}"
-                                        Header="Acquisiotion type"
+                                        Header="采集模式"
                                         SelectedItemBinding="{Binding Path=AcquisitionType.Value}"
                                         SortMemberPath="AcquisitionType.Value"
                                         Width="80"
@@ -167,10 +167,10 @@
                             <Setter Property="ToolTip">
                                 <Setter.Value>
                                     <TextBlock>
-                                        DDA:<LineBreak />
-                                        When you analyze a data set from data dependent MS/MS, select this option.
-                                        SWATH, AIF:<LineBreak />
-                                        When you analyze a data set from data independent MS/MS, select this option. <LineBreak />
+                                        DDA：<LineBreak />
+                                        分析数据依赖采集 (DDA) MS/MS 数据时请选择此项。
+                                        SWATH、AIF：<LineBreak />
+                                        分析数据非依赖采集 (DIA) MS/MS 数据时请选择此项。 <LineBreak />
                                     </TextBlock>  
                                 </Setter.Value>
                             </Setter>
@@ -178,7 +178,7 @@
                     </DataGridComboBoxColumn.CellStyle>
                 </DataGridComboBoxColumn>
                 
-                <DataGridTemplateColumn SortMemberPath="BatchSortValue" Width="0.5*" Header="Batch" IsReadOnly="False" ClipboardContentBinding="{Binding Path=AnalysisBatch.Value}">
+                <DataGridTemplateColumn SortMemberPath="BatchSortValue" Width="0.5*" Header="批处理" IsReadOnly="False" ClipboardContentBinding="{Binding Path=AnalysisBatch.Value}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Grid Background="Transparent" ToolTip="{Binding Path=(Validation.Errors)/ErrorContent, ElementName=TextBox_AnalyticalBatch}">
@@ -196,7 +196,7 @@
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </DataGridTemplateColumn>
                 
-                <DataGridTemplateColumn SortMemberPath="AnalyticalOrderSortValue" Width="1*" Header="Analytical order" IsReadOnly="False" ClipboardContentBinding="{Binding Path=AnalysisFileAnalyticalOrder.Value}">
+                <DataGridTemplateColumn SortMemberPath="AnalyticalOrderSortValue" Width="1*" Header="进样顺序" IsReadOnly="False" ClipboardContentBinding="{Binding Path=AnalysisFileAnalyticalOrder.Value}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Grid Background="Transparent" ToolTip="{Binding Path=(Validation.Errors)/ErrorContent, ElementName=TextBox_AnalyticalOrder}">
@@ -215,7 +215,7 @@
                 </DataGridTemplateColumn>
 
                 <DataGridTemplateColumn SortMemberPath="DilutionFactorSortValue" Width="1*"
-                                        Header="Factor" IsReadOnly="False" ClipboardContentBinding="{Binding Path=DilutionFactor.Value}">
+                                        Header="系数" IsReadOnly="False" ClipboardContentBinding="{Binding Path=DilutionFactor.Value}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Grid Background="Transparent"
@@ -229,13 +229,13 @@
                         <DataTemplate>
                             <Grid  FocusManager.FocusedElement="{Binding ElementName=TextBox_DilutionFactor}">
                                 <TextBox Name="TextBox_DilutionFactor" VerticalContentAlignment="Center" Text="{Binding DilutionFactor.Value, UpdateSourceTrigger=PropertyChanged}"
-                                         ToolTipService.ToolTip="Multiply this value after Normalization is performed."/>
+                                         ToolTipService.ToolTip="归一化后乘以该数值。"/>
                             </Grid>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </DataGridTemplateColumn>
 
-                <DataGridTemplateColumn Width="0.7*" Header="Included" ClipboardContentBinding="{Binding Path=AnalysisFileIncluded.Value}">
+                <DataGridTemplateColumn Width="0.7*" Header="已包含" ClipboardContentBinding="{Binding Path=AnalysisFileIncluded.Value}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <CheckBox IsChecked="{Binding Path=AnalysisFileIncluded.Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -268,7 +268,7 @@
                     </Style>
                 </TextBlock.Style>
                 <Run FontFamily="Segoe MDL2 Assets" Text="&#xE8B7;"/>
-                Click 'Browse' to select files or drag and drop here
+                点击“浏览”选择文件，或直接拖放至此处
             </TextBlock>
         </Viewbox>
 

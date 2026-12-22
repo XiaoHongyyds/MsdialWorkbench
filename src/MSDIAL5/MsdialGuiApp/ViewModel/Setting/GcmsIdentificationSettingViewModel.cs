@@ -211,7 +211,7 @@ namespace CompMs.App.Msdial.ViewModel.Setting
 
             var request = new OpenFileRequest(file => MspFilePath.Value = file)
             {
-                Title = "Import a library file",
+                Title = "导入谱库文件",
                 Filter = filter,
                 RestoreDirectory = true,
             };

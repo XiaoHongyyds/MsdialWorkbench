@@ -44,7 +44,7 @@ namespace Rfx.Riken.OsakaUniv
             this.prb.ProgressView.Minimum = 0;
             this.prb.ProgressView.Value = 0;
             this.prb.WindowStartupLocation = System.Windows.WindowStartupLocation.CenterOwner;
-            this.prb.ProgressBar_Label.Content = "Fragment assigner";
+            this.prb.ProgressBar_Label.Content = "碎片指认";
             this.prb.Show();
 
             var files = mainWindowVM.DataStorageBean.QueryFiles;
@@ -94,7 +94,7 @@ namespace Rfx.Riken.OsakaUniv
         {
             var progress = e.ProgressPercentage;
             this.prb.ProgressView.Value = (int)((double)progress * 100.0 / this.maxFileNum);
-            this.prb.ProgressBar_Label.Content = "Fragment assigner: " + progress + "/" + ((int)this.maxFileNum).ToString();
+            this.prb.ProgressBar_Label.Content = "碎片指认：" + progress + "/" + ((int)this.maxFileNum).ToString();
         }
 
         private void bgWorker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
@@ -107,7 +107,7 @@ namespace Rfx.Riken.OsakaUniv
 
             
             mainWindow.IsEnabled = true;
-            MessageBox.Show("Batch job finished!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("批处理任务已完成！", "成功", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }

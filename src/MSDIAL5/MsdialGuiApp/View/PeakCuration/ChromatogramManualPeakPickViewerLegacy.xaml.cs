@@ -85,26 +85,26 @@ namespace CompMs.App.Msdial.View.PeakCuration
             var isDrift = row.AlignmentProperty.ChromXType == CompMs.Common.Components.ChromXType.Drift;
 
             if (isRI) {
-                this.Label_RtTop.Content = "Retention index";
-                this.Label_RtLeft.Content = "RI left";
-                this.Label_RtRight.Content = "RI right";
+                this.Label_RtTop.Content = "保留指数";
+                this.Label_RtLeft.Content = "RI 左界";
+                this.Label_RtRight.Content = "RI 右界";
             }
             else if (_navigation?.Edit is ChromatogramManualPeakPickViewModelLegacy { IsOnMeasuredAxis: true }) {
                 // The chromatogram and every value shown are on this file's measured RT; Update writes
                 // the aligned peak on the aligned (reference file) axis.
-                this.Label_RtTop.Content = "Original RT (min): ";
-                this.Label_RtLeft.Content = "Original RT left:";
-                this.Label_RtRight.Content = "Original RT right: ";
+                this.Label_RtTop.Content = "原始 RT (min)：";
+                this.Label_RtLeft.Content = "原始 RT 左界：";
+                this.Label_RtRight.Content = "原始 RT 右界：";
             }
             else if (isDrift) {
-                this.Label_RtTop.Content = "Mobility";
-                this.Label_RtLeft.Content = "Mobility left";
-                this.Label_RtRight.Content = "Mobility right";
+                this.Label_RtTop.Content = "离子淌度";
+                this.Label_RtLeft.Content = "淌度左界";
+                this.Label_RtRight.Content = "淌度右界";
             }
             else {
-                this.Label_RtTop.Content = "Retention time (min): ";
-                this.Label_RtLeft.Content = "RT left:";
-                this.Label_RtRight.Content = "RT right: ";
+                this.Label_RtTop.Content = "保留时间 (min)：";
+                this.Label_RtLeft.Content = "RT 左界：";
+                this.Label_RtRight.Content = "RT 右界：";
             }
         }
 
@@ -228,7 +228,7 @@ namespace CompMs.App.Msdial.View.PeakCuration
                 return;
             }
             if (_navigation.UpdateAndNext() == UpdateAndNextResult.StayedOnLast) {
-                TextBlock_Status.Text = "This is the last sample.";
+                TextBlock_Status.Text = "已是最后一个样品。";
             }
         }
 
@@ -486,7 +486,7 @@ namespace CompMs.App.Msdial.View.PeakCuration
                 AxisY = new AxisY() { AxisLabel = "Intensity" },
                 LabelSpace = new LabelSpace(0, 10, 0, 0)
             };
-            var title = new Title() { Label = "Extracted ion chromatogram" };
+            var title = new Title() { Label = "提取离子流色谱图 (EIC)" };
 
             var slist = new SeriesList();
             var point = new Series() {

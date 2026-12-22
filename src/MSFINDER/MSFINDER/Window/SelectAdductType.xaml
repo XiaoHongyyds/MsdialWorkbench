@@ -1,7 +1,7 @@
 ﻿<Window x:Class="Rfx.Riken.OsakaUniv.SelectAdductType"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Adduct type window" Height="490" Width="600">
+        Title="加合类型窗口" Height="490" Width="600">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*" />
@@ -10,7 +10,7 @@
         </Grid.RowDefinitions>
         
         <TabControl Name="TabControl_AdductType" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Grid.Row="0">
-            <TabItem Name="TamItem_MS1_Positive" Header="MS1 positive">
+            <TabItem Name="TamItem_MS1_Positive" Header="MS1 正离子">
                 <DataGrid Name="DataGrid_MS1_Positive" Grid.Row="1" ItemsSource="{Binding Path=Ms1Positive}" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserSortColumns="True" SelectionUnit="FullRow" IsReadOnly="False" HeadersVisibility="All" AutoGenerateColumns="False" Margin="5,0,5,5">
                     <DataGrid.ColumnHeaderStyle>
                         <Style TargetType="DataGridColumnHeader" >
@@ -18,14 +18,14 @@
                         </Style>
                     </DataGrid.ColumnHeaderStyle>
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Name" Width="2*" Binding="{Binding Path=Value.AdductIonName}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Mass" Width="*" Binding="{Binding Path=Value.AdductIonAccurateMass, StringFormat=0.0000}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Charge" Width="*" Binding="{Binding Path=Value.ChargeNumber, StringFormat=0}" IsReadOnly="True" />
-                        <DataGridCheckBoxColumn Header="Include" Width="*" Binding="{Binding Path=IsChecked}" IsReadOnly="False" />
+                        <DataGridTextColumn Header="名称" Width="2*" Binding="{Binding Path=Value.AdductIonName}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="质量" Width="*" Binding="{Binding Path=Value.AdductIonAccurateMass, StringFormat=0.0000}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="电荷" Width="*" Binding="{Binding Path=Value.ChargeNumber, StringFormat=0}" IsReadOnly="True" />
+                        <DataGridCheckBoxColumn Header="包含" Width="*" Binding="{Binding Path=IsChecked}" IsReadOnly="False" />
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
-            <TabItem Name="TamItem_MS1_Negative" Header="MS1 negative">
+            <TabItem Name="TamItem_MS1_Negative" Header="MS1 负离子">
                 <DataGrid Name="DataGrid_MS1_Negative" Grid.Row="1" ItemsSource="{Binding Path=Ms1Negative}" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserSortColumns="True" SelectionUnit="FullRow" IsReadOnly="False" HeadersVisibility="All" AutoGenerateColumns="False" Margin="5,0,5,5">
                     <DataGrid.ColumnHeaderStyle>
                         <Style TargetType="DataGridColumnHeader" >
@@ -33,15 +33,15 @@
                         </Style>
                     </DataGrid.ColumnHeaderStyle>
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Name" Width="2*" Binding="{Binding Path=Value.AdductIonName}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Mass" Width="*" Binding="{Binding Path=Value.AdductIonAccurateMass, StringFormat=0.0000}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Charge" Width="*" Binding="{Binding Path=Value.ChargeNumber, StringFormat=0}" IsReadOnly="True" />
-                        <DataGridCheckBoxColumn Header="Include" Width="*" Binding="{Binding Path=IsChecked}" IsReadOnly="False" />
+                        <DataGridTextColumn Header="名称" Width="2*" Binding="{Binding Path=Value.AdductIonName}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="质量" Width="*" Binding="{Binding Path=Value.AdductIonAccurateMass, StringFormat=0.0000}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="电荷" Width="*" Binding="{Binding Path=Value.ChargeNumber, StringFormat=0}" IsReadOnly="True" />
+                        <DataGridCheckBoxColumn Header="包含" Width="*" Binding="{Binding Path=IsChecked}" IsReadOnly="False" />
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
 
-            <TabItem Name="TamItem_MS2_Positive" Header="MS2 positive">
+            <TabItem Name="TamItem_MS2_Positive" Header="MS2 正离子">
                 <DataGrid Name="DataGrid_MS2_Positive" Grid.Row="1" ItemsSource="{Binding Path=Ms2Positive}" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserSortColumns="True" SelectionUnit="FullRow" IsReadOnly="False" HeadersVisibility="All" AutoGenerateColumns="False" Margin="5,0,5,5">
                     <DataGrid.ColumnHeaderStyle>
                         <Style TargetType="DataGridColumnHeader" >
@@ -49,15 +49,15 @@
                         </Style>
                     </DataGrid.ColumnHeaderStyle>
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Name" Width="2*" Binding="{Binding Path=Value.AdductIonName}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Mass" Width="*" Binding="{Binding Path=Value.AdductIonAccurateMass, StringFormat=0.0000}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Charge" Width="*" Binding="{Binding Path=Value.ChargeNumber, StringFormat=0}" IsReadOnly="True" />
-                        <DataGridCheckBoxColumn Header="Include" Width="*" Binding="{Binding Path=IsChecked}" IsReadOnly="False" />
+                        <DataGridTextColumn Header="名称" Width="2*" Binding="{Binding Path=Value.AdductIonName}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="质量" Width="*" Binding="{Binding Path=Value.AdductIonAccurateMass, StringFormat=0.0000}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="电荷" Width="*" Binding="{Binding Path=Value.ChargeNumber, StringFormat=0}" IsReadOnly="True" />
+                        <DataGridCheckBoxColumn Header="包含" Width="*" Binding="{Binding Path=IsChecked}" IsReadOnly="False" />
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
 
-            <TabItem Name="TamItem_MS2_Negative" Header="MS2 negative">
+            <TabItem Name="TamItem_MS2_Negative" Header="MS2 负离子">
                 <DataGrid Name="DataGrid_MS2_Negative" Grid.Row="1" ItemsSource="{Binding Path=Ms2Negative}" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserSortColumns="True" SelectionUnit="FullRow" IsReadOnly="False" HeadersVisibility="All" AutoGenerateColumns="False" Margin="5,0,5,5">
                     <DataGrid.ColumnHeaderStyle>
                         <Style TargetType="DataGridColumnHeader" >
@@ -65,10 +65,10 @@
                         </Style>
                     </DataGrid.ColumnHeaderStyle>
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Name" Width="2*" Binding="{Binding Path=Value.AdductIonName}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Mass" Width="*" Binding="{Binding Path=Value.AdductIonAccurateMass, StringFormat=0.0000}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Charge" Width="*" Binding="{Binding Path=Value.ChargeNumber, StringFormat=0}" IsReadOnly="True" />
-                        <DataGridCheckBoxColumn Header="Include" Width="*" Binding="{Binding Path=IsChecked}" IsReadOnly="False" />
+                        <DataGridTextColumn Header="名称" Width="2*" Binding="{Binding Path=Value.AdductIonName}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="质量" Width="*" Binding="{Binding Path=Value.AdductIonAccurateMass, StringFormat=0.0000}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="电荷" Width="*" Binding="{Binding Path=Value.ChargeNumber, StringFormat=0}" IsReadOnly="True" />
+                        <DataGridCheckBoxColumn Header="包含" Width="*" Binding="{Binding Path=IsChecked}" IsReadOnly="False" />
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
@@ -77,16 +77,16 @@
         <Grid Grid.Row="1">
             <Label Name="descriptions" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,0,0,0">
                 <TextBlock>
-                    This is a setting window for different adduct search.
+                    用于不同加合离子检索的参数设置窗口。
                     <LineBreak />
-                    Annotation results are not shown in the GUI, but will be exported as FGT and MSP format.
+                    注释结果不会显示在界面中，但将以 FGT 和 MSP 格式导出。
                     <LineBreak />
                 </TextBlock>
             </Label>
         </Grid>
         <Grid Grid.Row="2">
-            <Button x:Name="Cancel" Content="Cancel" Command="{Binding CloseCommand}" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,5,5" />
-            <Button x:Name="Set" Content="Finish" Command="{Binding OkCommand}" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,80,5" />
+            <Button x:Name="Cancel" Content="取消" Command="{Binding CloseCommand}" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,5,5" />
+            <Button x:Name="Set" Content="完成" Command="{Binding OkCommand}" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,80,5" />
         </Grid>
     </Grid>
 </Window>

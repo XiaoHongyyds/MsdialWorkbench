@@ -58,7 +58,7 @@
 
             <StackPanel Grid.Column="0">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="Num of rows:"/>
+                    <TextBlock Text="行数："/>
                     <TextBlock Text="{Binding PeakSpotsView.Count}"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
@@ -138,7 +138,7 @@
                   Grid.Row="2">
             <DataGrid.ContextMenu>
                 <ContextMenu>
-                    <MenuItem Header="Save matched spectra at each current peak spot" Command="{Binding ExportMatchedSpectraCommand, Mode=OneTime}"/>
+                    <MenuItem Header="保存当前特征峰处已匹配谱图" Command="{Binding ExportMatchedSpectraCommand, Mode=OneTime}"/>
                 </ContextMenu>
             </DataGrid.ContextMenu>
             <DataGrid.Resources>
@@ -165,14 +165,14 @@
                                     Binding="{Binding Path=MassCenter, StringFormat=F4}"
                                     IsReadOnly="True"
                                     Width="70" />
-                <DataGridTextColumn Header="RT(min)"
+                <DataGridTextColumn Header="RT (min)"
                                     Binding="{Binding Path=TimesCenter, StringFormat=F4}"
                                     IsReadOnly="True"
                                     Width="70" />
-                <DataGridTextColumn Header="Type"
+                <DataGridTextColumn Header="类型"
                                     Binding="{Binding Path=AdductType, Converter={StaticResource AdductIonConverter}}"
                                     Width="*"/>
-                <DataGridTextColumn Header="Fill %"
+                <DataGridTextColumn Header="填充率 %"
                                     Binding="{Binding Path=FillPercentage, StringFormat=F2}"
                                     IsReadOnly="False"
                                     Width="50" />
@@ -180,11 +180,11 @@
                                     Binding="{Binding Path=ProteinGroupID}"
                                     IsReadOnly="True" 
                                     Width="50" />
-                <DataGridTextColumn Header="Protein name"
+                <DataGridTextColumn Header="蛋白名称"
                                     Binding="{Binding Path=Protein}"
                                     IsReadOnly="True"
                                     Width="2*" />
-                <DataGridTextColumn Header="Peptide name"
+                <DataGridTextColumn Header="肽段名称"
                                     Binding="{Binding Path=Name}"
                                     IsReadOnly="False"
                                     Width="2*" >
@@ -195,18 +195,18 @@
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
 
-                <DataGridTextColumn Header="Comment"
+                <DataGridTextColumn Header="备注"
                                     Binding="{Binding Path=Comment}"
                                     IsReadOnly="False"
                                     Width="2*" />
-                <DataGridTemplateColumn Header="Tag" IsReadOnly="True"
+                <DataGridTemplateColumn Header="标签" IsReadOnly="True"
                                         Width="Auto"
                                         CellTemplate="{StaticResource EditPeakSpotTag}"/>
-                <DataGridTextColumn Header="Annotation method"
+                <DataGridTextColumn Header="注释方法"
                                     Binding="{Binding Path=AnnotatorID}"
                                     IsReadOnly="True"
                                     Width="120"/>
-                <DataGridTextColumn Header="Match score"
+                <DataGridTextColumn Header="匹配得分"
                                     Binding="{Binding Path=ScanMatchResult.TotalScore, StringFormat=F4}"
                                     IsReadOnly="True"
                                     Width="70" />
@@ -214,15 +214,15 @@
                                     Binding="{Binding Path=SignalToNoiseAve, StringFormat=F1}"
                                     IsReadOnly="True"
                                     Width="1*" />
-                <DataGridTextColumn Header="ANOVA&#13;P-value"
+                <DataGridTextColumn Header="ANOVA&#13;P 值"
                                     Width="80"
                                     Binding="{Binding Path=AnovaPvalue, StringFormat=0.00E00}"
                                     IsReadOnly="True" />
-                <DataGridTextColumn Header="Fold change&#13; (Max/Min)"
+                <DataGridTextColumn Header="倍数变化&#13;(Max/Min)"
                                     Width="80"
                                     Binding="{Binding Path=FoldChange, StringFormat=F2}"
                                     IsReadOnly="True" />
-                <DataGridTemplateColumn Header="BarChart"
+                <DataGridTemplateColumn Header="柱状图"
                                         Width="150">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

@@ -83,13 +83,13 @@
                           SelectedValue="{Binding OutputUnit.Value, Mode=TwoWay}"
                           DisplayMemberPath="Label"/>
             </ui:LabeledContent>
-            <Button Content="Find compounds"
+            <Button Content="查找化合物"
                     Command="{Binding FindCommand}"
                     Grid.Column="2"/>
-            <Button Content="Add last"
+            <Button Content="追加到末尾"
                     Command="{Binding AddLastCommand}"
                     Grid.Column="3"/>
-            <Button Content="Delete"
+            <Button Content="删除"
                     Command="{Binding DeleteCommand}"
                     Grid.Column="4"/>
         </Grid>
@@ -116,13 +116,13 @@
                 </Style>
             </DataGrid.CellStyle>
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Metabolite name"
+                <DataGridTextColumn Header="代谢物名称"
                                     Binding="{Binding Path=StandardName}"
                                     Width="*"/>
-                <DataGridTextColumn Header="Concentaration"
+                <DataGridTextColumn Header="浓度"
                                     Binding="{Binding Path=Concentration}"
                                     Width="*"/>
-                <DataGridTemplateColumn Header="Target class"
+                <DataGridTemplateColumn Header="目标类别"
                                         ClipboardContentBinding="{Binding Path=TargetClass}"
                                         Width="*">
                     <DataGridTemplateColumn.CellTemplate>
@@ -132,7 +132,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTextColumn Header="Alignment ID"
+                <DataGridTextColumn Header="对齐 ID"
                                     Binding="{Binding Path=PeakID}"
                                     Width="*">
                     <DataGridTextColumn.CellStyle>

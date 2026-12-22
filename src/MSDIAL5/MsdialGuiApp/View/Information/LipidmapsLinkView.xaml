@@ -45,7 +45,7 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
                 
-                <TextBlock Text="No available links." FontSize="24"
+                <TextBlock Text="无可用链接。" FontSize="24"
                            HorizontalAlignment="Center" VerticalAlignment="Center">
                     <TextBlock.Style>
                         <Style TargetType="TextBlock">

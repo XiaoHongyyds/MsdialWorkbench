@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:local="clr-namespace:Rfx.Riken.OsakaUniv;assembly=CommonMVVM"
-        Title="User-defined adduct setting" Height="80" Width="700">
+        Title="用户自定义加合离子设置" Height="80" Width="700">
 
     <i:Interaction.Behaviors>
         <local:ValidationBehavior HasViewError="{Binding HasViewError, Mode=OneWayToSource}" />
@@ -34,23 +34,23 @@
             <ColumnDefinition Width="90" />
         </Grid.ColumnDefinitions>
 
-        <Label Grid.Column="0" Content="Adduct:" VerticalAlignment="Center" HorizontalAlignment="Left" />
+        <Label Grid.Column="0" Content="加合离子：" VerticalAlignment="Center" HorizontalAlignment="Left" />
         <TextBox Grid.Column="0" Text="{Binding Path=AdductString, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" VerticalContentAlignment="Center" Height="30" HorizontalAlignment="Stretch" Margin="50,0,5,0" />
 
         <StackPanel Grid.Column="1" Orientation="Horizontal">
-            <Label Content="Mass: " VerticalAlignment="Center" Margin="0,0,0,0" />
+            <Label Content="质量：" VerticalAlignment="Center" Margin="0,0,0,0" />
             <Label Content="{Binding Path=Mass}" VerticalAlignment="Center" />
 
-            <Label Content="Xmer: " VerticalAlignment="Center" Margin="10,0,0,0" />
+            <Label Content="多聚体 (Xmer)：" VerticalAlignment="Center" Margin="10,0,0,0" />
             <Label Content="{Binding Path=Xmer}" VerticalAlignment="Center" />
 
-            <Label Content="Charge: " VerticalAlignment="Center" Margin="10,0,0,0" />
+            <Label Content="电荷：" VerticalAlignment="Center" Margin="10,0,0,0" />
             <Label Content="{Binding Path=Charge}" VerticalAlignment="Center" />
 
-            <Label Content="Ion mode: " VerticalAlignment="Center" Margin="10,0,0,0" />
+            <Label Content="离子模式：" VerticalAlignment="Center" Margin="10,0,0,0" />
             <Label Content="{Binding Path=IonMode}" VerticalAlignment="Center" />
         </StackPanel>
 
-        <Button Grid.Column="2" IsEnabled="{Binding Path=IsEnabled}" Command="{Binding OkCommand}" Content="Add" VerticalAlignment="Center" Height="30" HorizontalAlignment="Stretch" Margin="5,5,5,5" />
+        <Button Grid.Column="2" IsEnabled="{Binding Path=IsEnabled}" Command="{Binding OkCommand}" Content="添加" VerticalAlignment="Center" Height="30" HorizontalAlignment="Stretch" Margin="5,5,5,5" />
     </Grid>
 </Window>

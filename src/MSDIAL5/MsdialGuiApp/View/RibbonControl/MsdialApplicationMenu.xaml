@@ -12,22 +12,22 @@
     <RibbonApplicationMenu.Resources>
         <ResourceDictionary Source="pack://application:,,,/Msdial;component/View/MainWindowStyle.xaml"/>
     </RibbonApplicationMenu.Resources>
-    <RibbonApplicationMenuItem Header="New project" ImageSource="{StaticResource New_project_is}"
+    <RibbonApplicationMenuItem Header="新建项目" ImageSource="{StaticResource New_project_is}"
                                Command="{Binding CreateNewProjectCommand}"
                                KeyTip="N"/>
-    <RibbonApplicationMenuItem Header="Open project" ImageSource="{StaticResource Open_is}"
+    <RibbonApplicationMenuItem Header="打开项目" ImageSource="{StaticResource Open_is}"
                                Command="{Binding OpenProjectCommand}"
                                KeyTip="O"/>
-    <RibbonApplicationSplitMenuItem Header="Save" ImageSource="{StaticResource Save_is}"
+    <RibbonApplicationSplitMenuItem Header="保存" ImageSource="{StaticResource Save_is}"
                                     Command="{Binding SaveProjectCommand}"
                                     KeyTip="S">
-        <RibbonApplicationMenuItem Header="Save as..." ImageSource="{StaticResource Save_as_is}"
+        <RibbonApplicationMenuItem Header="另存为..." ImageSource="{StaticResource Save_as_is}"
                                    Command="{Binding SaveAsProjectCommand}"
                                    KeyTip="A"/>
-        <RibbonApplicationMenuItem Header="Save parameter as..."
+        <RibbonApplicationMenuItem Header="参数另存为..."
                                    Command="{Binding DatasetViewModel.Value.SaveParameterAsCommand}"/>
     </RibbonApplicationSplitMenuItem>
-    <RibbonApplicationMenuItem Header="Personal curation tag defaults..."
+    <RibbonApplicationMenuItem Header="个人校对标签默认值..."
                                Command="{Binding EditCurationTagDefaultsCommand}"
                                AutomationProperties.AutomationId="Menu_EditCurationTagDefaults"
                                KeyTip="T"/>

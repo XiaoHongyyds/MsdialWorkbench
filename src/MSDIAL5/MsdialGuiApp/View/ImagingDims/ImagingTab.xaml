@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:CompMs.App.Msdial.View.ImagingDims"
              xmlns:vm="clr-namespace:CompMs.App.Msdial.ViewModel.ImagingDims"
              mc:Ignorable="d" 
-             Header="Image"
+             Header="图像"
              KeyTip="I"
              d:DesignHeight="450" d:DesignWidth="800"
              d:DataContext="{d:DesignInstance Type={x:Type vm:ImagingDimsMainViewModel}}">
@@ -14,14 +14,14 @@
         <ResourceDictionary Source="pack://application:,,,/Msdial;component/View/MainWindowStyle.xaml"/>
     </RibbonTab.Resources>
     <RibbonGroup Header="ROI">
-        <RibbonCheckBox Label="Selector enable" IsChecked="{Binding Path=SelectedImageViewModel.RoiEditViewModel.IsEditable}"/>
-        <RibbonButton Label="Calculate intensities" Command="{Binding Path=SelectedImageViewModel.AddRoiCommand, Mode=OneTime}"/>
+        <RibbonCheckBox Label="启用选择器" IsChecked="{Binding Path=SelectedImageViewModel.RoiEditViewModel.IsEditable}"/>
+        <RibbonButton Label="计算强度" Command="{Binding Path=SelectedImageViewModel.AddRoiCommand, Mode=OneTime}"/>
 
-        <RibbonButton Label="Save ROIs" Command="{Binding Path=SelectedImageViewModel.SaveRoiCommand, Mode=OneWay}"/>
-        <RibbonButton Label="Load ROIs" Command="{Binding Path=SelectedImageViewModel.LoadRoiCommand, Mode=OneWay}"/>
+        <RibbonButton Label="保存 ROIs" Command="{Binding Path=SelectedImageViewModel.SaveRoiCommand, Mode=OneWay}"/>
+        <RibbonButton Label="加载 ROIs" Command="{Binding Path=SelectedImageViewModel.LoadRoiCommand, Mode=OneWay}"/>
     </RibbonGroup>
-    <RibbonGroup Header="Export">
-        <RibbonButton Label="Export images" Command="{Binding Path=SelectedImageViewModel.SaveImagesViewModel.SaveCommand, Mode=OneWay}"/>
-        <RibbonButton Label="Export intensities" Command="{Binding Path=SelectedImageViewModel.ExportIntensitiesCommand, Mode=OneWay}"/>
+    <RibbonGroup Header="导出">
+        <RibbonButton Label="导出图像" Command="{Binding Path=SelectedImageViewModel.SaveImagesViewModel.SaveCommand, Mode=OneWay}"/>
+        <RibbonButton Label="导出强度" Command="{Binding Path=SelectedImageViewModel.ExportIntensitiesCommand, Mode=OneWay}"/>
     </RibbonGroup>
 </RibbonTab>

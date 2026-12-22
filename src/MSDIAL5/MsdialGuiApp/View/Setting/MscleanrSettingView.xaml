@@ -7,7 +7,7 @@
         xmlns:viewmodel="clr-namespace:CompMs.App.Msdial.ViewModel.Setting"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type={x:Type viewmodel:MscleanrSettingViewModel}}"
-        Title="MSCleanR generic filters setting window" Height="150" Width="550">
+        Title="MS-CleanR 通用筛选设置窗口" Height="150" Width="550">
 
     <Window.Resources>
         <ResourceDictionary>
@@ -36,13 +36,13 @@
                     <ColumnDefinition Width="200"/>
                     <ColumnDefinition />
                 </Grid.ColumnDefinitions>
-                <CheckBox Content="Blank ratio" IsChecked="{Binding BlankRatioChecked}" d:IsChecked="True"/>
+                <CheckBox Content="空白比值" IsChecked="{Binding BlankRatioChecked}" d:IsChecked="True"/>
                 <WrapPanel Visibility="{Binding BlankRatioChecked, Converter={StaticResource BooleanToVisibility}}" Grid.Column="1">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="Minimum blank ratio" Style="{StaticResource AlignedTextBlock}"/>
+                        <TextBlock Text="最小空白比值" Style="{StaticResource AlignedTextBlock}"/>
                         <TextBox Text="{Binding BlankRatioMinimum}" Style="{StaticResource AlignedTextBox}"/>
                     </StackPanel>
-                    <CheckBox Content="Delete ghost peaks?" IsChecked="{Binding DeleteGhostPeaksChecked}" d:IsChecked="True"
+                    <CheckBox Content="是否删除伪影峰 (ghost peaks)？" IsChecked="{Binding DeleteGhostPeaksChecked}" d:IsChecked="True"
                               Style="{StaticResource AlignedCheckBox}"/>
                 </WrapPanel>
             </Grid>
@@ -51,17 +51,17 @@
                     <ColumnDefinition Width="200"/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
-                <CheckBox Content="Incorrect Mass" IsChecked="{Binding IncorrectMassChecked}" d:IsChecked="True"/>
+                <CheckBox Content="错误质量" IsChecked="{Binding IncorrectMassChecked}" d:IsChecked="True"/>
             </Grid>
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="200"/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
-                <CheckBox Content="Relative Standard Deviation" IsChecked="{Binding RSDChecked}" d:IsChecked="True"/>
+                <CheckBox Content="相对标准偏差 (RSD)" IsChecked="{Binding RSDChecked}" d:IsChecked="True"/>
                 <WrapPanel Visibility="{Binding RSDChecked, Converter={StaticResource BooleanToVisibility}}" Grid.Column="1">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="Maximum RSD" Style="{StaticResource AlignedTextBlock}"/>
+                        <TextBlock Text="最大 RSD" Style="{StaticResource AlignedTextBlock}"/>
                         <TextBox Text="{Binding RSDMaximum}" Style="{StaticResource AlignedTextBox}"/>
                     </StackPanel>
                 </WrapPanel>
@@ -71,14 +71,14 @@
                     <ColumnDefinition Width="200"/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
-                <CheckBox Content="Relative Mass Defect" IsChecked="{Binding RMDChecked}" d:IsChecked="True"/>
+                <CheckBox Content="相对质量亏损 (RMD)" IsChecked="{Binding RMDChecked}" d:IsChecked="True"/>
                 <WrapPanel Visibility="{Binding RMDChecked, Converter={StaticResource BooleanToVisibility}}" Grid.Column="1">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="Minimum RMD"/>
+                        <TextBlock Text="最小 RMD"/>
                         <TextBox Text="{Binding RMDMinimum}" Width="64" Margin="8,0"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="Maximum RMD"/>
+                        <TextBlock Text="最大 RMD"/>
                         <TextBox Text="{Binding RMDMaximum}" Width="64" Margin="8,0"/>
                     </StackPanel>
                 </WrapPanel>
@@ -95,8 +95,8 @@
                         <Setter Property="Width" Value="80"/>
                     </Style>
                 </StackPanel.Resources>
-                <Button Content="Apply" Command="{Binding MscleanrFilterCommand}"/>
-                <Button Content="Cancel" Command="Close"/>
+                <Button Content="应用" Command="{Binding MscleanrFilterCommand}"/>
+                <Button Content="取消" Command="Close"/>
             </StackPanel>
         </StackPanel>
     </Grid>

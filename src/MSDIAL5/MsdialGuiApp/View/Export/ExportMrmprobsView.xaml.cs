@@ -18,7 +18,7 @@ namespace CompMs.App.Msdial.View.Export
                 AddExtension = true,
                 DefaultExt = "txt",
                 RestoreDirectory = true,
-                Filter = "text file|*.txt",
+                Filter = "文本文件|*.txt",
             };
             if (sfd.ShowDialog() == true) {
                 ExportFilePath.Text = sfd.FileName;

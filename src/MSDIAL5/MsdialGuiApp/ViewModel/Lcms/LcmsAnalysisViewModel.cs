@@ -78,7 +78,7 @@ namespace CompMs.App.Msdial.ViewModel.Lcms
                     model.NoticeMsfinderWithoutMs1();
                     var message = new ShortMessageWindow() {
                         WindowStartupLocation = WindowStartupLocation.CenterScreen,
-                        Title = "MS-FINDER running in the background...",
+                        Title = "MS-FINDER 正在后台运行...",
                         Width = 400,
                         Height = 100
                     };
@@ -193,8 +193,8 @@ namespace CompMs.App.Msdial.ViewModel.Lcms
             var filename = string.Empty;
             var request = new SaveFileNameRequest(file => filename = file)
             {
-                Title = "Save spectra",
-                Filter = "NIST format(*.msp)|*.msp", // MassBank format(*.txt)|*.txt;|MASCOT format(*.mgf)|*.mgf;
+                Title = "保存谱图",
+                Filter = "NIST 格式 (*.msp)|*.msp", // MassBank format(*.txt)|*.txt;|MASCOT format(*.mgf)|*.mgf;
                 RestoreDirectory = true,
                 AddExtension = true,
             };
@@ -213,8 +213,8 @@ namespace CompMs.App.Msdial.ViewModel.Lcms
             var filename = string.Empty;
             var request = new SaveFileNameRequest(file => filename = file)
             {
-                Title = "Save raw spectra",
-                Filter = "NIST format(*.msp)|*.msp", // MassBank format(*.txt)|*.txt;|MASCOT format(*.mgf)|*.mgf;
+                Title = "保存原始谱图",
+                Filter = "NIST 格式 (*.msp)|*.msp", // MassBank format(*.txt)|*.txt;|MASCOT format(*.mgf)|*.mgf;
                 RestoreDirectory = true,
                 AddExtension = true,
             };

@@ -31,12 +31,12 @@
 
         <GroupBox BorderThickness="0" Grid.Row="0">
             <GroupBox.Header>
-                <TextBlock Text="Peak detection parameters" FontStyle="Italic" Margin="8"/>
+                <TextBlock Text="峰检测参数" FontStyle="Italic" Margin="8"/>
             </GroupBox.Header>
             <StackPanel Margin="8,0">
                 <ui:LabeledContent PrependLabel="Minimum peak height:"
                                    AppendLabel="amplitude"
-                                   ToolTip="Recommend: 1000-3000 (QTOF), 10000-30000 (Orbitrap, FT-MS)"
+                                   ToolTip="推荐：1000-3000 (QTOF)，10000-30000 (Orbitrap, FT-MS)"
                                    Style="{StaticResource AlignedContent}">
                     <TextBox Text="{Binding MinimumAmplitude.Value}"
                              AutomationProperties.AutomationId="TextBox_MinimumPeakHeight"
@@ -44,7 +44,7 @@
                 </ui:LabeledContent>
                 <ui:LabeledContent PrependLabel="Mass slice width:"
                                    AppendLabel="Da"
-                                   ToolTip="Recommend: 0.05-0.1"
+                                   ToolTip="推荐：0.05-0.1"
                                    Style="{StaticResource AlignedContent}">
                     <TextBox Text="{Binding MassSliceWidth.Value}"
                              IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"/>
@@ -52,7 +52,7 @@
             </StackPanel>
         </GroupBox>
 
-        <Expander Header="Advanced"
+        <Expander Header="高级"
                   ExpandDirection="Down"
                   d:IsExpanded="True"
                   Grid.Row="1">
@@ -66,22 +66,22 @@
                 <StackPanel Grid.Row="0">
                     <ui:LabeledContent PrependLabel="Smoothing method:"
                                        Style="{StaticResource AlignedContent}"
-                                       ToolTip="Linear weighted moving average is recommended.">
+                                       ToolTip="推荐使用线性加权移动平均。">
                         <ComboBox SelectedValue="{Binding SmoothingMethod.Value}" SelectedValuePath="DataContext"
                                   IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}">
                             <ComboBox.Items>
-                                <ComboBoxItem Content="Simple moving average" DataContext="{x:Static enum:SmoothingMethod.SimpleMovingAverage}"/>
-                                <ComboBoxItem Content="Linear weighted moving average" DataContext="{x:Static enum:SmoothingMethod.LinearWeightedMovingAverage}"/>
-                                <ComboBoxItem Content="Savitzky-Golay filter" DataContext="{x:Static enum:SmoothingMethod.SavitzkyGolayFilter}"/>
-                                <ComboBoxItem Content="Binomial filter" DataContext="{x:Static enum:SmoothingMethod.BinomialFilter}"/>
-                                <ComboBoxItem Content="Time-based linear weighted moving average" DataContext="{x:Static enum:SmoothingMethod.TimeBasedLinearWeightedMovingAverage}"/>
+                                <ComboBoxItem Content="简单移动平均" DataContext="{x:Static enum:SmoothingMethod.SimpleMovingAverage}"/>
+                                <ComboBoxItem Content="线性加权移动平均" DataContext="{x:Static enum:SmoothingMethod.LinearWeightedMovingAverage}"/>
+                                <ComboBoxItem Content="Savitzky-Golay 滤波" DataContext="{x:Static enum:SmoothingMethod.SavitzkyGolayFilter}"/>
+                                <ComboBoxItem Content="二项滤波" DataContext="{x:Static enum:SmoothingMethod.BinomialFilter}"/>
+                                <ComboBoxItem Content="基于时间的线性加权移动平均" DataContext="{x:Static enum:SmoothingMethod.TimeBasedLinearWeightedMovingAverage}"/>
                             </ComboBox.Items>
                         </ComboBox>
                     </ui:LabeledContent>
 
                     <ui:LabeledContent PrependLabel="Smoothing level:"
                                        AppendLabel="scan"
-                                       ToolTip="Recommend: 2-4 (if a peak have just 5-10 data points)"
+                                       ToolTip="推荐：2-4（若单峰仅含 5-10 个数据点）"
                                        Style="{StaticResource AlignedContent}">
                         <TextBox Text="{Binding SmoothingLevel.Value}"
                                  IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"/>
@@ -89,15 +89,15 @@
 
                     <ui:LabeledContent PrependLabel="Minimum peak width:"
                                        AppendLabel="scan"
-                                       ToolTip="Recommend: 3-5"
+                                       ToolTip="推荐：3-5"
                                        Style="{StaticResource AlignedContent}">
                         <TextBox Text="{Binding MinimumDatapoints.Value}"
                                  IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"/>
                     </ui:LabeledContent>
-                    <CheckBox Content="Remove small spike peaks on unresolved tails (experimental)"
+                    <CheckBox Content="移除未分离拖尾上的小毛刺峰（实验性）"
                               IsChecked="{Binding RemoveTailingPeakArtifacts.Value}"
                               IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"
-                              ToolTip="LC-MS only. Removes tail protrusions after quantification, without rewriting retained areas or boundaries. May remove weak coeluting peaks; off preserves historical results. Does not prohibit gap filling of surviving alignment rows."
+                              ToolTip="仅适用于 LC-MS。在定量后去除拖尾突起，不改写保留峰的面积与边界；可能移除较弱共洗脱峰，关闭以保持历史结果；不影响保留行的缺值填充。"
                               AutomationProperties.AutomationId="CheckBox_RemoveTailingPeakArtifacts"/>
                     <ui:LabeledContent PrependLabel="Tail cleanup strength:"
                                        Style="{StaticResource AlignedContent}">
@@ -105,10 +105,10 @@
                                   SelectedValuePath="DataContext"
                                   IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"
                                   AutomationProperties.AutomationId="ComboBox_TailingPeakCleanupStrength"
-                                  ToolTip="Ignored while cleanup is off. The three strengths progressively relax geometry thresholds; all protect clear local raw-signal support. Strong does not guarantee a removed peak is noise.">
-                            <ComboBoxItem Content="Conservative" DataContext="{x:Static peakpick:TailingPeakCleanupStrength.Conservative}"/>
-                            <ComboBoxItem Content="Balanced" DataContext="{x:Static peakpick:TailingPeakCleanupStrength.Balanced}"/>
-                            <ComboBoxItem Content="Strong" DataContext="{x:Static peakpick:TailingPeakCleanupStrength.Strong}"/>
+                                  ToolTip="关闭清理时忽略此项。三档强度逐步放宽几何阈值，均会保护有明确局部原始信号支持的峰；“强”并不保证被移除的峰一定是噪声。">
+                            <ComboBoxItem Content="保守" DataContext="{x:Static peakpick:TailingPeakCleanupStrength.Conservative}"/>
+                            <ComboBoxItem Content="均衡" DataContext="{x:Static peakpick:TailingPeakCleanupStrength.Balanced}"/>
+                            <ComboBoxItem Content="强" DataContext="{x:Static peakpick:TailingPeakCleanupStrength.Strong}"/>
                         </ComboBox>
                     </ui:LabeledContent>
                 </StackPanel>
@@ -116,7 +116,7 @@
                 <DockPanel Grid.Row="1">
                     <Grid Margin="8"
                           DockPanel.Dock="Top">
-                        <TextBlock Text="Exclusion mass list"
+                        <TextBlock Text="排除质量列表"
                                    VerticalAlignment="Center"/>
                         <StackPanel Orientation="Horizontal"
                                     HorizontalAlignment="Right">
@@ -128,9 +128,9 @@
                                 <TextBox Text="{Binding NewTolerance}" Width="64"
                                          IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"/>
                             </ui:LabeledContent>
-                            <Button Content="Add" Command="{Binding AddCommand, Mode=OneTime}" Width="64" Margin="8,0"
+                            <Button Content="添加" Command="{Binding AddCommand, Mode=OneTime}" Width="64" Margin="8,0"
                                     IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"/>
-                            <Button Content="Remove" Command="{Binding RemoveCommand, Mode=OneTime}" Width="64" Margin="8,0"
+                            <Button Content="移除" Command="{Binding RemoveCommand, Mode=OneTime}" Width="64" Margin="8,0"
                                     IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"/>
                         </StackPanel>
                     </Grid>
@@ -151,7 +151,7 @@
                         </DataGrid.ColumnHeaderStyle>
 
                         <DataGrid.Columns>
-                            <DataGridTemplateColumn Width="*" Header="Accurate mass [Da]" IsReadOnly="False" ClipboardContentBinding="{Binding Mass, TargetNullValue=''}">
+                            <DataGridTemplateColumn Width="*" Header="精确质量 [Da]" IsReadOnly="False" ClipboardContentBinding="{Binding Mass, TargetNullValue=''}">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Grid Background="Transparent" ToolTip="{Binding Path=(Validation.Errors)/ErrorContent, ElementName=TextBox_ExcludedMass}">
@@ -169,7 +169,7 @@
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </DataGridTemplateColumn>
 
-                            <DataGridTemplateColumn Width="*" Header="Mass tolerance [Da]" IsReadOnly="False" ClipboardContentBinding="{Binding MassTolerance, TargetNullValue=''}">
+                            <DataGridTemplateColumn Width="*" Header="质量容差 [Da]" IsReadOnly="False" ClipboardContentBinding="{Binding MassTolerance, TargetNullValue=''}">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Grid Background="Transparent" ToolTip="{Binding Path=(Validation.Errors)/ErrorContent, ElementName=TextBox_MassTolerance}">

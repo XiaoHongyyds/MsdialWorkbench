@@ -172,7 +172,7 @@ namespace Rfx.Riken.OsakaUniv
         {
             if (this.copyParam.IsRunInSilicoFragmenterSearch == false && this.copyParam.IsRunSpectralDbSearch == false)
             {
-                MessageBox.Show("Do either (1) check 'Run spectral database search' or (2) check 'Run in silico fragmenter search' in Spectral DB search tab.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("请在“质谱库检索”选项卡中勾选（1）“运行质谱数据库检索”或（2）“运行理论碎裂检索”。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
@@ -180,8 +180,8 @@ namespace Rfx.Riken.OsakaUniv
                 && this.copyParam.IsUseInSilicoSpectralDbForLipids == true
                 && this.copyParam.IsTmsMeoxDerivative == true) {
 
-                MessageBox.Show("GC/MS searching cannot use in silico lipid spectral database. Do either (1) Formula finder -> uncheck TMS-MeOX derivative compounds or (2) Method -> uncheck Use the in silico spectra for lipids." 
-                    , "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("GC/MS 检索无法使用理论脂质质谱库。请执行以下任一操作：（1）在“分子式预测”中取消勾选“TMS-MEOX 衍生化合物”，或（2）在“方法”中取消勾选“使用脂质理论 MS/MS 谱库”。" 
+                    , "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
@@ -198,19 +198,19 @@ namespace Rfx.Riken.OsakaUniv
                 var userDefinedDbFilePath = this.copyParam.UserDefinedDbFilePath;
                 if (userDefinedDbFilePath == null || userDefinedDbFilePath == string.Empty)
                 {
-                    MessageBox.Show("Select your own structure database, or uncheck the user-defined database option.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("请选择自定义结构数据库，或取消勾选用户自定义数据库选项。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
                 if (!File.Exists(userDefinedDbFilePath))
                 {
-                    MessageBox.Show(userDefinedDbFilePath + " file is not existed.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(userDefinedDbFilePath + " 文件不存在。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
                 var userDefinedDb = ExistStructureDbParcer.ReadExistStructureDB(this.copyParam.UserDefinedDbFilePath);
                 if (userDefinedDb == null || userDefinedDb.Count == 0)
                 {
-                    MessageBox.Show("Your own structure DB does not have the queries or the data format is not correct.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("您的自定义结构数据库为空或数据格式不正确。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
@@ -223,7 +223,7 @@ namespace Rfx.Riken.OsakaUniv
             var errorMessage = string.Empty;
             if (!FileStorageUtility.IsLibrariesImported(this.copyParam,
                 this.mainWindowVM.ExistStructureDB, this.mainWindowVM.MineStructureDB, this.mainWindowVM.UserDefinedStructureDB, out errorMessage)) {
-                MessageBox.Show(errorMessage, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(errorMessage, "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
@@ -237,7 +237,7 @@ namespace Rfx.Riken.OsakaUniv
                 var mspDB = FileStorageUtility.GetMspDB(this.copyParam, out errorMessage);
                 Mouse.OverrideCursor = null;
                 if (errorMessage != string.Empty) {
-                    MessageBox.Show(errorMessage, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(errorMessage, "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
                 //if (mspDB == null) return;

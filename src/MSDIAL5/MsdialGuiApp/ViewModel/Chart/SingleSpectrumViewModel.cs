@@ -81,8 +81,8 @@ namespace CompMs.App.Msdial.ViewModel.Chart
             var table = SpectrumAsTable();
             if (table is null) return;
             broker.Publish(new SaveFileNameRequest(path => File.WriteAllText(path, table, new UTF8Encoding(false))) {
-                Title = "Save spectrum as table",
-                Filter = "tab separated values (*.txt)|*.txt",
+                Title = "谱图另存为表格",
+                Filter = "制表符分隔文本 (*.txt)|*.txt",
                 RestoreDirectory = true,
                 AddExtension = true,
             });
@@ -96,7 +96,7 @@ namespace CompMs.App.Msdial.ViewModel.Chart
                     handler(fs);
                 })
                 {
-                    Title = "Save spectra",
+                    Title = "保存谱图",
                     Filter = filter,
                     RestoreDirectory = true,
                     AddExtension = true,

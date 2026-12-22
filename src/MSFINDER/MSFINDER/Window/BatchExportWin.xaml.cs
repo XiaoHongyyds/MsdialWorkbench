@@ -35,7 +35,7 @@ namespace Rfx.Riken.OsakaUniv
         {
             var fbd = new System.Windows.Forms.FolderBrowserDialog();
             fbd.RootFolder = Environment.SpecialFolder.Desktop;
-            fbd.Description = "Choose an export folder.";
+            fbd.Description = "选择导出文件夹。";
             fbd.SelectedPath = System.Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
 
             if (fbd.ShowDialog() == System.Windows.Forms.DialogResult.OK)
@@ -50,7 +50,7 @@ namespace Rfx.Riken.OsakaUniv
                 (this.TextBox_FolderPath.Text == null || this.TextBox_FolderPath.Text == string.Empty ||
                 this.TextBox_Number.Text == null || this.TextBox_Number.Text == string.Empty))
             {
-                MessageBox.Show("Choose a folder and add the number for exporting the candidates", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("选择导出文件夹并设置导出的候选数量", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
             

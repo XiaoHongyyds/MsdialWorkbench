@@ -16,7 +16,7 @@
             <RowDefinition/>
         </Grid.RowDefinitions>
 
-        <ui:ExecutableBar Label="Library path:"
+        <ui:ExecutableBar Label="谱库路径："
                           Command="{Binding OpenCommand, Mode=OneTime}"
                           ButtonContent="Browse"
                           Margin="8" Height="32" Grid.Row="0">
@@ -27,20 +27,20 @@
                     HorizontalAlignment="Right"
                     Margin="8" Height="32"
                     Grid.Row="1">
-            <Button Content="Load library" Command="{Binding LoadCommand, Mode=OneTime}"
+            <Button Content="加载谱库" Command="{Binding LoadCommand, Mode=OneTime}"
                     Width="128"/>
         </StackPanel>
         <DataGrid ItemsSource="{Binding References.Value}" AutoGenerateColumns="False"
                   Grid.Row="2">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Name" Binding="{Binding Name, Mode=OneTime}"/>
+                <DataGridTextColumn Header="名称" Binding="{Binding Name, Mode=OneTime}"/>
                 <DataGridTextColumn Header="RT" Binding="{Binding ChromXs.RT.Value, StringFormat=F1, Mode=OneTime}" Width="40"/>
                 <DataGridTextColumn Header="m/z" Binding="{Binding PrecursorMz, StringFormat=F4, Mode=OneTime}" Width="40"/>
-                <DataGridTextColumn Header="Adduct" Binding="{Binding AdductType, Mode=OneTime}"/>
-                <DataGridTextColumn Header="Ontology" Binding="{Binding OntologyOrCompoundClass, Mode=OneTime}"/>
-                <DataGridTextColumn Header="Formula" Binding="{Binding Formula.FormulaString, Mode=OneTime}"/>
+                <DataGridTextColumn Header="加合离子" Binding="{Binding AdductType, Mode=OneTime}"/>
+                <DataGridTextColumn Header="本体分类" Binding="{Binding OntologyOrCompoundClass, Mode=OneTime}"/>
+                <DataGridTextColumn Header="分子式" Binding="{Binding Formula.FormulaString, Mode=OneTime}"/>
                 <DataGridTextColumn Header="InChIKey" Binding="{Binding InChIKey, Mode=OneTime}"/>
-                <DataGridTextColumn Header="Comment" Binding="{Binding Comment, Mode=OneTime}" Width="*"/>
+                <DataGridTextColumn Header="备注" Binding="{Binding Comment, Mode=OneTime}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
     </Grid>

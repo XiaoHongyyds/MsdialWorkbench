@@ -69,13 +69,13 @@
                                         <Setter Property="Foreground" Value="Gray"/>
                                     </Style>
                                 </StackPanel.Resources>
-                                <TextBlock Text="ID #: "/>
+                                <TextBlock Text="ID #："/>
                                 <TextBlock Text="{Binding AlignmentID, Mode=OneTime}"/>
                                 <TextBlock Text="; "/>
-                                <TextBlock Text="RT[min]: "/>
+                                <TextBlock Text="RT [min]："/>
                                 <TextBlock Text="{Binding TimesCenter, StringFormat=N2, Mode=OneTime}"/>
                                 <TextBlock Text="; "/>
-                                <TextBlock Text="Mass[Da]: "/>
+                                <TextBlock Text="质量 [Da]："/>
                                 <TextBlock Text="{Binding MassCenter, StringFormat=N5, Mode=OneTime}"/>
                                 <TextBlock Text=";"/>
                             </StackPanel>
@@ -119,7 +119,7 @@
         <TextBlock Text="{Binding FileName, Mode=OneTime}" FontSize="14"
                    VerticalAlignment="Bottom"
                    Grid.Row="0" Grid.Column="2"/>
-        <TextBlock Text="Retention time [min]"
+        <TextBlock Text="保留时间 [min]"
                    FontFamily="Calibri" FontStyle="Italic" FontSize="13"
                    VerticalAlignment="Center" HorizontalAlignment="Center"
                    Grid.Row="3" Grid.Column="2"/>

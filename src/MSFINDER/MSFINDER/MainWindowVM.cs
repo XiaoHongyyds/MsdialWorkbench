@@ -263,7 +263,7 @@ namespace Rfx.Riken.OsakaUniv {
             }
             else
             {
-                MessageBox.Show("There is no file information in this folder. Please select the folder including MAT files.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("该文件夹中没有文件信息，请选择包含 MAT 文件的文件夹。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 this.dataStorageBean.QueryFiles = new ObservableCollection<MsfinderQueryFile>();
                 this.dataStorageBean.ImportFolderPath = string.Empty;
                 return false;
@@ -303,8 +303,8 @@ namespace Rfx.Riken.OsakaUniv {
         {
             var runtime = this.diagnosticRuleRuntimeCache.Get(this.dataStorageBean.AnalysisParameter, out var created);
             if (runtime == null && created && this.diagnosticRuleRuntimeCache.Error != null) {
-                MessageBox.Show("Diagnostic-ion rules are on, but the rule set could not be loaded. There is no rule evidence and no ranking.\r\n"
-                    + this.diagnosticRuleRuntimeCache.Error, "Diagnostic-ion rules", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("诊断离子规则已开启，但无法加载规则集，因此无规则证据与重排结果。\r\n"
+                    + this.diagnosticRuleRuntimeCache.Error, "诊断离子规则", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             return runtime;
         }

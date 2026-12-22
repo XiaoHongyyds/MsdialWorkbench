@@ -214,7 +214,7 @@ namespace CompMs.App.Msdial.ViewModel.Lcms
                 dialog.Show();
             }
             else {
-                MessageBox.Show("Please select an alignment result file.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("请选择一个峰对齐结果文件。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
                 //Console.WriteLine("Please select an item in Alignment navigator!!");
             }
@@ -226,7 +226,7 @@ namespace CompMs.App.Msdial.ViewModel.Lcms
 
         private void LipidRtCheckSettingMethod() {
             if (!(SelectedViewModel.Value is IAlignmentResultViewModel)) {
-                _broker.Publish(new ErrorMessageBoxRequest { Content = "Please select an alignment result file.", });
+                _broker.Publish(new ErrorMessageBoxRequest { Content = "请选择一个峰对齐结果文件。", });
                 return;
             }
             var m = _model.ShowLipidRtCheckSettingView();

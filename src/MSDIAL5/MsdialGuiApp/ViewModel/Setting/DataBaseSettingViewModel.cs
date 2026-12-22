@@ -189,7 +189,7 @@ namespace CompMs.App.Msdial.ViewModel.Setting
 
             var ofd = new OpenFileDialog
             {
-                Title = "Import a library file",
+                Title = "导入谱库文件",
                 Filter = filter,
                 RestoreDirectory = true,
                 Multiselect = false,

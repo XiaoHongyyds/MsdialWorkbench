@@ -21,7 +21,7 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
 
         public int Run(string input, string methodFile, string outputfolder) {
 
-            Console.WriteLine("Loading library files..");
+            Console.WriteLine("正在加载谱库与数据库文件...");
 
             //read query files and param
             if (File.Exists(input))
@@ -30,7 +30,7 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
                 this.queryFiles = FileStorageUtility.GetAnalysisFileBeanCollection(input);
 
             if (this.queryFiles == null || this.queryFiles.Count == 0) {
-                Console.WriteLine("The program cannot find any query file in your input folder.");
+                Console.WriteLine("输入文件夹中未找到任何查询文件。");
                 return -1;
             }
             this.param = MsFinderIniParcer.Read(methodFile);
@@ -45,11 +45,11 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
             //working space prep...
             workSpacePreparation();
             if (this.mspDB == null || this.mspDB.Count == 0) {
-                Console.WriteLine("No information in MSP spectral DB.");
+                Console.WriteLine("MSP 质谱库中不包含任何数据。");
                 return -1;
             }
 
-            Console.WriteLine("Start processing..");
+            Console.WriteLine("开始处理...");
             return executeProcess();
         }
 
@@ -76,15 +76,15 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
                     progress++;
                     FormulaResultParcer.FormulaResultsWriter(file.FormulaFilePath, formulaResults);
                     if (!Console.IsOutputRedirected) {
-                        Console.Write("Working space preparation finished: {0} / {1}", progress, queryCount);
+                        Console.Write("工作空间准备进度: {0} / {1}", progress, queryCount);
                         Console.SetCursorPosition(0, Console.CursorTop);
                     }
                     else {
-                        Console.WriteLine("Working space preparation finished: {0} / {1}", progress, queryCount);
+                        Console.WriteLine("工作空间准备进度: {0} / {1}", progress, queryCount);
                     }
                 }
             });
-            Console.WriteLine("Working space preparation completed.");
+            Console.WriteLine("工作空间准备完成。");
 
             //structure predictions
             progress = 0;
@@ -113,17 +113,17 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
                 lock (syncObj) {
                     progress++;
                     if (!Console.IsOutputRedirected) {
-                        Console.Write("MS search finished: {0} / {1}", progress, queryCount);
+                        Console.Write("质谱检索进度: {0} / {1}", progress, queryCount);
                         Console.SetCursorPosition(0, Console.CursorTop);
                     }
                     else {
-                        Console.WriteLine("MS search finished: {0} / {1}", progress, queryCount);
+                        Console.WriteLine("质谱检索进度: {0} / {1}", progress, queryCount);
                     }
                 }
             });
-            Console.WriteLine("MS search completed.");
+            Console.WriteLine("质谱检索已完成。");
 
-            Console.WriteLine("Writing MS search results...");
+            Console.WriteLine("正在写入质谱检索结果...");
             progress = 0;
             using (var sw = new StreamWriter(this.outputfile, false, Encoding.ASCII)) {
                 sw.WriteLine("File path\tFile name\tMS1 count\tMSMS count\t" +
@@ -149,11 +149,11 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
 
                     progress++;
                     if (!Console.IsOutputRedirected) {
-                        Console.Write("Writing structure prediction result finished: {0} / {1}", progress, queryCount);
+                        Console.Write("写入结构预测结果进度: {0} / {1}", progress, queryCount);
                         Console.SetCursorPosition(0, Console.CursorTop);
                     }
                     else {
-                        Console.WriteLine("Writing structure prediction result finished: {0} / {1}", progress, queryCount);
+                        Console.WriteLine("写入结构预测结果进度: {0} / {1}", progress, queryCount);
                     }
                 }
             }

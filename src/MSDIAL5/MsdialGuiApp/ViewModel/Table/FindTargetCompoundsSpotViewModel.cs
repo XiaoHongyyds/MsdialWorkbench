@@ -56,7 +56,7 @@ namespace CompMs.App.Msdial.ViewModel.Table
             var request = new SaveFileNameRequest(file => exportFileName = file)
             {
                 AddExtension = true,
-                Filter = "XML format|*.xml",
+                Filter = "XML 格式|*.xml",
             };
             _broker.Publish(request);
             if (request.Result == true) {

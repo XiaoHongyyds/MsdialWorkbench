@@ -6,7 +6,7 @@
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:local="clr-namespace:Rfx.Riken.OsakaUniv;assembly=CommonMVVM"
         Loaded="Window_Loaded"
-        Title="Create a query..." Height="832" Width="624">
+        Title="新建查询..." Height="832" Width="624">
 
     <i:Interaction.Behaviors>
         <local:ValidationBehavior HasViewError="{Binding HasViewError, Mode=OneWayToSource}" />
@@ -66,19 +66,19 @@
         </Grid.RowDefinitions>
         
         <!--Folder path selection-->
-        <Label Content="Folder path:" Grid.Row="0" Margin="5,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" />
+        <Label Content="文件夹路径：" Grid.Row="0" Margin="5,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" />
         <TextBox Name="TextBox_FolderPath" 
                  Style="{StaticResource ResourceKey=ToolTipErrorStyle}" 
                  Text="{Binding Path=FolderPath, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}" 
                  Grid.Row="0" Margin="80,0,85,0" Height="30" 
                  VerticalAlignment="Center" HorizontalAlignment="Stretch"
                  VerticalContentAlignment="Center"/>
-        <Button Name="Button_FolderBrowse" Content="Browse" 
+        <Button Name="Button_FolderBrowse" Content="浏览" 
                 Click="Button_FolderBrowse_Click" 
                 Grid.Row="0" Margin="5,0,5,0" Width="70" Height="25" VerticalAlignment="Center" HorizontalAlignment="Right" />
         
         <!--File name definition-->
-        <Label Content="File name:" Grid.Row="1" Margin="5,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" />
+        <Label Content="文件名：" Grid.Row="1" Margin="5,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" />
         <TextBox Name="TextBox_FileName" 
                  Style="{StaticResource ResourceKey=ToolTipErrorStyle}" 
                  Text="{Binding Path=FileName, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}" 
@@ -87,7 +87,7 @@
                  VerticalContentAlignment="Center"/>
         
         <!--Meta data-->
-        <Label Content="Meta data" FontStyle="Italic" Grid.Row="2" Margin="5,10,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" />
+        <Label Content="元数据" FontStyle="Italic" Grid.Row="2" Margin="5,10,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" />
         <Grid Grid.Row="2" Margin="5,35,0,0">
             
             <Grid.ColumnDefinitions>
@@ -96,16 +96,16 @@
             </Grid.ColumnDefinitions>
         
             <StackPanel Grid.Column="0" Margin="5,0,0,0" Orientation="Vertical">
-                <Label Content="Scan number:" Height="30"/>
-                <Label Content="Retention time [min]:" Height="30"/>
-                <Label Content="Precursor m/z [Da]:" Height="30"/>
-                <Label Content="Precursor type:" Height="30"/>
-                <Label Content="Ion mode:" Height="30"/>
-                <Label Content="Spectrum type:" Height="30"/>
-                <Label Content="Collision energy:" Height="30"/>
-                <Label Content="Formula:" Height="30"/>
-                <Label Content="SMILES:" Height="30"/>
-                <Label Content="Intensity:" Height="30"/>
+                <Label Content="扫描号：" Height="30"/>
+                <Label Content="保留时间 [min]：" Height="30"/>
+                <Label Content="母离子 m/z [Da]：" Height="30"/>
+                <Label Content="母离子类型：" Height="30"/>
+                <Label Content="离子模式：" Height="30"/>
+                <Label Content="谱图类型：" Height="30"/>
+                <Label Content="碰撞能量：" Height="30"/>
+                <Label Content="分子式：" Height="30"/>
+                <Label Content="SMILES：" Height="30"/>
+                <Label Content="强度：" Height="30"/>
             </StackPanel>
 
             <StackPanel Grid.Column="1" Margin="5,0,0,0" Orientation="Vertical">
@@ -132,11 +132,11 @@
                         
                         <ToolTip>
                             <TextBlock>
-                                Enter the precursor m/z.
+                                输入母离子 m/z。
                                 <LineBreak />
-                                In the case that 1) you have EI (GC/MS) spectrum and 2) you just want to perform the spectral database search,
+                                若（1）您拥有 EI (GC/MS) 谱图且（2）仅需执行质谱库检索，
                                 <LineBreak />
-                                Just fill out this box by 0 or whatever.
+                                此栏填入 0 或任意数值即可。
                             </TextBlock>
                         </ToolTip>
 
@@ -163,7 +163,7 @@
             </Grid.ColumnDefinitions>
             
             <!--MS1 spectrum-->
-            <Label Grid.Column="0" Content="MS1 spectrum or EI spectrum" FontStyle="Italic" Margin="5,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" />
+            <Label Grid.Column="0" Content="MS1 谱图或 EI 谱图" FontStyle="Italic" Margin="5,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" />
             <TextBox Name="TextBox_MS1Spectrum" Grid.Column="0" Style="{StaticResource ResourceKey=ToolTipErrorStyle}" 
                      Text="{Binding Path=Ms1Spectrum, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" 
                      VerticalScrollBarVisibility="Auto" TextWrapping="WrapWithOverflow" Margin="10,30,5,0" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
@@ -172,9 +172,9 @@
 
                     <ToolTip>
                         <TextBlock>
-                                In the case that you have EI (GC/MS) spectrum,
+                                如果您拥有 EI (GC/MS) 谱图，
                                 <LineBreak />
-                                put your EI spectrum into both left (MS1 spectrum) and right (MS/MS spectrum) textboxes.
+                                请将 EI 谱图同时填入左侧（MS1 谱图）和右侧（MS/MS 谱图）文本框。
                         </TextBlock>
                     </ToolTip>
 
@@ -183,7 +183,7 @@
             </TextBox>
 
             <!--MS/MS spectrum-->
-            <Label Grid.Column="1" Content="MS/MS spectrum or EI spectrum" FontStyle="Italic" Margin="5,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" />
+            <Label Grid.Column="1" Content="MS/MS 谱图或 EI 谱图" FontStyle="Italic" Margin="5,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" />
             <TextBox Name="TextBox_MsMsSpectrum" Grid.Column="1" Style="{StaticResource ResourceKey=ToolTipErrorStyle}" 
                      Text="{Binding Path=Ms2Spectrum, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}" 
                      AcceptsReturn="True" VerticalScrollBarVisibility="Auto" TextWrapping="WrapWithOverflow" Margin="10,30,5,0" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
@@ -192,9 +192,9 @@
 
                     <ToolTip>
                         <TextBlock>
-                                In the case that you have EI (GC/MS) spectrum,
+                                如果您拥有 EI (GC/MS) 谱图，
                                 <LineBreak />
-                                put your EI spectrum into both left (MS1 spectrum) and right (MS/MS spectrum) textboxes.
+                                请将 EI 谱图同时填入左侧（MS1 谱图）和右侧（MS/MS 谱图）文本框。
                         </TextBlock>
                     </ToolTip>
 
@@ -205,8 +205,8 @@
         </Grid>
         
         <!--Finish buttons-->
-        <Button x:Name="Cancel" Content="Cancel" Click="Click_Cancel" Grid.Row="4" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,5,5" />
-        <Button x:Name="Finish" Content="Finish" Command="{Binding OkCommand}" Grid.Row="4" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,80,5" />
+        <Button x:Name="Cancel" Content="取消" Click="Click_Cancel" Grid.Row="4" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,5,5" />
+        <Button x:Name="Finish" Content="完成" Command="{Binding OkCommand}" Grid.Row="4" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,80,5" />
     
     </Grid>
 </Window>

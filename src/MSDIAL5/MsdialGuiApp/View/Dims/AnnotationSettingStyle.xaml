@@ -22,7 +22,7 @@
 
             <GroupBox BorderThickness="0" Grid.Row="1">
                 <GroupBox.Header>
-                    <TextBlock Text="MS/MS identification setting"
+                    <TextBlock Text="MS/MS 鉴定设置"
                                FontStyle="Italic"
                                VerticalAlignment="Center"/>
                 </GroupBox.Header>
@@ -31,14 +31,14 @@
                                 Margin="8"/>
             </GroupBox>
 
-            <Expander Header="MS2 spectrum cut off" Margin="0,8"
+            <Expander Header="MS2 谱图阈值" Margin="0,8"
                       Grid.Row="2">
                 <ContentControl Content="{Binding ParameterViewModel}"
                                 ContentTemplate="{StaticResource Ms2Setting}"
                                 Margin="8"/>
             </Expander>
 
-            <Expander Header="Annotation cut off" Margin="0,8"
+            <Expander Header="注释阈值" Margin="0,8"
                       Grid.Row="3">
                 <ContentControl Content="{Binding ParameterViewModel}"
                                 ContentTemplate="{StaticResource Ms2ScoreCutOffSetting}"
@@ -65,7 +65,7 @@
 
             <GroupBox BorderThickness="0" Grid.Row="1">
                 <GroupBox.Header>
-                    <TextBlock Text="Tolerance"/>
+                    <TextBlock Text="容差"/>
                 </GroupBox.Header>
                 <ContentControl Content="{Binding ParameterViewModel}"
                                 ContentTemplate="{StaticResource MassToleranceSettingWithoutMs2}"
@@ -82,7 +82,7 @@
                   x:Key="DimsAnnotatorSetting">
         <ScrollViewer>
             <StackPanel>
-                <TextBlock Text="Mass tolerance"/>
+                <TextBlock Text="质量容差"/>
                 <ContentControl Content="{Binding ParameterViewModel.Value}"
                                 ContentTemplate="{StaticResource MassToleranceSettingWithoutMs2}"/>
             </StackPanel>
@@ -93,10 +93,10 @@
                   x:Key="DimsAnnotatorSettingWithMs2">
         <ScrollViewer>
             <StackPanel>
-                <TextBlock Text="Mass tolerance"/>
+                <TextBlock Text="质量容差"/>
                 <ContentControl Content="{Binding ParameterViewModel.Value}"
                                 ContentTemplate="{StaticResource MassToleranceSetting}"/>
-                <TextBlock Text="MS2 spectrum cut off"/>
+                <TextBlock Text="MS2 谱图阈值"/>
                 <ContentControl Content="{Binding ParameterViewModel.Value}"
                                 ContentTemplate="{StaticResource Ms2Setting}"/>
             </StackPanel>

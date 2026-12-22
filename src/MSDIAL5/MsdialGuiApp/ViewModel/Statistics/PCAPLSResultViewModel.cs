@@ -230,7 +230,7 @@ namespace CompMs.App.Msdial.ViewModel.Statistics
         private void SaveResult() {
             var request = new SaveFileNameRequest(_model.SaveResult)
             {
-                Title = "Export multivariate analysis result",
+                Title = "导出多变量统计分析结果",
             };
             _broker.Publish(request);
         }

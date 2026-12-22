@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:Rfx.Riken.OsakaUniv;assembly=CommonMVVM"
         xmlns:common="clr-namespace:Riken.Metabolomics.Common.Query;assembly=Common"
         Name="MolecularNetwokringExportView"
-        Title="Molecular-spectrum networking export" Height="430" Width="360">
+        Title="分子质谱网络导出" Height="430" Width="360">
 
     <!--interaction trigers-->
     <i:Interaction.Triggers>
@@ -62,13 +62,13 @@
             <RowDefinition Height="40"/>
         </Grid.RowDefinitions>
 
-        <Label Content="Output folder: " Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0" />
+        <Label Content="输出文件夹：" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0" />
         <TextBox Text="{Binding Path=OutputFolderPath }" 
                  Grid.Row="0" HorizontalAlignment="Stretch" Height="25"
                  VerticalContentAlignment="Center" VerticalAlignment="Center" 
                  Margin="90,0,80,0" />
 
-        <Button x:Name="Button_Browse" Content="Browse" 
+        <Button x:Name="Button_Browse" Content="浏览" 
                 Command="{Binding Browse}" 
                 CommandParameter="{Binding ElementName=MolecularNetwokringExportView}"
                 Grid.Row="0" 
@@ -77,7 +77,7 @@
                 Height="25" 
                 Width="70" Margin="5,5,5,5" />
 
-        <Label Content="Mass tolerance [Da]: " Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" />
+        <Label Content="质量容差 [Da]：" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" />
         <TextBox Name="TextBox_MassTolerance" Grid.Row="1"
                  HorizontalAlignment="Right" VerticalAlignment="Center" VerticalContentAlignment="Center" Width="120" Height="25" Margin="0,0,5,0">
             <TextBox.Text>
@@ -89,7 +89,7 @@
             </TextBox.Text>
         </TextBox>
 
-        <Label Content="Relative abundance cut off [%]:" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" />
+        <Label Content="相对丰度阈值 [%]：" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" />
         <TextBox Name="TextBox_RelativeAbundanceCutoff" Grid.Row="2" 
                  HorizontalAlignment="Right" VerticalAlignment="Center" VerticalContentAlignment="Center" Width="120" Height="25" Margin="0,0,5,0">
             <TextBox.Text>
@@ -101,7 +101,7 @@
             </TextBox.Text>
         </TextBox>
 
-        <Label Content="MS/MS similarity cut off [%]:" Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" />
+        <Label Content="MS/MS 相似度阈值 [%]：" Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" />
         <TextBox Name="TextBox_SimilarityCutoff" Grid.Row="3" 
                  HorizontalAlignment="Right" VerticalAlignment="Center" VerticalContentAlignment="Center" Width="120" Height="25" Margin="0,0,5,0">
             <TextBox.Text>
@@ -113,7 +113,7 @@
             </TextBox.Text>
         </TextBox>
 
-        <Label Content="Retention time tolerance [min]:" Grid.Row="4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" />
+        <Label Content="保留时间容差 [min]：" Grid.Row="4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" />
         <TextBox Name="TextBox_RtTolerance" Grid.Row="4" 
                  HorizontalAlignment="Right" VerticalAlignment="Center" VerticalContentAlignment="Center" Width="120" Height="25" Margin="0,0,5,0">
             <TextBox.Text>
@@ -126,13 +126,13 @@
         </TextBox>
 
         <CheckBox Name="CheckBox_OntologySimilarity"
-                  Content="Add metabolite ontology network"
+                  Content="添加代谢物本体网络"
                   IsChecked="{Binding Path=IsOntologyNetwork}"
                   Grid.Row="5" HorizontalAlignment="Left" VerticalAlignment="Top"
                   Margin="10,5,0,0">
         </CheckBox>
 
-        <Label Content="Ontology similarity cut off [%]:" Grid.Row="5" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,30,0,0" />
+        <Label Content="本体相似度阈值 [%]：" Grid.Row="5" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,30,0,0" />
         <TextBox Name="TextBox_OntologySimilarityCutoff" Grid.Row="5" 
                  HorizontalAlignment="Right" VerticalAlignment="Top" VerticalContentAlignment="Center" Width="120" Height="25" Margin="0,31,5,0">
             <TextBox.Text>
@@ -145,13 +145,13 @@
         </TextBox>
 
         <CheckBox Name="CheckBox_Bioreaction"
-                  Content="Add formula oriented bioreactions"
+                  Content="添加基于分子式的生物反应"
                   IsChecked="{Binding Path=IsBioreactionNetwork}"
                   Grid.Row="6" HorizontalAlignment="Left" VerticalAlignment="Top"
                   Margin="10,5,0,0">
         </CheckBox>
 
-        <Label Content="Retention time definition for 'near':" Grid.Row="6" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,30,0,0" />
+        <Label Content="“临近”保留时间定义：" Grid.Row="6" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,30,0,0" />
         <TextBox Name="TextBox_Bioreaction" Grid.Row="6" 
                  HorizontalAlignment="Right" VerticalAlignment="Top" VerticalContentAlignment="Center" Width="120" Height="25" Margin="0,31,5,0">
             <TextBox.Text>
@@ -163,7 +163,7 @@
             </TextBox.Text>
         </TextBox>
 
-        <Button x:Name="Button_Run" Content="Run" 
+        <Button x:Name="Button_Run" Content="运行" 
                 Command="{Binding Run}" 
                 CommandParameter="{Binding ElementName=MolecularNetwokringExportView}"
                 Grid.Row="7" 
@@ -173,7 +173,7 @@
                 Width="70" Margin="5,5,80,5" />
 
         <Button x:Name="Button_Cancel" 
-                Content="Cancel" 
+                Content="取消" 
                 Command="{Binding Cancel}" 
                 CommandParameter="{Binding ElementName=MolecularNetwokringExportView}"
                 Grid.Row="7"

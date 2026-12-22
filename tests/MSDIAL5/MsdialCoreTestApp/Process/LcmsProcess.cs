@@ -373,7 +373,7 @@ public sealed class LcmsProcess
                 IupacDatabase = CompMs.Common.Parser.IupacResourceParser.GetIUPACDatabase(),
                 MsdialLcmsParameter = param
             };
-            Console.WriteLine("MS2 mass accuracy preview: peak picking, then each feature's ion in its product-ion scan against its MS1 m/z; no deconvolution, annotation or alignment, no m/z is corrected, and nothing is saved beside the raw data.");
+            Console.WriteLine("MS2 质量精度预览：执行峰检测后对比各特征在碎片离子扫描中的离子与 MS1 m/z；不进行解卷积、注释、峰对齐或 m/z 校正，且不在原始数据旁保存文件。");
             return PreviewMs2MassAccuracy(ms2PreviewStorage, outputFolder);
         }
 
@@ -387,7 +387,7 @@ public sealed class LcmsProcess
                 IupacDatabase = CompMs.Common.Parser.IupacResourceParser.GetIUPACDatabase(),
                 MsdialLcmsParameter = param
             };
-            Console.WriteLine("Automatic alignment RT correction preview: peak picking without deconvolution or annotation, then anchor selection; nothing is aligned, and nothing is saved beside the raw data.");
+            Console.WriteLine("自动对齐保留时间 (RT) 校正预览：仅执行峰检测与锚点选择（不进行解卷积、注释和峰对齐），且不在原始数据旁保存任何文件。");
             return PreviewAutomaticRtCorrection(previewStorage, outputFolder, automaticRtCorrectionInputs);
         }
 
@@ -435,7 +435,7 @@ public sealed class LcmsProcess
         container.DataBases.SetDataBaseMapper(container.DataBaseMapper);
 
         if (textMethodFile is null && param.MassRecalibrationParam.IsEnabled) {
-            Console.Error.WriteLine("Mass recalibration: binary import does not supply the annotation libraries needed for calibration. Use a text method file to configure both.");
+            Console.Error.WriteLine("质量重校准：二进制导入不提供校准所需的注释谱库，请使用文本方法文件同时配置。");
             param.MassRecalibrationParam.IsEnabled = false;
         }
         // Built from the run's own MSP and LBM annotators, as the GUI builds it from the project's.
@@ -453,7 +453,7 @@ public sealed class LcmsProcess
             }
         }
 
-        Console.WriteLine("Start processing..");
+        Console.WriteLine("开始处理...");
         return ExecuteAsync(container, outputFolder, isProjectSaved, isAlignmentLightMode, exportDetailedAlignmentProvenance, exportAnnotationCandidates, automaticRtCorrectionInputs, recalibrationProcess).Result;
     }
 
@@ -597,7 +597,7 @@ public sealed class LcmsProcess
             var used = result.Anchors.Where(anchor => anchor.FileId == reference.FileId && anchor.Used).ToList();
             Console.WriteLine($"Automatic alignment RT correction preview: {used.Count} anchor(s) in reference file {reference.FileName} "
                 + $"({used.Count(anchor => anchor.Source == AutomaticRtCorrectionAnchorSource.User)} user, {used.Count(anchor => anchor.Source == AutomaticRtCorrectionAnchorSource.Automatic)} automatic). "
-                + "Review the audit, then run again without 'Automatic RT correction preview only'.");
+                + "请先审核报告，然后关闭 'Automatic RT correction preview only' 重新运行。");
             return 0;
         }
         finally {
@@ -1088,8 +1088,8 @@ public sealed class LcmsProcess
             LipidRtUnitRun? lipidRtRun;
             IReadOnlyList<RemovedIsotopeSpot>? removedIsotopeSpots;
             if (isAlignmentLightMode) {
-                Console.WriteLine("Alignment light mode: streaming peak matrix, file-backed alignment deconvolution access, GUI chromatogram serialization, GUI alignment object serialization, and ion-abundance correlation links are disabled; text exports remain enabled.");
-                Console.WriteLine("Alignment started.");
+                Console.WriteLine("轻量峰对齐模式：已禁用流式峰矩阵、基于文件的对齐解卷积访问、GUI 色谱图序列化、GUI 对齐对象序列化及离子丰度关联链接；文本导出仍保持启用。");
+                Console.WriteLine("开始峰对齐。");
                 var lightRunner = new LcmsAlignmentLightRunner(
                     storage,
                     evaluator,
@@ -1106,12 +1106,12 @@ public sealed class LcmsProcess
                 alignmentLightMsdecResults = lightResult.MsdecResults as IDisposable;
                 lipidRtRun = lightResult.LipidRtRun;
                 removedIsotopeSpots = lightResult.RemovedIsotopeSpots;
-                Console.WriteLine("Alignment finished.");
+                Console.WriteLine("峰对齐已完成。");
             }
             else {
                 var serializer = ChromatogramSerializerFactory.CreateSpotSerializer("CSS1");
                 if (automaticRtCorrectionResult is not null) {
-                    Console.WriteLine("Automatic alignment RT correction: GUI EICs retain original sample RT; extraction and gap filling use corrected alignment RT windows mapped back to raw data.");
+                    Console.WriteLine("自动对齐 RT 校正：GUI EIC 保留原始样品 RT；提取和缺值填充使用映射回原始数据的校正后对齐 RT 窗口。");
                 }
                 var factory = new LcmsAlignmentProcessFactory(storage, evaluator) {
                     AlignmentRtCorrection = automaticRtCorrectionResult?.Correction,
@@ -1125,12 +1125,12 @@ public sealed class LcmsProcess
                 }
                 factory.Progress = CreateConsoleProgressReporter("Alignment");
                 var aligner = factory.CreatePeakAligner();
-                Console.WriteLine("Alignment started.");
+                Console.WriteLine("开始峰对齐。");
                 using (StageTiming.Measure(null, "console alignment"))
                 using (ConsoleLineFilter.SuppressExact("Reading data...")) {
                     result = aligner.Alignment(files, alignmentFile, serializer);
                 }
-                Console.WriteLine("Alignment finished.");
+                Console.WriteLine("峰对齐已完成。");
                 lipidRtRun = aligner.LipidRtRun;
                 removedIsotopeSpots = aligner.RemovedIsotopeSpots;
                 using (StageTiming.Measure(null, "console alignment save")) {
@@ -1300,7 +1300,7 @@ public sealed class LcmsProcess
         }
 
         if (isProjectSaved && isAlignmentLightMode) {
-            Console.WriteLine("Alignment light mode: project saving (-p) is skipped because GUI-compatible alignment objects are intentionally not serialized.");
+            Console.WriteLine("轻量峰对齐模式：已跳过项目保存 (-p)，因为该模式不会序列化与 GUI 兼容的峰对齐对象。");
         }
         else if (isProjectSaved) {
             using var timing = StageTiming.Measure(null, "console project save");

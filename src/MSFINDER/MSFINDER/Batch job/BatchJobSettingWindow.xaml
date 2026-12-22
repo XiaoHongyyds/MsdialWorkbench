@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:mvvm="clr-namespace:Rfx.Riken.OsakaUniv;assembly=CommonMVVM"
-        Title="Batch job setting" Height="200" Width="500">
+        Title="批处理任务设置" Height="200" Width="500">
 
     <i:Interaction.Behaviors>
         <mvvm:ValidationBehavior HasViewError="{Binding HasViewError, Mode=OneWayToSource}" />
@@ -34,10 +34,10 @@
             <RowDefinition Height="40" />
         </Grid.RowDefinitions>
 
-        <CheckBox Content="Both processes (formula finder, and then structure finder)" Grid.Row="0" IsChecked="{Binding Path=IsAllProcess}" VerticalAlignment="Center" Margin="10,2,0,0" />
+        <CheckBox Content="完整流程（先分子式预测，再结构解析）" Grid.Row="0" IsChecked="{Binding Path=IsAllProcess}" VerticalAlignment="Center" Margin="10,2,0,0" />
 
         <StackPanel Orientation="Horizontal" Grid.Row="1">
-            <Label Content="Top N hits:"  FontStyle="Italic" VerticalAlignment="Center" Height="25" Margin="5,0,0,0"/>
+            <Label Content="前 N 个命中："  FontStyle="Italic" VerticalAlignment="Center" Height="25" Margin="5,0,0,0"/>
             <TextBox VerticalAlignment="Center" Width="90" Height="25" Margin="5,0,0,0">
                 <TextBox.Text>
                     <Binding Path="TopN" ValidatesOnDataErrors="True" UpdateSourceTrigger="LostFocus" NotifyOnValidationError="True">
@@ -47,15 +47,15 @@
                     </Binding>
                 </TextBox.Text>
             </TextBox>
-            <Label Content="(automatically applied to structure finder program)" VerticalAlignment="Center" Height="25" Margin="0,0,0,0"/>
+            <Label Content="（自动应用于结构解析程序）" VerticalAlignment="Center" Height="25" Margin="0,0,0,0"/>
         </StackPanel>
 
         <StackPanel Orientation="Horizontal" Grid.Row="2">
-            <CheckBox Content="Molecular formula finder" IsChecked="{Binding Path=IsFormulaFinder}" VerticalAlignment="Center" Margin="10,2,0,0" />
-            <CheckBox Content="Structure finder" IsChecked="{Binding Path=IsStructureFinder}" VerticalAlignment="Center" Margin="20,2,0,0" />
+            <CheckBox Content="分子式预测" IsChecked="{Binding Path=IsFormulaFinder}" VerticalAlignment="Center" Margin="10,2,0,0" />
+            <CheckBox Content="结构解析" IsChecked="{Binding Path=IsStructureFinder}" VerticalAlignment="Center" Margin="20,2,0,0" />
         </StackPanel>
 
-        <Button x:Name="Cancel" Content="Cancel" Click="Click_Cancel" Grid.Row="3" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,5,5" />
-        <Button x:Name="Set" Content="Finish" Command="{Binding OkCommand}" Grid.Row="3" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,80,5" />
+        <Button x:Name="Cancel" Content="取消" Click="Click_Cancel" Grid.Row="3" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,5,5" />
+        <Button x:Name="Set" Content="完成" Command="{Binding OkCommand}" Grid.Row="3" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,80,5" />
     </Grid>
 </Window>

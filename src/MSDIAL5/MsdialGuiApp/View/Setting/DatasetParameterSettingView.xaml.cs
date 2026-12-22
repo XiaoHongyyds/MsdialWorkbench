@@ -17,7 +17,7 @@ namespace CompMs.App.Msdial.View.Setting
         private void Open_Executed(object sender, ExecutedRoutedEventArgs e) {
             var fbd = new Graphics.Window.SelectFolderDialog
             {
-                Title = "Choose a project folder.",
+                Title = "选择项目文件夹。",
             };
 
             if (fbd.ShowDialog() == Graphics.Window.DialogResult.OK) {

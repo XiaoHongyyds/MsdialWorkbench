@@ -56,8 +56,8 @@ namespace CompMs.App.Msdial.ViewModel.Chart
             if (string.IsNullOrEmpty(Resources.EXPORT_DIR) || !Directory.Exists(Resources.EXPORT_DIR)) {
                 MessageBroker.Default.Publish(new SaveFileNameRequest(model.SaveSpectrumAsNist)
                 {
-                    Title = "Save spectra",
-                    Filter = "NIST format(*.msp)|*.msp",
+                    Title = "保存谱图",
+                    Filter = "NIST 格式 (*.msp)|*.msp",
                     RestoreDirectory = true,
                     AddExtension = true,
                 });

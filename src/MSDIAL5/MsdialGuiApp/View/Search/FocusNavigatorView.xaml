@@ -10,7 +10,7 @@
              d:DesignHeight="30" d:DesignWidth="1280">
     <StackPanel Orientation="Horizontal"
                 HorizontalAlignment="Right">
-        <TextBlock Text="Region focus by"
+        <TextBlock Text="区域聚焦依据"
                    Margin="0,0,8,0"
                    VerticalAlignment="Center"/>
         <ItemsControl ItemsSource="{Binding SpotFocuses}">
@@ -42,7 +42,7 @@
                         <TextBox Text="{Binding Value.Value, UpdateSourceTrigger=PropertyChanged}"
                                  VerticalAlignment="Center" HorizontalAlignment="Right"
                                  HorizontalContentAlignment="Right" VerticalContentAlignment="Center"
-                                 ToolTip="Enter key is available for going to the target spot"
+                                 ToolTip="按回车键可跳转至目标特征峰"
                                  Width="64"
                                  Margin="4,0">
                             <TextBox.InputBindings>
@@ -52,7 +52,7 @@
                         <Button Content=">"
                                 Command="{Binding FocusCommand, Mode=OneTime}"
                                 VerticalAlignment="Center" HorizontalAlignment="Right"
-                                ToolTip="go to the region"
+                                ToolTip="前往该区域"
                                 Width="16"
                                 Margin="4,0"/>
                     </StackPanel>
@@ -61,7 +61,7 @@
         </ItemsControl>
 
         <TextBox x:Name="informationBox" 
-                 Text="Information box: Ctr+D, metabolite name to 'Unknown'" 
+                 Text="信息框：Ctrl+D 将代谢物名称设为 'Unknown'" 
                  BorderThickness="0"
                  IsReadOnly="True" 
                  Foreground="ForestGreen" 

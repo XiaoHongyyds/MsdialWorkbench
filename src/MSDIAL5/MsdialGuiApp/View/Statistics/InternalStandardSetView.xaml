@@ -41,47 +41,47 @@
         </DataGrid.Resources>
         <DataGrid.ContextMenu>
             <ContextMenu>
-                <MenuItem Header="Auto fill"
+                <MenuItem Header="自动填充"
                           Command="{Binding Path=PlacementTarget.(DataGrid.DataContext).(vm:InternalStandardSetViewModel.AutoFillCommand), RelativeSource={RelativeSource AncestorType=ContextMenu}}"
                           CommandParameter="{Binding Path=PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}, Converter={StaticResource SelectedAndBellowRows}}"/>
-                <MenuItem Header="Copy" Command="Copy"/>
-                <MenuItem Header="Paste" Command="Paste"/>
-                <MenuItem Header="Clear" Command="{x:Static table:SpreadsheetDataGrid.ClearCommand}" InputGestureText="Delete"/>
+                <MenuItem Header="复制" Command="Copy"/>
+                <MenuItem Header="粘贴" Command="Paste"/>
+                <MenuItem Header="清空" Command="{x:Static table:SpreadsheetDataGrid.ClearCommand}" InputGestureText="Delete"/>
                 <Separator/>
-                <MenuItem Header="Undo" Command="Undo"/>
-                <MenuItem Header="Redo" Command="Redo"/>
+                <MenuItem Header="撤销" Command="Undo"/>
+                <MenuItem Header="重做" Command="Redo"/>
             </ContextMenu>
         </DataGrid.ContextMenu>
         <DataGrid.Columns>
-            <DataGridTextColumn Header="Alignment ID"
+            <DataGridTextColumn Header="对齐 ID"
                                 Binding="{Binding Id}"
                                 IsReadOnly="True"
                                 Width="80"/>
-            <DataGridTextColumn Header="Precursor m/z"
+            <DataGridTextColumn Header="母离子 m/z"
                                 SortMemberPath="Mz"
                                 Binding="{mass:MassBinding Mz, Format=F5}"
                                 IsReadOnly="True"
                                 Visibility="{Binding Data.UseMz, Source={StaticResource TargetMsMethod}, Converter={StaticResource BooleanToVisibility}}"
                                 Width="*"/>
-            <DataGridTextColumn Header="Retention time"
+            <DataGridTextColumn Header="保留时间"
                                 Binding="{Binding Rt, StringFormat=F3}"
                                 IsReadOnly="True"
                                 Visibility="{Binding Data.UseRt, Source={StaticResource TargetMsMethod}, Converter={StaticResource BooleanToVisibility}}"
                                 Width="*"/>
-            <DataGridTextColumn Header="Mobility"
+            <DataGridTextColumn Header="离子淌度"
                                 Binding="{Binding Mobility, StringFormat=F4}"
                                 IsReadOnly="True"
                                 Visibility="{Binding Data.UseMobility, Source={StaticResource TargetMsMethod}, Converter={StaticResource BooleanToVisibility}}"
                                 Width="*"/>
-            <DataGridTextColumn Header="Adduct ion"
+            <DataGridTextColumn Header="加合离子"
                                 Binding="{Binding Adduct}"
                                 IsReadOnly="True"
                                 Width="*"/>
-            <DataGridTextColumn Header="Metabolite"
+            <DataGridTextColumn Header="代谢物"
                                 Binding="{Binding Metabolite}"
                                 IsReadOnly="True"
                                 Width="2*"/>
-            <DataGridTextColumn Header="Target ID"
+            <DataGridTextColumn Header="目标 ID"
                                 Binding="{Binding InternalStandardId}"
                                 Width="*"/>
         </DataGrid.Columns>

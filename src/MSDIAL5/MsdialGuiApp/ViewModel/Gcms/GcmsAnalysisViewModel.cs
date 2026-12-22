@@ -67,7 +67,7 @@ namespace CompMs.App.Msdial.ViewModel.Gcms
             GoToMsfinderCommand = new ReactiveCommand().WithSubscribe(() => {
                 var message = new ShortMessageWindow() {
                     WindowStartupLocation = WindowStartupLocation.CenterScreen,
-                    Title = "MS-FINDER running in the background...",
+                    Title = "MS-FINDER 正在后台运行...",
                     Width = 400,
                     Height = 100
                 };

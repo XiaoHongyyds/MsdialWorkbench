@@ -7,7 +7,7 @@
         xmlns:local="clr-namespace:CompMs.App.Msdial.View.Setting"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type={x:Type vm:FormulaFinderAdductIonSettingViewModel}}"
-        Title="Adduct ion setting" Height="450" Width="800">
+        Title="加合离子设置" Height="450" Width="800">
     <TabControl>
         <TabItem Header="MS1">
             <Grid IsEnabled="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
@@ -30,11 +30,11 @@
                     </DataGrid.ColumnHeaderStyle>
 
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Molecular species" Width="2*" Binding="{Binding AdductIonName}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Charge" Width="*" Binding="{Binding ChargeNumber}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Accurate mass [Da]" Width="2*" Binding="{Binding AdductIonAccurateMass}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="分子种" Width="2*" Binding="{Binding AdductIonName}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="电荷" Width="*" Binding="{Binding ChargeNumber}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="精确质量 [Da]" Width="2*" Binding="{Binding AdductIonAccurateMass}" IsReadOnly="True" />
 
-                        <DataGridTemplateColumn Width="80" Header="Included">
+                        <DataGridTemplateColumn Width="80" Header="已包含">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <CheckBox IsChecked="{Binding Path=IsIncluded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
@@ -50,7 +50,7 @@
         <TabItem Header="MS2">
             <GroupBox BorderThickness="0">
                 <GroupBox.Header>
-                    <Label Content="Adduct ion setting" FontStyle="Italic"/>
+                    <Label Content="加合离子设置" FontStyle="Italic"/>
                 </GroupBox.Header>
                 <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
                     <Grid.RowDefinitions>
@@ -72,11 +72,11 @@
                         </DataGrid.ColumnHeaderStyle>
 
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Molecular species" Width="2*" Binding="{Binding AdductIonName}" IsReadOnly="True" />
-                            <DataGridTextColumn Header="Charge" Width="*" Binding="{Binding ChargeNumber}" IsReadOnly="True" />
-                            <DataGridTextColumn Header="Accurate mass [Da]" Width="2*" Binding="{Binding AdductIonAccurateMass}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="分子种" Width="2*" Binding="{Binding AdductIonName}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="电荷" Width="*" Binding="{Binding ChargeNumber}" IsReadOnly="True" />
+                            <DataGridTextColumn Header="精确质量 [Da]" Width="2*" Binding="{Binding AdductIonAccurateMass}" IsReadOnly="True" />
 
-                            <DataGridTemplateColumn Width="80" Header="Included">
+                            <DataGridTemplateColumn Width="80" Header="已包含">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <CheckBox IsChecked="{Binding Path=IsIncluded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 

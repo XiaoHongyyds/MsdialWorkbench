@@ -48,7 +48,7 @@ namespace CompMs.App.Msdial.View.Setting
             var filterItems = FILE_SELECTION_ITEMS.Append(WildCardSelectionItem.Instance).ToList();
             var ofd = new OpenFileDialog()
             {
-                Title = "Import analysis files",
+                Title = "导入分析文件",
                 RestoreDirectory = true,
                 Multiselect = true,
                 Filter = string.Join("|", filterItems),
@@ -67,16 +67,16 @@ namespace CompMs.App.Msdial.View.Setting
         private void SendQuery(string[]? files) {
             if (files is not null) {
                 if (files.Select(Path.GetDirectoryName).Distinct().Count() != 1) {
-                    MessageBox.Show("All analysis files should be placed in the same directory.",
-                                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("所有分析文件应放在同一目录中。",
+                                    "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
                 var unacceptableFiles = files.Where(f => !IsAccepted(f)).ToArray();
                 if (unacceptableFiles.Length > 0) {
-                    MessageBox.Show("The following file(s) cannot be converted because they are not acceptable raw files\n" +
+                    MessageBox.Show("以下文件不是受支持的原始文件，无法转换：\n" +
                         string.Join("\n", unacceptableFiles),
-                        "Unacceptable Files",
+                        "不支持的文件",
                         MessageBoxButton.OK,
                         MessageBoxImage.Warning);
                 }

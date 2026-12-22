@@ -39,7 +39,7 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
 
         public int Run(string input, string methodFile, string outputfolder) {
 
-            Console.WriteLine("Loading library files..");
+            Console.WriteLine("正在加载谱库与数据库文件...");
 
             //read query files and param
             if (File.Exists(input))
@@ -48,7 +48,7 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
                 this.queryFiles = FileStorageUtility.GetAnalysisFileBeanCollection(input);
 
             if (this.queryFiles == null || this.queryFiles.Count == 0) {
-                Console.WriteLine("The program cannot find any query file in your input folder.");
+                Console.WriteLine("输入文件夹中未找到任何查询文件。");
                 return -1;
             }
             this.param = MsFinderIniParcer.Read(methodFile);
@@ -70,11 +70,11 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
             workSpacePreparation();
             #region error messages
             if (this.adductPositiveResources == null) {
-                Console.WriteLine("Adduct positive resource is missing.");
+                Console.WriteLine("缺少正离子加合离子资源文件。");
                 return -1;
             }
             if (this.adductNegativeResources == null) {
-                Console.WriteLine("Adduct negative resource is missing.");
+                Console.WriteLine("缺少负离子加合离子资源文件。");
                 return -1;
             }
             //if (this.quickFormulaDB == null) {
@@ -82,35 +82,35 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
             //    return -1;
             //}
             if (this.productIonDB == null) {
-                Console.WriteLine("Product ion DB is missing.");
+                Console.WriteLine("缺少碎片离子数据库。");
                 return -1;
             }
             if (this.neutralLossDB == null) {
-                Console.WriteLine("Neutral loss DB is missing.");
+                Console.WriteLine("缺少中性丢失数据库。");
                 return -1;
             }
             if (this.fragmentOntologyDB == null) {
-                Console.WriteLine("Fragment ontology DB is missing.");
+                Console.WriteLine("缺少碎片本体数据库。");
                 return -1;
             }
             if (this.existFormulaDB == null) {
-                Console.WriteLine("Exist formula DB is missing.");
+                Console.WriteLine("缺少已有分子式数据库。");
                 return -1;
             }
             if (this.existStructureDB == null) {
-                Console.WriteLine("Exist structureDB DB is missing.");
+                Console.WriteLine("缺少已有结构数据库。");
                 return -1;
             }
             if (this.mineStructureDB == null) {
-                Console.WriteLine("Mine structure DB is missing.");
+                Console.WriteLine("缺少 MINEs 结构数据库。");
                 return -1;
             }
             if (this.eiFragmentDB == null) {
-                Console.WriteLine("EI fragment DB is missing.");
+                Console.WriteLine("缺少 EI 碎片数据库。");
                 return -1;
             }
             if (this.chemicalOntologies == null) {
-                Console.WriteLine("Chemical ontologies DB is missing.");
+                Console.WriteLine("缺少化学本体数据库。");
                 return -1;
             }
             #endregion
@@ -131,7 +131,7 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
                 }
             }
 
-            Console.WriteLine("Start processing..");
+            Console.WriteLine("开始处理...");
             //return privateExecute();
             return executeProcess();
         }
@@ -188,11 +188,11 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
                         }
 
                         if (!Console.IsOutputRedirected) {
-                            Console.Write("Structure prediction finished: {0} / {1}", progress, queryCount);
+                            Console.Write("结构预测进度: {0} / {1}", progress, queryCount);
                             Console.SetCursorPosition(0, Console.CursorTop);
                         }
                         else {
-                            Console.WriteLine("Structure prediction finished: {0} / {1}", progress, queryCount);
+                            Console.WriteLine("结构预测进度: {0} / {1}", progress, queryCount);
                         }
                     }
                 }
@@ -225,18 +225,18 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
                         progress++;
                         FormulaResultParcer.FormulaResultsWriter(file.FormulaFilePath, formulaResults);
                         if (!Console.IsOutputRedirected) {
-                            Console.Write("Formula prediction finished: {0} / {1}", progress, queryCount);
+                            Console.Write("分子式预测进度: {0} / {1}", progress, queryCount);
                             Console.SetCursorPosition(0, Console.CursorTop);
                         }
                         else {
-                            Console.WriteLine("Formula prediction finished: {0} / {1}", progress, queryCount);
+                            Console.WriteLine("分子式预测进度: {0} / {1}", progress, queryCount);
                         }
                     }
                 });
-                Console.WriteLine("Formula prediction completed.");
+                Console.WriteLine("分子式预测已完成。");
             }
             else {
-                Console.WriteLine("Formula prediction is skipped.");
+                Console.WriteLine("已跳过分子式预测。");
             }
 
             //structure predictions
@@ -273,17 +273,17 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
                 lock (syncObj) {
                     progress++;
                     if (!Console.IsOutputRedirected) {
-                        Console.Write("Structure prediction finished: {0} / {1}", progress, queryCount);
+                        Console.Write("结构预测进度: {0} / {1}", progress, queryCount);
                         Console.SetCursorPosition(0, Console.CursorTop);
                     }
                     else {
-                        Console.WriteLine("Structure prediction finished: {0} / {1}", progress, queryCount);
+                        Console.WriteLine("结构预测进度: {0} / {1}", progress, queryCount);
                     }
                 }
             });
-            Console.WriteLine("Structure prediction completed.");
+            Console.WriteLine("结构预测已完成。");
 
-            Console.WriteLine("Writing formula prediction results...");
+            Console.WriteLine("正在写入分子式预测结果...");
             progress = 0;
             using (var sw = new StreamWriter(this.outputFormulaPath, false, Encoding.ASCII)) {
 
@@ -307,11 +307,11 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
 
                     progress++;
                     if (!Console.IsOutputRedirected) {
-                        Console.Write("Writing formula prediction result finished: {0} / {1}", progress, queryCount);
+                        Console.Write("写入分子式预测结果进度: {0} / {1}", progress, queryCount);
                         Console.SetCursorPosition(0, Console.CursorTop);
                     }
                     else {
-                        Console.WriteLine("Writing formula prediction result finished: {0} / {1}", progress, queryCount);
+                        Console.WriteLine("写入分子式预测结果进度: {0} / {1}", progress, queryCount);
                     }
                 }
             }
@@ -320,7 +320,7 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
                 Console.WriteLine(diagnosticOpenError);
                 return -1;
             }
-            Console.WriteLine("Writing structure prediction results...");
+            Console.WriteLine("正在写入结构预测结果...");
             progress = 0;
             using (var sw = new StreamWriter(this.outputStructurePath, false, Encoding.ASCII)) {
                 if (this.diagnosticRun != null) sw.WriteLine(DiagnosticRuleExport.StructureHeader); else
@@ -359,11 +359,11 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
                     if (diagnosticQuery != null) this.diagnosticRun.Complete(diagnosticQuery);
                     progress++;
                     if (!Console.IsOutputRedirected) {
-                        Console.Write("Writing structure prediction result finished: {0} / {1}", progress, queryCount);
+                        Console.Write("写入结构预测结果进度: {0} / {1}", progress, queryCount);
                         Console.SetCursorPosition(0, Console.CursorTop);
                     }
                     else {
-                        Console.WriteLine("Writing structure prediction result finished: {0} / {1}", progress, queryCount);
+                        Console.WriteLine("写入结构预测结果进度: {0} / {1}", progress, queryCount);
                     }
                 }
             }

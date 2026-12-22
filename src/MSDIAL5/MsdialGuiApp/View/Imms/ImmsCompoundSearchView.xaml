@@ -58,13 +58,13 @@
                     </Style>
                 </StackPanel.Resources>
 
-                <TextBlock Text="Change annotation:"
+                <TextBlock Text="修改注释："
                            VerticalAlignment="Center"
                            Margin="8,0"/>
-                <Button Content="Confidence" Command="{Binding SetConfidenceCommand, Mode=OneTime}" Click="Ok_Click"/>
-                <Button Content="Unsettled" Command="{Binding SetUnsettledCommand, Mode=OneTime}" Click="Ok_Click"/>
-                <Button Content="Unknown" Command="{Binding SetUnknownCommand, Mode=OneTime}" Click="Ok_Click"/>
-                <Button Content="Close" Click="Cancel_Click"/>
+                <Button Content="置信度" Command="{Binding SetConfidenceCommand, Mode=OneTime}" Click="Ok_Click"/>
+                <Button Content="待确认" Command="{Binding SetUnsettledCommand, Mode=OneTime}" Click="Ok_Click"/>
+                <Button Content="未知" Command="{Binding SetUnknownCommand, Mode=OneTime}" Click="Ok_Click"/>
+                <Button Content="关闭" Click="Cancel_Click"/>
 
             </StackPanel>
                 <StackPanel Grid.Row="1" Margin="8,0,8,4">
@@ -124,7 +124,7 @@
                         </ToggleButton.Style>
                         <ToggleButton.Template>
                             <ControlTemplate TargetType="ToggleButton">
-                                <TextBlock Text="Advanced"
+                                <TextBlock Text="高级"
                                            TextDecorations="Underline"
                                            Foreground="{TemplateBinding Foreground}"/>
                             </ControlTemplate>
@@ -145,7 +145,7 @@
                 </StackPanel>
 
                 <Button Name="Button_ReAnalysis"
-                        Content="Search"
+                        Content="检索"
                         Command="{Binding SearchCommand, Mode=OneTime}"
                         Width="100" Height="25"
                         Margin="4"
@@ -260,7 +260,7 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <Label Content="Library information" FontStyle="Italic"
+                <Label Content="谱库信息" FontStyle="Italic"
                        HorizontalAlignment="Left" VerticalAlignment="Top"
                        Grid.Row="0"/>
                 <DataGrid Name="DataGrid_LibraryInformation"
@@ -279,16 +279,16 @@
                     </DataGrid.ColumnHeaderStyle>
 
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Library ID" Width="*" Binding="{Binding Path=LibraryID}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Name" Width="2*" Binding="{Binding Path=Name}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Adduct" Width="*" Binding="{Binding Path=AdductName}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Pre. m/z" Width="*" Binding="{Binding Path=PrecursorMz, StringFormat=N5}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Ccs" Width="*" Binding="{Binding Path=CollisionCrossSection, StringFormat=N3}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Dot prod." Width="*" Binding="{Binding Path=WeightedDotProduct, StringFormat=N2}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Rev. prod." Width="*" Binding="{Binding Path=ReverseDotProduct, StringFormat=N2}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Presense" Width="*" Binding="{Binding Path=Presence, StringFormat=N2}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Instrument" Width="*" Binding="{Binding Path=Instrument}" IsReadOnly="True" />
-                        <DataGridTextColumn Header="Comment" Width="2*" Binding="{Binding Path=Comment}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="谱库 ID" Width="*" Binding="{Binding Path=LibraryID}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="名称" Width="2*" Binding="{Binding Path=Name}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="加合离子" Width="*" Binding="{Binding Path=AdductName}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="母离子 m/z" Width="*" Binding="{Binding Path=PrecursorMz, StringFormat=N5}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="CCS" Width="*" Binding="{Binding Path=CollisionCrossSection, StringFormat=N3}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="点积得分" Width="*" Binding="{Binding Path=WeightedDotProduct, StringFormat=N2}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="反向点积" Width="*" Binding="{Binding Path=ReverseDotProduct, StringFormat=N2}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="检出率" Width="*" Binding="{Binding Path=Presence, StringFormat=N2}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="仪器" Width="*" Binding="{Binding Path=Instrument}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="备注" Width="2*" Binding="{Binding Path=Comment}" IsReadOnly="True" />
                     </DataGrid.Columns>
                 </DataGrid>
                 <Border Grid.Row="1" Background="#BFFFFFFF" IsHitTestVisible="False">
@@ -304,7 +304,7 @@
                     </Border.Style>
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                         <ProgressBar Width="120" Height="8" IsIndeterminate="True"/>
-                        <TextBlock Text="Searching..." HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                        <TextBlock Text="正在检索..." HorizontalAlignment="Center" Margin="0,8,0,0"/>
                     </StackPanel>
                 </Border>
             </Grid>

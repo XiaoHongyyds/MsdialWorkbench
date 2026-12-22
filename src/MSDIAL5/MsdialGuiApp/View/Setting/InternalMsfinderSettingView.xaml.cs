@@ -18,8 +18,8 @@ namespace CompMs.App.Msdial.View.Setting
         {
             var ofd = new OpenFileDialog
             {
-                Title = "Import your RT and InChIKey dictionary",
-                Filter = "Text file(*.txt)|*.txt;",
+                Title = "导入自定义 RT 与 InChIKey 词典",
+                Filter = "文本文件 (*.txt)|*.txt;",
                 RestoreDirectory = true,
                 Multiselect = false,
             };
@@ -34,8 +34,8 @@ namespace CompMs.App.Msdial.View.Setting
         {
             var ofd = new OpenFileDialog
             {
-                Title = "Import your RT and SMILES dictionary",
-                Filter = "Text file(*.txt)|*.txt",
+                Title = "导入自定义 RT 与 SMILES 词典",
+                Filter = "文本文件 (*.txt)|*.txt",
                 RestoreDirectory = true,
                 Multiselect = false,
             };
@@ -50,8 +50,8 @@ namespace CompMs.App.Msdial.View.Setting
         {
             var ofd = new OpenFileDialog
             {
-                Title = "Import your CCS, Adduct and InChIKey dictionary",
-                Filter = "Text file(*.txt)|*.txt",
+                Title = "导入自定义 CCS、加合离子与 InChIKey 词典",
+                Filter = "文本文件 (*.txt)|*.txt",
                 RestoreDirectory = true,
                 Multiselect = false,
             };

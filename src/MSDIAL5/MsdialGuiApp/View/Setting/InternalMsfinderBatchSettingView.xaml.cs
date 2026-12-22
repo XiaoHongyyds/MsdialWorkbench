@@ -9,7 +9,7 @@ namespace CompMs.App.Msdial.View.Setting {
         }
         private void Button_ExistProjectPath_Browse_Click(object sender, RoutedEventArgs e) {
             var fbd = new Graphics.Window.SelectFolderDialog {
-                Title = "Choose a folder which contains MS-FINDER project.",
+                Title = "选择包含 MS-FINDER 项目的文件夹。",
             };
             if (fbd.ShowDialog() == Graphics.Window.DialogResult.OK) {
                 TextBox_ExistProjectPath.Text = fbd.SelectedPath;

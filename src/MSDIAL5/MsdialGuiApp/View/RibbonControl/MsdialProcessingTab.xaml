@@ -6,40 +6,40 @@
            xmlns:vm="clr-namespace:CompMs.App.Msdial.ViewModel.Core"
            xmlns:commonmmvvm="clr-namespace:CompMs.CommonMVVM;assembly=CommonMVVM"
            mc:Ignorable="d" 
-           Header="Processing" KeyTip="P"
+           Header="处理" KeyTip="P"
            d:DataContext="{d:DesignInstance Type={x:Type vm:MainWindowVM}}" >
     <RibbonTab.Resources>
         <ResourceDictionary Source="pack://application:,,,/Msdial;component/View/MainWindowStyle.xaml"/>
     </RibbonTab.Resources>
-    <RibbonGroup Header="Data">
-        <RibbonButton Label="All processing (from peak detection)" LargeImageSource="{StaticResource All_process_is}"
+    <RibbonGroup Header="数据">
+        <RibbonButton Label="完整处理（从峰检测开始）" LargeImageSource="{StaticResource All_process_is}"
                       Command="{Binding ExecuteAllMethodProcessCommand}"
                       KeyTip="A">
             <RibbonButton.ToolTip>Reanalysis for all data processing.</RibbonButton.ToolTip>
         </RibbonButton>
-        <RibbonButton Label="Identification" LargeImageSource="{StaticResource From_annotation_process_is}"
+        <RibbonButton Label="化合物鉴定" LargeImageSource="{StaticResource From_annotation_process_is}"
                       Command="{Binding ExecuteIdentificationMethodProcessCommand}"
                       KeyTip="I">
             <RibbonButton.ToolTip>Reanalysis for peak identification.</RibbonButton.ToolTip>
         </RibbonButton>
-        <RibbonButton Label="Alignment" LargeImageSource="{StaticResource From_alignment_process_is}"
+        <RibbonButton Label="峰对齐" LargeImageSource="{StaticResource From_alignment_process_is}"
                       Command="{Binding ExecuteAlignmentMethodProcessCommand}"
                       KeyTip="L">
             <RibbonButton.ToolTip>Reanalysis for peak alignment.</RibbonButton.ToolTip>
         </RibbonButton>
-        <RibbonButton Label="Correlation-based deconvolution (LC-MS only)"
+        <RibbonButton Label="基于相关性的解卷积（仅 LC-MS）"
                       IsEnabled="False"
                       KeyTip="C">
             <RibbonButton.ToolTip>Correlation-based deconvolution</RibbonButton.ToolTip>
         </RibbonButton>
     </RibbonGroup>
-    <RibbonGroup Header="Post processing">
-        <RibbonButton Label="Amalgamation of different polarity peak list" LargeImageSource="{StaticResource Merging_pos_neg_data_is}"
+    <RibbonGroup Header="后处理">
+        <RibbonButton Label="不同极性峰列表合并" LargeImageSource="{StaticResource Merging_pos_neg_data_is}"
                       IsEnabled="False"
                       KeyTip="M">
             <RibbonButton.ToolTip>The adduct type can be evaluated by using different ion mode peak list.</RibbonButton.ToolTip>
         </RibbonButton>
-        <RibbonButton Label="Quant mass manager" LargeImageSource="{StaticResource Quant_mass_manager_is}"
+        <RibbonButton Label="定量离子管理" LargeImageSource="{StaticResource Quant_mass_manager_is}"
                       Command="{Binding Path=MethodViewModel.Value.AlignmentViewModel.Value.ShowQuantmassBrowserCommand, FallbackValue={x:Static commonmmvvm:NeverCommand.Instance}}"
                       KeyTip="Q">
             <RibbonButton.ToolTip>Users can define the quant masses for metabolic profiling in GC-MS project.</RibbonButton.ToolTip>

@@ -132,7 +132,7 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
 
            
 
-            Console.WriteLine("Preparing workspaces");
+            Console.WriteLine("正在准备工作空间");
             Parallel.Invoke(
             #region invoke
             () => {
@@ -205,11 +205,11 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
                         }
                     }
                     if (!Console.IsOutputRedirected) {
-                        Console.Write("Writing result finished: {0} / {1}", counter, rawdatas.Count);
+                        Console.Write("写入结果进度: {0} / {1}", counter, rawdatas.Count);
                         Console.SetCursorPosition(0, Console.CursorTop);
                     }
                     else {
-                        Console.WriteLine("Writing result finished: {0} / {1}", counter, rawdatas.Count);
+                        Console.WriteLine("写入结果进度: {0} / {1}", counter, rawdatas.Count);
                     }
                 }
             }

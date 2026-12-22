@@ -123,7 +123,7 @@ namespace CompMs.App.Msdial.View.PeakCuration
 
             // add Mobility
             var mobilityColumn = new DataGridTextColumn() {
-                Header = "Mobility",
+                Header = "离子淌度",
                 IsReadOnly = true,
                 CanUserSort = true,
                 Binding = new Binding("AlignedPeakPropertyBeanCollection.DriftTime") { StringFormat = "0.000" },
@@ -148,7 +148,7 @@ namespace CompMs.App.Msdial.View.PeakCuration
             dg.Columns.RemoveAt(2); // remove peak id column
 
             var idColumn = new DataGridTextColumn() { // add peak id column again
-                Header = "Master ID",
+                Header = "主 ID",
                 IsReadOnly = true,
                 CanUserSort = true,
                 Binding = new Binding("AlignedPeakPropertyBeanCollection.MasterPeakID") { StringFormat = "0" },

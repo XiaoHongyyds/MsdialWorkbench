@@ -35,7 +35,7 @@ namespace Rfx.Riken.OsakaUniv
             mainWindowVM.RawDataVM = new RawDataVM(mainWindowVM.DataStorageBean.RawData, mainWindowVM.AdductPositiveResources, mainWindowVM.AdductNegativeResources);
             mainWindowVM.EvaluateDiagnosticRules(mainWindowVM.DataStorageBean.RawData);
             if (mainWindowVM.DataStorageBean.RawData == null || mainWindowVM.DataStorageBean.RawData.Name == null) {
-                MessageBox.Show("Error in parsing your msp/mat file, and please check the format.", "Error", MessageBoxButton.OK);
+                MessageBox.Show("解析 MSP/MAT 文件出错，请检查文件格式。", "错误", MessageBoxButton.OK);
                 Mouse.OverrideCursor = null;
                 return;
             }

@@ -45,8 +45,8 @@ namespace Rfx.Riken.OsakaUniv
         {
             SaveFileDialog sfd = new SaveFileDialog();
             sfd.FileName = "*.png";
-            sfd.Filter = "PNG format(*.png)|*.png;|JPEG format(*.jpg)|*.jpg;|BMP format(*.bmp)|*.bmp;|TIFF format(*.tiff)|*.tiff;|GIF format(*.gif)|*.gif;|EMF format(*.emf)|*.emf;";
-            sfd.Title = "Save file dialog";
+            sfd.Filter = "PNG 图像 (*.png)|*.png;|JPEG 图像 (*.jpg)|*.jpg;|BMP 图像 (*.bmp)|*.bmp;|TIFF 图像 (*.tiff)|*.tiff;|GIF 图像 (*.gif)|*.gif;|EMF 矢量图 (*.emf)|*.emf;";
+            sfd.Title = "保存文件对话框";
             sfd.RestoreDirectory = true;
 
             if (sfd.ShowDialog(this) == true)
@@ -64,19 +64,19 @@ namespace Rfx.Riken.OsakaUniv
         {
             if (this.TextBox_ExportFilePath.Text == string.Empty)
             {
-                MessageBox.Show("Select an export file path.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("选择导出文件路径。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
             if (!double.TryParse(this.TextBox_HorizontalResolution.Text, out this.horizontalDpi))
             {
-                MessageBox.Show("Enter the dpi(Dots Per Inch) value for horizontal resolution.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("输入水平分辨率 DPI（每英寸点数）。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
             if (!double.TryParse(this.TextBox_VerticalResolution.Text, out this.verticalDpi))
             {
-                MessageBox.Show("Enter the dpi(Dots Per Inch) value for vertical resolution.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("输入垂直分辨率 DPI（每英寸点数）。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 

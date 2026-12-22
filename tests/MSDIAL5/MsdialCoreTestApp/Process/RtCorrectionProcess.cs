@@ -1,4 +1,4 @@
-using CompMs.App.MsdialConsole.Parser;
+﻿using CompMs.App.MsdialConsole.Parser;
 using CompMs.Common.Components;
 using CompMs.Common.DataObj;
 using CompMs.Common.Enum;
@@ -27,7 +27,7 @@ public sealed class RtCorrectionProcess
         IonMode ionMode,
         AcquisitionType acquisitionType) {
         if (inputPaths.Count == 0) {
-            Console.Error.WriteLine("At least one raw data input is required.");
+            Console.Error.WriteLine("至少需要一个原始数据输入。");
             return -1;
         }
         if (!libraryFile.Exists) {
@@ -47,7 +47,7 @@ public sealed class RtCorrectionProcess
 
         var rawFiles = ResolveRawFiles(inputPaths.Select(path => path.FullName));
         if (rawFiles.Count == 0) {
-            Console.Error.WriteLine("No supported raw data files were found.");
+            Console.Error.WriteLine("未找到受支持的原始数据文件。");
             return -1;
         }
 
@@ -93,7 +93,7 @@ public sealed class RtCorrectionProcess
         }
 
         if (successfulFiles == 0) {
-            Console.Error.WriteLine("RT correction EIC extraction failed for every input file.");
+            Console.Error.WriteLine("所有输入文件的 RT 校正 EIC 提取均失败。");
             return -1;
         }
         Console.WriteLine($"RT correction EIC audit CSV: {outputFile.FullName}");

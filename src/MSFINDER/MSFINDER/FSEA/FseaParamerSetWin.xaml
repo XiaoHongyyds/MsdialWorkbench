@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:Rfx.Riken.OsakaUniv;assembly=CommonMVVM"
         xmlns:common="clr-namespace:Riken.Metabolomics.Common.Query;assembly=Common"
         Name="FseaParameterSetView"
-        Title="FSEA parameter setting" Height="215" Width="420">
+        Title="FSEA 参数设置" Height="215" Width="420">
 
     <!--interaction trigers-->
     <i:Interaction.Triggers>
@@ -58,7 +58,7 @@
             <RowDefinition Height="40"/>
         </Grid.RowDefinitions>
 
-        <Label Content="Relative abundance cut off [%] (significant peak):" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" />
+        <Label Content="相对丰度阈值 [%]（显著峰）：" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" />
         <TextBox Name="TextBox_RelativeAbundanceCutoff" Grid.Row="0" 
                  HorizontalAlignment="Right" VerticalAlignment="Center" VerticalContentAlignment="Center" Width="120" Height="25" Margin="0,0,5,0">
             <TextBox.Text>
@@ -72,9 +72,9 @@
 
         <GroupBox Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
             <Grid>
-                <Label Content="Definition of 'nonsignificant' fragment ontologies: " HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5,0,0,0" />
+                <Label Content="“非显著”碎片本体定义：" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5,0,0,0" />
               
-                <RadioButton Content="Ontology space" 
+                <RadioButton Content="本体空间" 
                      Name="RadioButton_OntologySpace" 
                      Grid.Row="0"
                      IsChecked="{Binding Path=IsOntologySpace}" 
@@ -82,7 +82,7 @@
                      VerticalAlignment="Top" 
                      VerticalContentAlignment="Center" Margin="15,30,0,0" />
                 
-                <RadioButton Content="Reverse spectrum"
+                <RadioButton Content="镜像谱图"
                      Name="RadioButton_ReverseSpectrum" 
                      Grid.Row="0" 
                      IsChecked="{Binding Path=IsReverseSpectrum}" 
@@ -91,7 +91,7 @@
                      VerticalContentAlignment="Center" 
                      Margin="130,30,0,0" />
 
-                <RadioButton Content="Low abundance ions"
+                <RadioButton Content="低丰度离子"
                      Name="RadioButton_LowAbundanceIons" 
                      Grid.Row="0" 
                      IsChecked="{Binding Path=IsLowAbundanceIons}" 
@@ -102,7 +102,7 @@
             </Grid>
         </GroupBox>
 
-        <Label Content="Fisher's exact test P-value cut off [%]: " Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" />
+        <Label Content="Fisher 精确检验 P 值阈值 [%]：" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" />
         <TextBox Name="TextBox_PvalueCutOff" Grid.Row="2"
                  HorizontalAlignment="Right" VerticalAlignment="Center" VerticalContentAlignment="Center" Width="120" Height="25" Margin="0,0,5,0">
             <TextBox.Text>
@@ -114,7 +114,7 @@
             </TextBox.Text>
         </TextBox>
 
-        <Button x:Name="Button_Run" Content="Set" 
+        <Button x:Name="Button_Run" Content="设置" 
                 Command="{Binding Set}" 
                 CommandParameter="{Binding ElementName=FseaParameterSetView}"
                 Grid.Row="3" 
@@ -124,7 +124,7 @@
                 Width="70" Margin="5,5,80,5" />
 
         <Button x:Name="Button_Cancel" 
-                Content="Cancel" 
+                Content="取消" 
                 Command="{Binding Cancel}" 
                 CommandParameter="{Binding ElementName=FseaParameterSetView}"
                 Grid.Row="3"

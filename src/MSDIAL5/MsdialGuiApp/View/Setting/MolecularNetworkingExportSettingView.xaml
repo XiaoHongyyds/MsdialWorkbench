@@ -9,7 +9,7 @@
         xmlns:converter="clr-namespace:CompMs.CommonMVVM.Converter;assembly=CommonMVVM"
         d:DataContext="{d:DesignInstance Type={x:Type vm:MolecularNetworkingExportSettingViewModel}}"
         mc:Ignorable="d"
-        Title="Export setting of molecular spectrum networking data" Height="710" Width="465">
+        Title="分子质谱网络数据导出设置" Height="710" Width="465">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="44*"/>
@@ -22,7 +22,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <ui:ExecutableBar Label="Export folder path:"
+        <ui:ExecutableBar Label="导出文件夹路径："
                               LabelWidth="110"
                               ButtonContent="Browse"
                               Command="ApplicationCommands.Open" 
@@ -46,11 +46,11 @@
                Name="Label_Explanation"
                VerticalAlignment="Center" Margin="10,0,0,0" Grid.ColumnSpan="2">
             <TextBlock TextWrapping="WrapWithOverflow">
-                *The output files can be imported by cytoscape.
+                *输出文件可导入 Cytoscape 查看。
             </TextBlock>
         </Label>
 
-        <Button x:Name="Button_Run" Content="Run" 
+        <Button x:Name="Button_Run" Content="运行" 
                 Click="Run_Click"
                 Command="{Binding MolecularNetworkingAsyncCommand, Mode=OneTime}" 
                 Grid.Row="2" 
@@ -60,7 +60,7 @@
                 Width="70" Margin="212,0,0,0" Grid.Column="1" />
 
         <Button x:Name="Button_Cancel" 
-                Content="Cancel" 
+                Content="取消" 
                 Command="ApplicationCommands.Close"
                 Grid.Row="2"
                 HorizontalAlignment="Left" 

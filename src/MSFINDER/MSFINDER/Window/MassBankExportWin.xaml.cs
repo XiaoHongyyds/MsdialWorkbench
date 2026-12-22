@@ -1,4 +1,4 @@
-using CompMs.Common.Parser;
+﻿using CompMs.Common.Parser;
 using CompMs.MsdialCore.Export;
 using Riken.Metabolomics.MsfinderCommon.Export;
 using Riken.Metabolomics.MsfinderCommon.Query;
@@ -33,7 +33,7 @@ namespace Rfx.Riken.OsakaUniv
 
         private void Button_Browse_Click(object sender, RoutedEventArgs e) {
             using (var fbd = new System.Windows.Forms.FolderBrowserDialog()) {
-                fbd.Description = "Select a folder to export the MassBank records to";
+                fbd.Description = "选择导出 MassBank 记录的文件夹";
                 fbd.SelectedPath = Directory.Exists(vm.ExportFolder) ? vm.ExportFolder : Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
                 if (fbd.ShowDialog() == System.Windows.Forms.DialogResult.OK) {
                     vm.ExportFolder = fbd.SelectedPath;
@@ -54,14 +54,14 @@ namespace Rfx.Riken.OsakaUniv
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is InvalidOperationException || ex is ArgumentException || ex is NotSupportedException) {
                 Mouse.OverrideCursor = null;
-                MessageBox.Show(this, "MassBank records were not exported: " + ex.Message, "MassBank export", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(this, "MassBank 记录未导出：" + ex.Message, "MassBank 导出", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
             finally {
                 Mouse.OverrideCursor = null;
             }
             var image = summary.Written == 0 || summary.OtherRecords > 0 ? MessageBoxImage.Warning : MessageBoxImage.Information;
-            MessageBox.Show(this, summary.ToMessage(folder), "MassBank export", MessageBoxButton.OK, image);
+            MessageBox.Show(this, summary.ToMessage(folder), "MassBank 导出", MessageBoxButton.OK, image);
             DialogResult = true;
         }
     }

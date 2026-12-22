@@ -15,10 +15,10 @@
     <UserControl.ContextMenu>
         <ContextMenu>
             <MenuItem
-                Header="Save image as .."
+                Header="图像另存为..."
                 Click="contextMenu_SaveImageAs_Click" />
             <MenuItem
-                Header="Copy image as .."
+                Header="复制图像为..."
                 Click="contextMenu_CopyImageAs_Click" />
         </ContextMenu>
     </UserControl.ContextMenu>
@@ -78,9 +78,9 @@
                          HorizontalOffset="{Binding FocusedPoint.X}"
                          VerticalOffset="{Binding FocusedPoint.Y}" >
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="Sample = " />
+                        <TextBlock Text="样品 = " />
                         <TextBlock Text="{Binding FocusedItem.FileName}" />
-                        <TextBlock Text=", Metabolite = " />
+                        <TextBlock Text="，代谢物 = " />
                         <TextBlock Text="{Binding FocusedItem.MetaboliteName}" />
                     </StackPanel>
                 </ToolTip>

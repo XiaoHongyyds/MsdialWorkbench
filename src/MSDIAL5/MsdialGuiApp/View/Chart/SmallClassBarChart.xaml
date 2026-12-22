@@ -31,7 +31,7 @@
                     </ToolTip>
                 </bar:BarControl.ToolTip>
             </bar:BarControl>
-            <TextBlock Text="Loading" Visibility="{Binding Collection.IsLoading.Value, Converter={StaticResource BooleanToVisibility}}"/>
+            <TextBlock Text="正在加载" Visibility="{Binding Collection.IsLoading.Value, Converter={StaticResource BooleanToVisibility}}"/>
         </Grid>
     </Border>
 </UserControl>

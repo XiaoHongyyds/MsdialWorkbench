@@ -116,7 +116,7 @@ namespace CompMs.App.Msdial.ViewModel.Chart
                     }
                 })
                 {
-                    Title = "Save spectra",
+                    Title = "保存谱图",
                     Filter = filter,
                     RestoreDirectory = true,
                     AddExtension = true,

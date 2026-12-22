@@ -8,7 +8,7 @@
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         mc:Ignorable="d"
         Name="ProteinEnzymeSetView"
-        Title="Setting for protein digestion enzymes" Height="400" Width="600">
+        Title="蛋白酶解设置" Height="400" Width="600">
     <Window.Resources>
         <ResourceDictionary Source="/View/MainWindowStyle.xaml"/>
     </Window.Resources>
@@ -44,12 +44,12 @@
                 </Style>
             </Grid.Resources>
 
-            <TextBlock Text="Available enzymes for digestion"
+            <TextBlock Text="可用酶解蛋白酶"
                        Grid.Row="0" Grid.Column="0"/>
             <ListBox ItemsSource="{Binding SelectedFrom}"
                      Grid.Row="1" Grid.Column="0"/>
 
-            <TextBlock Text="Selected enzymes"
+            <TextBlock Text="已选蛋白酶"
                        Grid.Row="0" Grid.Column="2"/>
             <ListBox ItemsSource="{Binding SelectedTo}"
                      Grid.Row="1" Grid.Column="2"/>
@@ -61,13 +61,13 @@
                         <Setter Property="Margin" Value="8,4"/>
                     </Style>
                 </StackPanel.Resources>
-                <Button Content="Add all &gt;&gt;"
+                <Button Content="全部添加 &gt;&gt;"
                         Command="{Binding AddAllItemsCommand}"/>
-                <Button Content="Add -&gt;"
+                <Button Content="添加 -&gt;"
                         Command="{Binding AddItemsCommand}"/>
-                <Button Content="&lt;- Remove"
+                <Button Content="&lt;- 移除"
                         Command="{Binding RemoveItemsCommand}"/>
-                <Button Content="&lt;&lt; Remove all"
+                <Button Content="&lt;&lt; 全部移除"
                         Command="{Binding RemoveAllItemsCommand}"/>
             </StackPanel>
 
@@ -77,7 +77,7 @@
                     Margin="4"
                     Grid.Row="1">
 
-            <Label Content="Max missed cleavage: " VerticalAlignment="Center" />
+            <Label Content="最大漏切数：" VerticalAlignment="Center" />
             <TextBox Text="{Binding MaxMissedCleavage, Mode=TwoWay}"
                      Width="100"
                      VerticalContentAlignment="Center" />
@@ -88,7 +88,7 @@
                     HorizontalAlignment="Right"
                     Margin="4"
                     Grid.Row="2">
-            <Button Content="Apply"
+            <Button Content="应用"
                     Command="{Binding SetCommand}"
                     Width="64">
                 <i:Interaction.Triggers>
@@ -98,7 +98,7 @@
                 </i:Interaction.Triggers>
 
             </Button>
-            <Button Content="Cancel"
+            <Button Content="取消"
                     Click="Button_Cancel_Click"
                     Width="64"
                     Margin="8,0,0,0"/>

@@ -70,24 +70,24 @@
         </Grid.Resources>
         <Grid.ContextMenu>
             <ContextMenu>
-                <MenuItem Header="Save view image as...">
-                    <MenuItem Header="Save as emf"
+                <MenuItem Header="视图图像另存为...">
+                    <MenuItem Header="保存为 EMF"
                               Command="{x:Static graphio:SaveImageAsCommand.EmfInstance}"
                               CommandParameter="{Binding Data, Source={StaticResource ViewRoot}}"/>
-                    <MenuItem Header="Save as png"
+                    <MenuItem Header="保存为 PNG"
                               Command="{StaticResource SaveImageCommand}"
                               CommandParameter="{Binding Data, Source={StaticResource ViewRoot}}"/>
                 </MenuItem>
-                <MenuItem Header="Copy view image as...">
-                    <MenuItem Header="Copy as emf"
+                <MenuItem Header="复制视图图像为...">
+                    <MenuItem Header="复制为 EMF"
                               Command="{x:Static graphio:CopyImageAsCommand.EmfInstance}"
                               CommandParameter="{Binding Data, Source={StaticResource ViewRoot}}"/>
-                    <MenuItem Header="Copy as png"
+                    <MenuItem Header="复制为 PNG"
                               Command="{StaticResource CopyImageCommand}"
                               CommandParameter="{Binding Data, Source={StaticResource ViewRoot}}"/>
                 </MenuItem>
                 <Separator/>
-                <MenuItem Header="Save current layout"
+                <MenuItem Header="保存当前布局"
                           Command="{Binding SerializeLayoutCommand, Mode=OneTime}"
                           CommandParameter="{Binding Data.Containers, Source={StaticResource ContentsProxy}}"/>
                 <!--
@@ -187,13 +187,13 @@
                                         </Grid>
                                         <chart:SimpleChartControl.ContextMenu>
                                             <ContextMenu>
-                                                <MenuItem Header="Show ms spectrum"
+                                                <MenuItem Header="显示 MS 谱图"
                                                           Command="{Binding ShowAccumulatedMs1SpectrumCommand}"/>
-                                                <MenuItem Header="Show ms/ms spectrum"
+                                                <MenuItem Header="显示 MS/MS 谱图"
                                                           ItemsSource="{Binding AccumulatedMs2SpectrumViewModels.Value}">
                                                     <MenuItem.Resources>
                                                         <DataTemplate DataType="{x:Type msResult:AccumulatedMs2SpectrumViewModel}">
-                                                            <TextBlock Text="All ms/ms"/>
+                                                            <TextBlock Text="全部 MS/MS"/>
                                                         </DataTemplate>
                                                         <DataTemplate DataType="{x:Type msResult:AccumulatedExtractedMs2SpectrumViewModel}">
                                                             <TextBlock>
@@ -202,7 +202,7 @@
                                                         </DataTemplate>
                                                         <DataTemplate DataType="{x:Type msResult:AccumulatedSpecificExperimentMS2SpectrumViewModel}">
                                                             <TextBlock>
-                                                                Experiment ID: <Run Text="{Binding ExperimentID, Mode=OneTime}"/>
+                                                                实验 ID： <Run Text="{Binding ExperimentID, Mode=OneTime}"/>
                                                             </TextBlock>
                                                         </DataTemplate>
                                                     </MenuItem.Resources>
@@ -214,41 +214,41 @@
                                                     </MenuItem.ItemContainerStyle>
                                                 </MenuItem>
                                                 <Separator/>
-                                                <MenuItem Header="Save image as...">
-                                                    <MenuItem Header="Save as emf"
+                                                <MenuItem Header="图像另存为...">
+                                                    <MenuItem Header="保存为 EMF"
                                                               Command="{x:Static graphio:SaveImageAsCommand.EmfInstance}"
                                                               CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                                                    <MenuItem Header="Save as png"
+                                                    <MenuItem Header="保存为 PNG"
                                                               Command="{StaticResource SaveImageCommand}"
                                                               CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                                                 </MenuItem>
-                                                <MenuItem Header="Copy image as...">
-                                                    <MenuItem Header="Copy as emf"
+                                                <MenuItem Header="复制图像为...">
+                                                    <MenuItem Header="复制为 EMF"
                                                               Command="{x:Static graphio:CopyImageAsCommand.EmfInstance}"
                                                               CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                                                    <MenuItem Header="Copy as png"
+                                                    <MenuItem Header="复制为 PNG"
                                                               Command="{StaticResource CopyImageCommand}"
                                                               CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                                                 </MenuItem>
-                                                <MenuItem Header="Save view image as...">
-                                                    <MenuItem Header="Save as emf"
+                                                <MenuItem Header="视图图像另存为...">
+                                                    <MenuItem Header="保存为 EMF"
                                                               Command="{x:Static graphio:SaveImageAsCommand.EmfInstance}"
                                                               CommandParameter="{Binding Data, Source={StaticResource ViewRoot}}"/>
-                                                    <MenuItem Header="Save as png"
+                                                    <MenuItem Header="保存为 PNG"
                                                               Command="{StaticResource SaveImageCommand}"
                                                               CommandParameter="{Binding Data, Source={StaticResource ViewRoot}}"/>
                                                 </MenuItem>
-                                                <MenuItem Header="Copy view image as...">
-                                                    <MenuItem Header="Copy as emf"
+                                                <MenuItem Header="复制视图图像为...">
+                                                    <MenuItem Header="复制为 EMF"
                                                               Command="{x:Static graphio:CopyImageAsCommand.EmfInstance}"
                                                               CommandParameter="{Binding Data, Source={StaticResource ViewRoot}}"/>
-                                                    <MenuItem Header="Copy as png"
+                                                    <MenuItem Header="复制为 PNG"
                                                               Command="{StaticResource CopyImageCommand}"
                                                               CommandParameter="{Binding Data, Source={StaticResource ViewRoot}}"/>
                                                 </MenuItem>
                                                 <Separator/>
-                                                <MenuItem Header="Copy as table" Command="{Binding CopyAsTableCommand, Mode=OneTime}"/>
-                                                <MenuItem Header="Save as table" Command="{Binding SaveAsTableCommand, Mode=OneTime}"/>
+                                                <MenuItem Header="复制为表格" Command="{Binding CopyAsTableCommand, Mode=OneTime}"/>
+                                                <MenuItem Header="保存为表格" Command="{Binding SaveAsTableCommand, Mode=OneTime}"/>
                                             </ContextMenu>
                                         </chart:SimpleChartControl.ContextMenu>
                                     </chart:SimpleChartControl>
@@ -259,16 +259,16 @@
                                                     DockPanel.Dock="Bottom">
                                             <Button Content="+" Command="{Binding SetMainRangeCommand, Mode=OneTime}" Width="32" Margin="4"/>
                                             <Button Content="-" Command="{Binding SetSubtractRangeCommand, Mode=OneTime}" Width="32" Margin="4"/>
-                                            <Button Content="Reset" Command="{Binding RemoveRangesCommand, Mode=OneTime}" Width="64" Margin="4"/>
+                                            <Button Content="重置" Command="{Binding RemoveRangesCommand, Mode=OneTime}" Width="64" Margin="4"/>
                                         </StackPanel>
                                         <StackPanel DataContext="{Binding ChromatogramsViewModel.Value}"
                                                     Orientation="Horizontal"
                                                     HorizontalAlignment="Left"
                                                     DockPanel.Dock="Top">
-                                            <Button Content="Show all" Command="{Binding ShowAllCommand, Mode=OneTime}" Width="64" Margin="4"
-                                                    ToolTip="Show all chromatograms"/>
-                                            <Button Content="Hide all" Command="{Binding HideAllCommand, Mode=OneTime}" Width="64" Margin="4"
-                                                    ToolTip="Hide all chromatograms"/>
+                                            <Button Content="全部显示" Command="{Binding ShowAllCommand, Mode=OneTime}" Width="64" Margin="4"
+                                                    ToolTip="显示所有色谱图"/>
+                                            <Button Content="全部隐藏" Command="{Binding HideAllCommand, Mode=OneTime}" Width="64" Margin="4"
+                                                    ToolTip="隐藏所有色谱图"/>
                                         </StackPanel>
                                         <ScrollViewer VerticalScrollBarVisibility="Auto"
                                                       HorizontalScrollBarVisibility="Disabled">
@@ -325,7 +325,7 @@
                                                     Margin="4">
                                             <CheckBox Content="TIC" IsChecked="{Binding InsertTic.Value}"/>
                                             <CheckBox Content="BPC" IsChecked="{Binding InsertBpc.Value}"/>
-                                            <CheckBox Content="Highest peak m/z's EIC" IsChecked="{Binding InsertHighestEic.Value}"/>
+                                            <CheckBox Content="最高峰 m/z 的 EIC" IsChecked="{Binding InsertHighestEic.Value}"/>
                                         </StackPanel>
 
                                         <StackPanel Orientation="Horizontal"
@@ -364,7 +364,7 @@
 
                                         <DataGrid.Columns>
 
-                                            <DataGridTemplateColumn Width="1*" Header="Name" IsReadOnly="False" ClipboardContentBinding="{Binding Path=Title.Value, BindingGroupName=EicCell}">
+                                            <DataGridTemplateColumn Width="1*" Header="名称" IsReadOnly="False" ClipboardContentBinding="{Binding Path=Title.Value, BindingGroupName=EicCell}">
                                                 <DataGridTemplateColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <TextBox Name="TextBox_EicName" Style="{StaticResource ResourceKey=ToolTipErrorStyle}" Text="{Binding Path=Title.Value, UpdateSourceTrigger=PropertyChanged, BindingGroupName=EicCell}" VerticalContentAlignment="Center"
@@ -382,7 +382,7 @@
                                             </DataGridTemplateColumn>
 
                                             <DataGridTemplateColumn SortMemberPath="Mass.Value" Width="1*" 
-                                                                    Header="Exact mass" IsReadOnly="False" ClipboardContentBinding="{Binding Path=Mass.Value, BindingGroupName=EicCell}">
+                                                                    Header="精确质量" IsReadOnly="False" ClipboardContentBinding="{Binding Path=Mass.Value, BindingGroupName=EicCell}">
                                                 <DataGridTemplateColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <!-- The TextBox takes no mouse input, so the Grid shows the error as a tool tip. -->
@@ -405,7 +405,7 @@
                                             </DataGridTemplateColumn>
 
                                             <DataGridTemplateColumn SortMemberPath="MassTolerance.Value" Width="*" 
-                                                                    Header="Mass tolerance [Da]" IsReadOnly="False" ClipboardContentBinding="{Binding Path=MassTolerance.Value, BindingGroupName=EicCell}">
+                                                                    Header="质量容差 [Da]" IsReadOnly="False" ClipboardContentBinding="{Binding Path=MassTolerance.Value, BindingGroupName=EicCell}">
                                                 <DataGridTemplateColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <Grid Background="Transparent" ToolTip="{Binding Path=(Validation.Errors)/ErrorContent, ElementName=TextBox_MassTolerance}">
@@ -432,7 +432,7 @@
                                                         <Button Content="&#x2715;"
                                                                 Command="{Binding DataContext.ClearRowCommand, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}"
                                                                 CommandParameter="{Binding}"
-                                                                ToolTip="Clear this row"
+                                                                ToolTip="清空此行"
                                                                 Focusable="False"
                                                                 Foreground="Gray"
                                                                 Background="Transparent"
@@ -448,8 +448,8 @@
                                     <!-- The keys for undo and redo, which nothing else on the tab shows. -->
                                     <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Margin="8,0" Grid.Row="2"
                                                 TextElement.Foreground="Gray" TextElement.FontSize="11">
-                                        <TextBlock Text="Ctrl+Z: Undo"/>
-                                        <TextBlock Text="Ctrl+Y: Redo"/>
+                                        <TextBlock Text="Ctrl+Z：撤销"/>
+                                        <TextBlock Text="Ctrl+Y：重做"/>
                                     </StackPanel>
 
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="2">
@@ -461,8 +461,8 @@
                                                 <Setter Property="Margin" Value="8,0"/>
                                             </Style>
                                         </StackPanel.Resources>
-                                        <Button Content="Apply" Command="{Binding ApplyCommand, Mode=OneTime}"/>
-                                        <Button Content="Clear" Command="{Binding ClearCommand, Mode=OneTime}"/>
+                                        <Button Content="应用" Command="{Binding ApplyCommand, Mode=OneTime}"/>
+                                        <Button Content="清空" Command="{Binding ClearCommand, Mode=OneTime}"/>
                                     </StackPanel>
                                 </Grid>
                             </DataTemplate>
@@ -479,12 +479,12 @@
                                     <StackPanel Orientation="Horizontal"
                                                 HorizontalAlignment="Left"
                                                 DockPanel.Dock="Bottom">
-                                        <Button Content="Detect" Command="{Binding DetectPeaksCommand, Mode=OneTime}" Width="64" Margin="8"/>
-                                        <Button Content="Manual" Command="{Binding AddPeaksCommand, Mode=OneTime}" Width="64" Margin="8"/>
-                                        <Button Content="Reset" Command="{Binding ResetPeaksCommand, Mode=OneTime}" Width="64" Margin="8"/>
-                                        <Button Content="Export" Command="{Binding ExportPeaksCommand, Mode=OneTime}" Width="64" Margin="8"/>
+                                        <Button Content="检测" Command="{Binding DetectPeaksCommand, Mode=OneTime}" Width="64" Margin="8"/>
+                                        <Button Content="手动" Command="{Binding AddPeaksCommand, Mode=OneTime}" Width="64" Margin="8"/>
+                                        <Button Content="重置" Command="{Binding ResetPeaksCommand, Mode=OneTime}" Width="64" Margin="8"/>
+                                        <Button Content="导出" Command="{Binding ExportPeaksCommand, Mode=OneTime}" Width="64" Margin="8"/>
                                     </StackPanel>
-                                    <CheckBox Content="Show label"
+                                    <CheckBox Content="显示标签"
                                               IsChecked="{Binding VisiblePeakLabel.Value, Mode=TwoWay}"
                                               Grid.Row="1"/>
                                     <ScrollViewer Grid.Row="2">
@@ -514,7 +514,7 @@
                                                                                 </MultiBinding>
                                                                             </TextBlock.Text>
                                                                         </TextBlock>
-                                                                        <Button Content="Remove"
+                                                                        <Button Content="移除"
                                                                                 Command="{Binding Data, Source={StaticResource RemovePeakCommand}}"
                                                                                 CommandParameter="{Binding Mode=OneTime}"/>
                                                                     </StackPanel>

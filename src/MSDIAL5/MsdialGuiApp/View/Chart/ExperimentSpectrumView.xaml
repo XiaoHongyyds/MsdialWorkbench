@@ -13,7 +13,7 @@
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type={x:Type vm:ExperimentSpectrumViewModel}}"
         behavior:SuppressContextMenuBehavior.IsEnabled="True"
-        Title="ExperimentSpectrum" Height="800" Width="800">
+        Title="实验谱图" Height="800" Width="800">
     <Window.InputBindings>
         <KeyBinding Gesture="Ctrl+A" Command="{Binding AccumulateSpectrumCommand, Mode=OneTime}"/>
         <KeyBinding Gesture="Ctrl+S" Command="{Binding SaveSpectraAsNistCommand, Mode=OneTime}"/>
@@ -60,32 +60,32 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <StackPanel Orientation="Horizontal">
-            <Button Content="Accumulate" Command="{Binding AccumulateSpectrumCommand, Mode=OneTime}" Margin="8"/>
-            <Button Content="Save MS/MS spectrum" Command="{Binding SaveSpectraAsNistCommand, Mode=OneTime}" Margin="8"/>
+            <Button Content="累加" Command="{Binding AccumulateSpectrumCommand, Mode=OneTime}" Margin="8"/>
+            <Button Content="保存 MS/MS 谱图" Command="{Binding SaveSpectraAsNistCommand, Mode=OneTime}" Margin="8"/>
         </StackPanel>
         
         <chart:RangeSelectableChromatogramView DataContext="{Binding RangeSelectableChromatogramViewModel}"
                                                Grid.Row="1"/>
 
-        <GroupBox Header="MS spectrum"
+        <GroupBox Header="MS 谱图"
                   BorderThickness="0"
                   Grid.Row="2">
             <resvw:SummarizedSpectrumView DataContext="{Binding Ms1Spectrum.Value}" Height="200">
                 <resvw:SummarizedSpectrumView.ContextMenu>
                     <ContextMenu>
-                        <MenuItem Header="Save image as...">
-                            <MenuItem Header="Save as emf"
+                        <MenuItem Header="图像另存为...">
+                            <MenuItem Header="保存为 EMF"
                                       Command="{x:Static io:SaveImageAsCommand.EmfInstance}"
                                       CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                            <MenuItem Header="Save as png"
+                            <MenuItem Header="保存为 PNG"
                                       Command="{x:Static io:SaveImageAsCommand.PngInstance}"
                                       CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                         </MenuItem>
-                        <MenuItem Header="Copy image as...">
-                            <MenuItem Header="Copy as emf"
+                        <MenuItem Header="复制图像为...">
+                            <MenuItem Header="复制为 EMF"
                                       Command="{x:Static io:CopyImageAsCommand.EmfInstance}"
                                       CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                            <MenuItem Header="Copy as png"
+                            <MenuItem Header="复制为 PNG"
                                       Command="{x:Static io:CopyImageAsCommand.BitmapInstance}"
                                       CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                         </MenuItem>
@@ -93,7 +93,7 @@
                 </resvw:SummarizedSpectrumView.ContextMenu>
             </resvw:SummarizedSpectrumView>
         </GroupBox>
-        <GroupBox Header="MS/MS spectrum"
+        <GroupBox Header="MS/MS 谱图"
                   BorderThickness="0"
                   Grid.Row="3">
             <GroupBox.Resources>
@@ -110,22 +110,22 @@
                 </gchart:MultiChart.Resources>
                 <gchart:MultiChart.ContextMenu>
                     <ContextMenu>
-                        <MenuItem Header="Save spectra as nist format"
+                        <MenuItem Header="谱图另存为 NIST 格式"
                                   Command="{Binding SaveSpectraAsNistCommand, Mode=OneTime}"
                                   InputGestureText="Ctrl+S"/>
-                        <MenuItem Header="Save image as...">
-                            <MenuItem Header="Save as emf"
+                        <MenuItem Header="图像另存为...">
+                            <MenuItem Header="保存为 EMF"
                                       Command="{x:Static io:SaveImageAsCommand.EmfInstance}"
                                       CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                            <MenuItem Header="Save as png"
+                            <MenuItem Header="保存为 PNG"
                                       Command="{x:Static io:SaveImageAsCommand.PngInstance}"
                                       CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                         </MenuItem>
-                        <MenuItem Header="Copy image as...">
-                            <MenuItem Header="Copy as emf"
+                        <MenuItem Header="复制图像为...">
+                            <MenuItem Header="复制为 EMF"
                                       Command="{x:Static io:CopyImageAsCommand.EmfInstance}"
                                       CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                            <MenuItem Header="Copy as png"
+                            <MenuItem Header="复制为 PNG"
                                       Command="{x:Static io:CopyImageAsCommand.BitmapInstance}"
                                       CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                         </MenuItem>

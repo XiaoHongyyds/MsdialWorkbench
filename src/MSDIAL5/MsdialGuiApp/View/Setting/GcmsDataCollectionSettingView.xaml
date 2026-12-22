@@ -45,26 +45,26 @@
             </StackPanel.Resources>
             <GroupBox>
                 <GroupBox.Header>
-                    <TextBlock Text="Mass scan range" FontStyle="Italic"/>
+                    <TextBlock Text="质量扫描范围" FontStyle="Italic"/>
                 </GroupBox.Header>
                 <StackPanel>
                     <ui:LabeledContent PrependLabel="Mass range begin:"
                                        AppendLabel="Da">
                         <TextBox Text="{Binding MassRange.Begin.Value}"
                                  IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"
-                                 ToolTip="You can remove un-wanted mass range."/>
+                                 ToolTip="可过滤不需要的质量范围。"/>
                     </ui:LabeledContent>
                     <ui:LabeledContent PrependLabel="Mass range end:"
                                        AppendLabel="Da">
                         <TextBox Text="{Binding MassRange.End.Value}"
                                  IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"
-                                 ToolTip="You can remove un-wanted mass range."/>
+                                 ToolTip="可过滤不需要的质量范围。"/>
                     </ui:LabeledContent>
                 </StackPanel>
             </GroupBox>
         </StackPanel>
 
-        <Expander Header="Advanced"
+        <Expander Header="高级"
                   HorizontalAlignment="Stretch" 
                   VerticalAlignment="Top" 
                   ExpandDirection="Down"
@@ -82,26 +82,26 @@
                                            AppendLabel="min">
                             <TextBox Text="{Binding RtRange.Begin.Value}"
                                      IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"
-                                     ToolTip="You can remove un-wanted retention time range."/>
+                                     ToolTip="可过滤不需要的保留时间范围。"/>
                         </ui:LabeledContent>
                         <ui:LabeledContent PrependLabel="Retention time end:"
                                            AppendLabel="min">
                             <TextBox Text="{Binding RtRange.End.Value}"
                                      IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"
-                                     ToolTip="You can remove un-wanted retention time range."/>
+                                     ToolTip="可过滤不需要的保留时间范围。"/>
                         </ui:LabeledContent>
                     </StackPanel>
                 </GroupBox>
 
                 <GroupBox>
                     <GroupBox.Header>
-                        <TextBlock Text="Multithreading" FontStyle="Italic"/>
+                        <TextBlock Text="多线程" FontStyle="Italic"/>
                     </GroupBox.Header>
                     <StackPanel>
                         <ui:LabeledContent PrependLabel="Number of threads:">
                             <TextBox Text="{Binding NumberOfThreads.Value}"
                                      IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"
-                                     ToolTip="This is one of parameters for peak detections. 1-2 is better for a laptop."/>
+                                     ToolTip="峰检测并行/性能参数，普通笔记本推荐 1-2。"/>
                         </ui:LabeledContent>
                     </StackPanel>
                 </GroupBox>

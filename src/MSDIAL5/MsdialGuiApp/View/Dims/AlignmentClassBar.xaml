@@ -30,9 +30,9 @@
                 <bar:BarControl.ToolTip>
                     <ToolTip DataContext="{Binding PlacementTarget, RelativeSource={RelativeSource Self}}">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="Class:"/>
+                            <TextBlock Text="组别："/>
                             <TextBlock Text="{Binding FocusedItem.Class}"/>
-                            <TextBlock Text="Height:"/>
+                            <TextBlock Text="峰高："/>
                             <TextBlock Text="{Binding FocusedItem.Height}"/>
                         </StackPanel>
                     </ToolTip>

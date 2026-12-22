@@ -162,7 +162,7 @@ namespace CompMs.App.MsdialConsole.Process
             param.TextDbSearchParam.IsUseCcsForAnnotationFiltering = true;
 
             RawMeasurement? rawobj = null;
-            Console.WriteLine("Reading data...");
+            Console.WriteLine("正在读取数据...");
             using (var access = new RawDataAccess(filepath, 0, false, true, false)) {
                 rawobj = access.GetMeasurement();
             }
@@ -170,7 +170,7 @@ namespace CompMs.App.MsdialConsole.Process
                 using var access = new RawDataAccess(f.AnalysisFilePath, 0, getProfileData: false, isImagingMsData: true, isGuiProcess: false);
                 return access.GetMeasurement();
             });
-            Console.WriteLine("Peak picking...");
+            Console.WriteLine("正在执行峰检测...");
             var provider = new StandardDataProviderFactory().Create(rawobj);
             var container = new MsdialImmsDataStorage {
                 AnalysisFiles = [file], 
@@ -207,7 +207,7 @@ namespace CompMs.App.MsdialConsole.Process
             var features = MsdialPeakSerializer.LoadChromatogramPeakFeatures(file.PeakAreaBeanInformationFilePath);
             RawSpectraOnPixels? pixelData = null;
             var featureElements = features.Select(n => new Raw2DElement(n.PeakFeature.Mass, n.PeakFeature.ChromXsTop.Value)).ToList();
-            Console.WriteLine("Reading data...");
+            Console.WriteLine("正在读取数据...");
             using (var access = new RawDataAccess(filepath, 0, false, true, false)) {
                 pixelData = access.GetRawPixelFeaturesAsync(featureElements, null).Result;
             }
@@ -275,11 +275,11 @@ namespace CompMs.App.MsdialConsole.Process
             }
 
             RawMeasurement? rawobj = null;
-            Console.WriteLine("Reading data...");
+            Console.WriteLine("正在读取数据...");
             using (var access = new RawDataAccess(filepath, 0, false, true, false)) {
                 rawobj = access.GetMeasurement();
             }
-            Console.WriteLine("Peak picking...");
+            Console.WriteLine("正在执行峰检测...");
             var container = new MsdialDimsDataStorage {
                 AnalysisFiles = [file],
                 AlignmentFiles = [],
@@ -306,7 +306,7 @@ namespace CompMs.App.MsdialConsole.Process
 
             RawSpectraOnPixels? pixelData = null;
             var featureElements = features.Select(n => new Raw2DElement() { Mz = n.PeakFeature.Mass }).ToList();
-            Console.WriteLine("Reading data...");
+            Console.WriteLine("正在读取数据...");
             using (var access = new RawDataAccess(filepath, 0, false, true, false)) {
                 pixelData = access.GetRawPixelFeaturesAsync(featureElements, null).Result;
             }

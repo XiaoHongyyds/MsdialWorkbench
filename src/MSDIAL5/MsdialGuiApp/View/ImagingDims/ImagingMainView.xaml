@@ -49,7 +49,7 @@
                 </Setter>
             </Style>
             <DataTemplate DataType="{x:Type vm:ImagingDimsMainViewModel}" x:Key="ImageSelector">
-                <GroupBox Header="Images" Style="{StaticResource GroupBoxHeader}">
+                <GroupBox Header="图像" Style="{StaticResource GroupBoxHeader}">
                     <ListBox ItemsSource="{Binding ImageViewModels}"
                              SelectedItem="{Binding SelectedImageViewModel}"
                              DisplayMemberPath="ImageTitle"
@@ -137,7 +137,7 @@
             </Grid.RowDefinitions>
 
             <TabControl Grid.Row="0">
-                <TabItem Header="ROI intensities">
+                <TabItem Header="ROI 强度">
                     <Grid Margin="8,24,8,8">
                         <Grid.Resources>
                             <Style TargetType="ItemsControl">
@@ -159,7 +159,7 @@
                             <RowDefinition Height="40"/>
                         </Grid.RowDefinitions>
 
-                        <TextBlock Text="Intensity" VerticalAlignment="Center"
+                        <TextBlock Text="强度" VerticalAlignment="Center"
                                    Grid.Row="0" Grid.Column="0">
                             <TextBlock.LayoutTransform>
                                 <RotateTransform Angle="-90" CenterX=".5" CenterY=".5"/>
@@ -217,7 +217,7 @@
                     <Button DataContext="{Binding SelectedImageViewModel.ImageResultViewModel}"
                             Command="{Binding SearchCompoundCommand, Mode=OneWay}"
                             Background="AliceBlue"
-                        >Compound search
+                        >化合物检索
                     </Button>
                     <Button Name="Button_TableViewer"
                             DataContext="{Binding SelectedImageViewModel.ImageResultViewModel}"
@@ -231,7 +231,7 @@
                         <Button.Content>
                             <StackPanel Orientation="Horizontal">
                                 <Image Source="/Resources/Table.png"/>
-                                <TextBlock Text=" Show ion table " VerticalAlignment="Center"/>
+                                <TextBlock Text=" 显示离子表 " VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button.Content>
                     </Button>
@@ -278,21 +278,21 @@
                     <DataTemplate>
                         <DataTemplate.Resources>
                             <DataTemplate DataType="{x:Type infovm:PeakInformationViewModel}">
-                                <TextBlock>Peak information</TextBlock>
+                                <TextBlock>峰信息</TextBlock>
                             </DataTemplate>
                             <DataTemplate DataType="{x:Type infovm:CompoundDetailViewModel}">
-                                <TextBlock>Compound information</TextBlock>
+                                <TextBlock>化合物信息</TextBlock>
                             </DataTemplate>
                             <DataTemplate DataType="{x:Type infovm:LipidmapsLinkViewModel}">
-                                <TextBlock Text="Links"
+                                <TextBlock Text="链接"
                                            VerticalAlignment="Stretch"
-                                           ToolTip="Database links"/>
+                                           ToolTip="数据库链接"/>
                             </DataTemplate>
                             <DataTemplate DataType="{x:Type infovm:MoleculeStructureViewModel}">
-                                <TextBlock>Structure</TextBlock>
+                                <TextBlock>结构</TextBlock>
                             </DataTemplate>
                             <DataTemplate DataType="{x:Type infovm:MatchResultCandidatesViewModel}">
-                                <TextBlock>Candidates</TextBlock>
+                                <TextBlock>候选物</TextBlock>
                             </DataTemplate>
                         </DataTemplate.Resources>
                         <ContentPresenter Content="{Binding}"/>
@@ -321,22 +321,22 @@
                             Margin="8"
                             Grid.Row="1"
                             Grid.Column="1">
-                    <GroupBox Header="ROI commands">
+                    <GroupBox Header="ROI 命令">
                         <ItemsControl>
                             <ItemsControl.ItemContainerStyle>
                                 <Style TargetType="ContentControl">
                                     <Setter Property="Margin" Value="4"/>
                                 </Style>
                             </ItemsControl.ItemContainerStyle>
-                            <CheckBox Content="Selector enable"
+                            <CheckBox Content="启用选择器"
                                       IsChecked="{Binding SelectedImageViewModel.RoiEditViewModel.IsEditable}"/>
-                            <CheckBox x:Name="SelectorVisibility" Content="Selector visible"/>
-                            <Button Content="Calculate"
+                            <CheckBox x:Name="SelectorVisibility" Content="显示选择器"/>
+                            <Button Content="计算"
                                     Command="{Binding SelectedImageViewModel.AddRoiCommand}"/>
                         </ItemsControl>
                     </GroupBox>
 
-                    <GroupBox Header="Save commands">
+                    <GroupBox Header="保存命令">
                         <ItemsControl>
                             <ItemsControl.ItemContainerStyle>
                                 <Style TargetType="ContentControl">
@@ -348,12 +348,12 @@
                                     <TextBox Text="{Binding SelectedImageViewModel.SaveImagesViewModel.Path.Value}"
                                              Width="100"
                                              TextWrapping="NoWrap"/>
-                                    <Button Content="Browse" Command="{Binding SelectedImageViewModel.SaveImagesViewModel.BrowseCommand}"/>
+                                    <Button Content="浏览" Command="{Binding SelectedImageViewModel.SaveImagesViewModel.BrowseCommand}"/>
                                 </StackPanel>
                             </ContentControl>
-                            <Button Content="Save" Command="{Binding SelectedImageViewModel.SaveImagesViewModel.SaveCommand}"/>
-                            <Button Content="Save intensities" Command="{Binding SelectedImageViewModel.SaveIntensitiesCommand}"/>
-                            <Button Content="Load ROI" Command="{Binding SelectedImageViewModel.LoadRoiCommand}"/>
+                            <Button Content="保存" Command="{Binding SelectedImageViewModel.SaveImagesViewModel.SaveCommand}"/>
+                            <Button Content="保存强度" Command="{Binding SelectedImageViewModel.SaveIntensitiesCommand}"/>
+                            <Button Content="加载 ROI" Command="{Binding SelectedImageViewModel.LoadRoiCommand}"/>
                         </ItemsControl>
                     </GroupBox>
                 </StackPanel>

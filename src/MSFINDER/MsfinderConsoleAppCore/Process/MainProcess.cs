@@ -34,7 +34,7 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
                 case "diagrules":
                     return new DiagrulesProcess().Run(inputFolder, methodFile, outputFolder);
                 default:
-                    Console.WriteLine("Invalid analysis type. Valid options are: 'predict', 'mssearch'");
+                    Console.WriteLine("无效的分析类型。有效选项为: 'predict'、'mssearch'");
                     return -1;
             }
         }
@@ -43,7 +43,7 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
        
         private static int annotatorRun(string[] args) {
             if (args[0] != "generate" && args[0] != "annotate") {
-                Console.Error.WriteLine("error message: the first word must be 'generate' or 'annotate'");
+                Console.Error.WriteLine("错误: 第一个参数必须为 'generate' 或 'annotate'");
                 return -1;
             }
             var method = args[0];
@@ -97,23 +97,23 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
         /// </summary>
         /// <returns>error code -1</returns>
         private static int argsError() {
-            var error = @"Msfinder Console App requires the following args:" + "\r\n" +
-                        @"          MsfinderConsoleApp.exe <analysisType> -i <input folder> -o <output folder> -m <method file>" + "\r\n" +
-                        @"                      Where: <analysisType> is one of mssearch, predict, annotate, generate	(required)" + "\r\n" +
-                        @"                             options for mssearch and predict are below." + "\r\n" +
-                        @"                             <input folder/input file> is the folder containing the mat/msp files to be processed," + "\r\n" +
-                        @"                             or it should be the file path containing the folder pathes which contain the mat/msp files (required)" + "\r\n" +
-                        @"                             <method file>	is a file holding processing properties	(required)" + "\r\n" +
-                        @"                             <output folder>  is the folder to save results	(required)" + "\r\n" + "\r\n" +
-                        @"                             options for annotate are below." + "\r\n" +
-                        @"                             <input folder/input file> is the folder containing the mat/msp files to be processed," + "\r\n" +
-                        @"                             or it should be the file path containing the folder pathes which contain the mat/msp files (required)" + "\r\n" +
-                        @"                             <method file>	is a file holding processing properties	(required)" + "\r\n" + 
-                        @"                             example: MsfinderConsoleApp.exe annotate -i <input folder> -m <method file>" + "\r\n" + "\r\n" +
-                        @"                             options for generate are below." + "\r\n" +
-                        @"                             <input file> is the file containing SMILES codes in each line," + "\r\n" +
-                        @"                             <output file>  is the file to save results	(required)" + "\r\n" +
-                        @"                             example: MsfinderConsoleApp.exe generate -i <input file> -o <output file>";
+            var error = @"MS-FINDER 命令行版需要以下参数：" + "\r\n" +
+                        @"          MsfinderConsoleApp <analysisType> -i <input folder> -o <output folder> -m <method file>" + "\r\n" +
+                        @"                      其中: <analysisType> 为 mssearch、predict、annotate、generate 之一	(必选)" + "\r\n" +
+                        @"                             mssearch 和 predict 子命令参数如下：" + "\r\n" +
+                        @"                             <input folder/input file> 为包含待处理 MAT/MSP 文件的文件夹，" + "\r\n" +
+                        @"                             或为包含 MAT/MSP 文件文件夹路径列表的文件路径 (必选)" + "\r\n" +
+                        @"                             <method file>	保存处理参数的方法文件	(必选)" + "\r\n" +
+                        @"                             <output folder>  保存结果的输出文件夹	(必选)" + "\r\n" + "\r\n" +
+                        @"                             annotate 子命令参数如下：" + "\r\n" +
+                        @"                             <input folder/input file> 为包含待处理 MAT/MSP 文件的文件夹，" + "\r\n" +
+                        @"                             或为包含 MAT/MSP 文件文件夹路径列表的文件路径 (必选)" + "\r\n" +
+                        @"                             <method file>	保存处理参数的方法文件	(必选)" + "\r\n" + 
+                        @"                             示例: MsfinderConsoleApp annotate -i <input folder> -m <method file>" + "\r\n" + "\r\n" +
+                        @"                             generate 子命令参数如下：" + "\r\n" +
+                        @"                             <input file> 为每行包含一个 SMILES 编码的文本文件，" + "\r\n" +
+                        @"                             <output file>  保存结果的输出文件	(必选)" + "\r\n" +
+                        @"                             示例: MsfinderConsoleApp generate -i <input file> -o <output file>";
 
             ;
 
@@ -123,11 +123,11 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process {
         }
 
         private static int argsAnnotatorError() {
-            var error = @"Fragment annotator in Msfinder Console App requires the following args:" + "\r\n" +
-                      @"          MsfinderConsoleApp.exe annotate -i <input folder> -m <method file>" + "\r\n" +
-                      @"                      Where: <input folder/input file> is the folder containing the mat/msp files to be processed," + "\r\n" +
-                      @"                             or it should be the file path containing the folder pathes which contain the mat/msp files (required)" + "\r\n" +
-                      @"                             <method file>	is a file holding processing properties	(required)";
+            var error = @"MS-FINDER 命令行版碎片注释工具需要以下参数：" + "\r\n" +
+                      @"          MsfinderConsoleApp annotate -i <input folder> -m <method file>" + "\r\n" +
+                      @"                      其中: <input folder/input file> 为包含待处理 MAT/MSP 文件的文件夹，" + "\r\n" +
+                      @"                             或为包含 MAT/MSP 文件文件夹路径列表的文件路径 (必选)" + "\r\n" +
+                      @"                             <method file>	保存处理参数的方法文件	(必选)";
             Console.Error.WriteLine(error);
 
             return -1;

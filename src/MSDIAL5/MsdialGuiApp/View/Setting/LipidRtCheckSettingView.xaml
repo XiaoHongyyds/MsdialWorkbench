@@ -1,4 +1,4 @@
-<Window x:Class="CompMs.App.Msdial.View.Setting.LipidRtCheckSettingView"
+﻿<Window x:Class="CompMs.App.Msdial.View.Setting.LipidRtCheckSettingView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -6,7 +6,7 @@
         xmlns:viewmodel="clr-namespace:CompMs.App.Msdial.ViewModel.Setting"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type={x:Type viewmodel:LipidRtCheckSettingViewModel}}"
-        Title="Re-run lipid RT check" Width="560" SizeToContent="Height" ResizeMode="NoResize">
+        Title="重新运行脂质 RT 检查" Width="560" SizeToContent="Height" ResizeMode="NoResize">
 
     <Window.Resources>
         <ResourceDictionary>
@@ -27,7 +27,7 @@
 
     <StackPanel Orientation="Vertical" Margin="8">
         <TextBlock TextWrapping="Wrap" Margin="0,0,0,8"
-                   Text="Checks the retention-time order of the lipid annotations in this alignment. Spots that pass receive the read-only Lipid RT check passed tag. Rerunning updates the automatic tag and verdict. Use Confirmed or Misannotation for manual review. View the verdict in the peak information panel or in the automatic tag's tooltip."/>
+                   Text="检查当前峰对齐中脂质注释的保留时间顺序。通过检查的特征峰将获得只读标签 Lipid RT check passed；重新运行会更新自动标签与结论。人工复核请使用 Confirmed 或 Misannotation，结论可在峰信息面板或标签提示中查看。"/>
 
         <Grid>
             <Grid.ColumnDefinitions>
@@ -42,33 +42,33 @@
                 <RowDefinition/>
             </Grid.RowDefinitions>
 
-            <TextBlock Text="Operating point:" Style="{StaticResource SettingLabel}" Grid.Row="0"
-                       ToolTip="Strict: as HighPrecision, and a second adduct must corroborate. HighPrecision (default): lower and upper neighbours on at least two axes. Mid: bracket support or two axes. Balanced: one supporting direction."/>
+            <TextBlock Text="工作点：" Style="{StaticResource SettingLabel}" Grid.Row="0"
+                       ToolTip="Strict：同 HighPrecision 且须有第二个加合离子佐证；HighPrecision（默认）：至少两个坐标轴上存在上下邻近峰；Mid：区间夹逼或双轴支持；Balanced：单方向支持。"/>
             <ComboBox ItemsSource="{Binding OperatingPoints}" SelectedItem="{Binding OperatingPoint.Value}" Grid.Row="0" Grid.Column="1"/>
 
-            <TextBlock Text="Chromatography:" Style="{StaticResource SettingLabel}" Grid.Row="1"
-                       ToolTip="Auto (default): the data decide whether the run shows reversed-phase order. ReversedPhase: the run is reversed phase; the data check still applies. Other: HILIC, SFC or anything else; nothing is evaluated."/>
+            <TextBlock Text="色谱类型：" Style="{StaticResource SettingLabel}" Grid.Row="1"
+                       ToolTip="自动（默认）：由数据判断是否为反相洗脱顺序；反相 (ReversedPhase)：按反相处理并执行数据检查；其他 (Other)：如 HILIC、SFC 等，不评估。"/>
             <ComboBox ItemsSource="{Binding Chromatographies}" SelectedItem="{Binding Chromatography.Value}" Grid.Row="1" Grid.Column="1"/>
 
-            <TextBlock Text="Plausibility profile:" Style="{StaticResource SettingLabel}" Grid.Row="2"
-                       ToolTip="None (default): no plausibility rules. Mammalian: chain rules only (no fatty chain with 7 or more double bonds; sphingolipid N-acyl and sphingoid base rules). No lipid class is excluded or penalised."/>
+            <TextBlock Text="合理性配置：" Style="{StaticResource SettingLabel}" Grid.Row="2"
+                       ToolTip="None（默认）：无合理性规则；Mammalian：仅启用脂链规则（不含 ≥7 个双键的脂肪链及鞘脂规则），不排除或惩罚任何脂质类别。"/>
             <ComboBox ItemsSource="{Binding PlausibilityProfiles}" SelectedItem="{Binding PlausibilityProfile.Value}" Grid.Row="2" Grid.Column="1"/>
 
-            <TextBlock Text="Class-level matches:" Style="{StaticResource SettingLabel}" Grid.Row="3"
-                       ToolTip="Corroborated (default): a match resolved at the class level only is Confirmed only with a second adduct of the same feature. Consistent: Confirmed with its feature. Never: never Confirmed, still used as order evidence."/>
+            <TextBlock Text="类别级匹配：" Style="{StaticResource SettingLabel}" Grid.Row="3"
+                       ToolTip="Corroborated（默认）：仅类别级匹配需有同一特征的第二个加合离子佐证才标为 Confirmed；Consistent：随特征标为 Confirmed；Never：永不标为 Confirmed，仅作顺序证据。"/>
             <ComboBox ItemsSource="{Binding ClassLevelPolicies}" SelectedItem="{Binding ClassLevelPolicy.Value}" Grid.Row="3" Grid.Column="1"/>
 
-            <TextBlock Text="Minor duplicates:" Style="{StaticResource SettingLabel}" Grid.Row="4"
-                       ToolTip="Allow (default). Block: a less intense feature with the same species name at another RT is not Confirmed; for data with many false positives."/>
+            <TextBlock Text="次要重复项：" Style="{StaticResource SettingLabel}" Grid.Row="4"
+                       ToolTip="允许（默认）。阻断 (Block)：另一保留时间处同名但强度更低的特征不标为已确认，适用于假阳性较多的数据。"/>
             <ComboBox ItemsSource="{Binding MinorDuplicatePolicies}" SelectedItem="{Binding MinorDuplicatePolicy.Value}" Grid.Row="4" Grid.Column="1"/>
         </Grid>
 
         <TextBlock Text="{Binding CannotRunReason, Mode=OneTime}" Foreground="Red" TextWrapping="Wrap" Margin="0,8,0,0"
                    Visibility="{Binding CannotRun, Mode=OneTime, Converter={StaticResource BooleanToVisibility}}"/>
-        <TextBlock Text="The check is switched off in this project's parameters (Lipid RT check: False). Running it here switches it back to Auto, which is on for lipidomics projects."
+        <TextBlock Text="当前项目参数已关闭该检查（Lipid RT check: False）；在此运行将自动切回 Auto（脂质组学项目默认开启）。"
                    TextWrapping="Wrap" Margin="0,8,0,0"
                    Visibility="{Binding IsSwitchedOff.Value, Converter={StaticResource BooleanToVisibility}}"/>
-        <TextBlock Text="The settings are kept in the project and used by the next processing. The alignment result is saved after the run."
+        <TextBlock Text="这些设置将保存在项目中并用于下次处理，运行结束后自动保存峰对齐结果。"
                    TextWrapping="Wrap" Margin="0,8,0,0" Foreground="Gray"/>
 
         <TextBox Text="{Binding Summary.Value, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap"
@@ -82,8 +82,8 @@
                     <Setter Property="Width" Value="80"/>
                 </Style>
             </StackPanel.Resources>
-            <Button Content="Run" Command="{Binding RunCommand}"/>
-            <Button Content="Close" Command="Close"/>
+            <Button Content="运行" Command="{Binding RunCommand}"/>
+            <Button Content="关闭" Command="Close"/>
         </StackPanel>
     </StackPanel>
 </Window>

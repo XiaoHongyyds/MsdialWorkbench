@@ -287,7 +287,7 @@
             <StackPanel.Resources>
                 <Style TargetType="ui:LabeledContent" BasedOn="{StaticResource CopyableDetailContent}"/>
             </StackPanel.Resources>
-            <TextBlock Text="File information" FontStyle="Italic"
+            <TextBlock Text="文件信息" FontStyle="Italic"
                        HorizontalAlignment="Left"/>
             <Separator/>
             <ui:LabeledContent PrependLabel="File ID:"
@@ -302,7 +302,7 @@
             <StackPanel.Resources>
                 <Style TargetType="ui:LabeledContent" BasedOn="{StaticResource DetailContent}"/>
             </StackPanel.Resources>
-            <TextBlock Text="Peak information" FontStyle="Italic"
+            <TextBlock Text="峰信息" FontStyle="Italic"
                        HorizontalAlignment="Left"/>
             <Separator/>
             <ui:LabeledContent PrependLabel="Molecular species:"
@@ -331,7 +331,7 @@
             <StackPanel.Resources>
                 <Style TargetType="ui:LabeledContent" BasedOn="{StaticResource DetailContent}"/>
             </StackPanel.Resources>
-            <TextBlock Text="Annotation information" FontStyle="Italic"
+            <TextBlock Text="注释信息" FontStyle="Italic"
                        HorizontalAlignment="Left"/>
             <Separator/>
             <ui:LabeledContent PrependLabel="Identified:">
@@ -362,7 +362,7 @@
             <StackPanel.Resources>
                 <Style TargetType="ui:LabeledContent" BasedOn="{StaticResource DetailContent}"/>
             </StackPanel.Resources>
-            <TextBlock Text="MS information" FontStyle="Italic"
+            <TextBlock Text="MS 信息" FontStyle="Italic"
                        HorizontalAlignment="Left"/>
             <Separator/>
             <ui:LabeledContent PrependLabel="Quant mass:">

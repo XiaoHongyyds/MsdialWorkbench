@@ -7,7 +7,7 @@
         xmlns:local="clr-namespace:CompMs.App.Msdial.View.Search"
         xmlns:infoview="clr-namespace:CompMs.App.Msdial.View.Information"
         d:DataContext="{d:DesignInstance Type={x:Type local:FseaResultViewModel}}"
-        Title="FSEA result viewer" Height="400" Width="1000">
+        Title="FSEA 结果查看器" Height="400" Width="1000">
     <Grid>
         <Grid Name="Data">
             <DataGrid ItemsSource="{Binding Path=FseaResultVMs}" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserSortColumns="True" SelectionUnit="FullRow" HeadersVisibility="All" AutoGenerateColumns="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
@@ -17,7 +17,7 @@
                     </Style>
                 </DataGrid.ColumnHeaderStyle>
                 <DataGrid.Columns>
-                    <DataGridTemplateColumn SortMemberPath="ChemicalOntology" Width="2*" Header="Chemical ontology" IsReadOnly="True">
+                    <DataGridTemplateColumn SortMemberPath="ChemicalOntology" Width="2*" Header="化学本体" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBox Text="{Binding Path=ChemicalOntology, Mode=OneWay}" VerticalContentAlignment="Center" IsReadOnly="True" />
@@ -25,7 +25,7 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
 
-                    <DataGridTemplateColumn SortMemberPath="Pvalue" Width="1*" Header="P value" IsReadOnly="True">
+                    <DataGridTemplateColumn SortMemberPath="Pvalue" Width="1*" Header="P 值" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBox Text="{Binding Path=Pvalue, StringFormat=0.0000, Mode=OneWay}" VerticalContentAlignment="Center" IsReadOnly="True" />
@@ -33,14 +33,14 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
 
-                    <DataGridTemplateColumn SortMemberPath="FoundPerSpectrum" Width="1*" Header="Found/Spectrum" IsReadOnly="True">
+                    <DataGridTemplateColumn SortMemberPath="FoundPerSpectrum" Width="1*" Header="命中/谱峰数" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBox Text="{Binding Path=FoundPerSpectrum, StringFormat=0.0000, Mode=OneWay}" VerticalContentAlignment="Center" IsReadOnly="True" />
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
-                    <DataGridTemplateColumn SortMemberPath="FoundPerOntologies" Width="2*" Header="Found/Ontologies" IsReadOnly="True">
+                    <DataGridTemplateColumn SortMemberPath="FoundPerOntologies" Width="2*" Header="命中/本体数" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBox Text="{Binding Path=FoundPerOntologies, StringFormat=0.0000, Mode=OneWay}" VerticalContentAlignment="Center" IsReadOnly="True" />
@@ -48,7 +48,7 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
 
-                    <DataGridTemplateColumn SortMemberPath="FragmentOntologies" Width="2*" Header="Fragment ontologies" IsReadOnly="True">
+                    <DataGridTemplateColumn SortMemberPath="FragmentOntologies" Width="2*" Header="碎片本体" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBox Text="{Binding Path=FragmentOntologies, Mode=OneWay}" VerticalContentAlignment="Center" IsReadOnly="True" />

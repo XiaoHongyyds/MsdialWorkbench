@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:local="clr-namespace:Rfx.Riken.OsakaUniv;assembly=CommonMVVM"
-        Title="Substructure viewer" Height="800" Width="1250">
+        Title="亚结构查看器" Height="800" Width="1250">
     
     <!--interaction trigers-->
     <i:Interaction.Triggers>
@@ -80,7 +80,7 @@
                     </GridViewColumn>-->
 
                     <!--Product ion or neutral loss-->
-                    <GridViewColumn Header="Assigned type" Width="120">
+                    <GridViewColumn Header="指认类型" Width="120">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBox Text="{Binding Path=AssignedType, Mode=OneWay}" Style="{StaticResource ReadOnlyTextBox}" />
@@ -89,7 +89,7 @@
                     </GridViewColumn>
 
                     <!--Mass-->
-                    <GridViewColumn Header="Mass" Width="150">
+                    <GridViewColumn Header="质量" Width="150">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBox Text="{Binding Path=Mass, Mode=OneWay}" Style="{StaticResource ReadOnlyTextBox}" />
@@ -98,7 +98,7 @@
                     </GridViewColumn>
 
                     <!--Formula-->
-                    <GridViewColumn Header="Formula" Width="150">
+                    <GridViewColumn Header="分子式" Width="150">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBox Text="{Binding Path=Formula, Mode=OneWay}" Style="{StaticResource ReadOnlyTextBox}" />
@@ -107,7 +107,7 @@
                     </GridViewColumn>
 
                     <!--Comment-->
-                    <GridViewColumn Header="Comment" Width="200">
+                    <GridViewColumn Header="备注" Width="200">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBox Text="{Binding Path=Comment, Mode=OneWay}" Style="{StaticResource ReadOnlyTextBox}" />
@@ -125,7 +125,7 @@
                     </GridViewColumn>
 
                     <!--InChIKey-->
-                    <GridViewColumn Header="Short InChIKey" Width="200">
+                    <GridViewColumn Header="短 InChIKey" Width="200">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBox Text="{Binding Path=Inchikey, Mode=OneWay}" Style="{StaticResource ReadOnlyTextBox}" />
@@ -134,7 +134,7 @@
                     </GridViewColumn>
 
                     <!--Image-->
-                    <GridViewColumn Header="Structure candidate" Width="200">
+                    <GridViewColumn Header="候选结构" Width="200">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <Image Source="{Binding Path=Image}" />

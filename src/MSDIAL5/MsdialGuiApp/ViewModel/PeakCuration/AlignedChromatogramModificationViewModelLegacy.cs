@@ -394,11 +394,11 @@ namespace CompMs.App.Msdial.ViewModel.PeakCuration
             };
             var title = new Title();
             if (type == PeakModType.Original)
-                title.Label = "Original extracted ion chromatograms";
+                title.Label = "原始提取离子流色谱图 (EIC)";
             else if (type == PeakModType.Aligned)
-                title.Label = "Aligned chromatograms";
+                title.Label = "对齐色谱图";
             else
-                title.Label = "Manually modified chromatograms";
+                title.Label = "已手动修改的色谱图";
             var slist = GetChromatogramFromAlignedData(peakProperties!, type, isRI);
             return new DrawVisualManualPeakModification(area, title, slist);
         }

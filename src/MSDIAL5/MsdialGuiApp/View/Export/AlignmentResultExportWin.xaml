@@ -11,7 +11,7 @@
         xmlns:ui="clr-namespace:CompMs.Graphics.UI;assembly=ChartDrawing"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type={x:Type vm:AlignmentResultExportViewModel}}"
-        Title="Alignment result export" SizeToContent="Height" Width="450">
+        Title="峰对齐结果导出" SizeToContent="Height" Width="450">
     <Window.Resources>
         <ObjectDataProvider x:Key="ExportSpectraType" MethodName="GetValues"
                             ObjectType="{x:Type sys:Enum}">
@@ -76,7 +76,7 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <TextBlock Text="Directory:"
+            <TextBlock Text="目录："
                        VerticalAlignment="Center"
                        Grid.Column="0"/>
             <TextBox Text="{Binding ExportDirectory, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
@@ -84,14 +84,14 @@
                      HorizontalAlignment="Stretch" VerticalContentAlignment="Center"
                      Margin="5,0"
                      Grid.Column="1"/>
-            <Button Content="Browse"
+            <Button Content="浏览"
                     Command="{Binding BrowseDirectoryCommand}"
                     Grid.Column="2"/>
         </Grid>
 
         <StackPanel Margin="8" Grid.Row="1">
             <StackPanel Orientation="Horizontal">
-                <TextBlock Text="File:"
+                <TextBlock Text="文件："
                            VerticalAlignment="Center"
                            Margin="0,0,8,0"/>
                 <ComboBox ItemsSource="{Binding AlignmentFiles}"
@@ -100,7 +100,7 @@
                           SelectedItem="{Binding AlignmentFile, Mode=OneWayToSource}"
                           HorizontalAlignment="Stretch"/>
             </StackPanel>
-            <CheckBox Content="Filtering by current parameter"
+            <CheckBox Content="按当前参数筛选"
                       IsChecked="{Binding UseFilter}"
                       Margin="0,8,0,0"/>
         </StackPanel>
@@ -140,7 +140,7 @@
                                         Height="24"
                                         Grid.Row="1">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="Export format:"
+                                    <TextBlock Text="导出格式："
                                                VerticalAlignment="Center"
                                                Margin="8,0,0,0"/>
                                     <ComboBox ItemsSource="{Binding Formats, Mode=OneTime}"
@@ -153,7 +153,7 @@
 
                                 <StackPanel Orientation="Horizontal"
                                             Margin="8,0,0,0">
-                                    <TextBlock Text="Spectra type:"
+                                    <TextBlock Text="谱图类型："
                                                VerticalAlignment="Center"
                                                Margin="8,0,0,0"/>
                                     <ComboBox ItemsSource="{Binding SpectraTypes, Mode=OneTime}"
@@ -167,12 +167,12 @@
                                         Margin="8"
                                         Height="Auto"
                                         Grid.Row="2">
-                                <CheckBox Content="Long format" IsChecked="{Binding IsLongFormat, Mode=TwoWay}"
-                                          ToolTip="Output in Long Format, which is easy to read in R and other tools."/>
-                                <CheckBox Content="Trim content for excel"
+                                <CheckBox Content="长表格式" IsChecked="{Binding IsLongFormat, Mode=TwoWay}"
+                                          ToolTip="以长表格式输出，便于在 R 等工具中读取。"/>
+                                <CheckBox Content="截断内容以兼容 Excel"
                                           IsChecked="{Binding TrimContentToExcelLimit, Mode=TwoWay}"
-                                          ToolTip="Trim the FIELD value to the 32767 characters that can be written in an Excel cell."/>
-                                <CheckBox Content="Enable multi class export" IsChecked="{Binding EnableMultiClass, Mode=TwoWay}"/>
+                                          ToolTip="将 FIELD 字段截断为 Excel 单元格上限 32,767 字符。"/>
+                                <CheckBox Content="启用多组别导出" IsChecked="{Binding EnableMultiClass, Mode=TwoWay}"/>
                                 <ui:LabeledContent PrependLabel="Number of classes"
                                                    IsEnabled="{Binding EnableMultiClass, Mode=OneWay}" Focusable="False">
                                     <ui:NumericUpDown Value="{Binding NumberOfClasses, Mode=TwoWay}" VerticalContentAlignment="Center"/>
@@ -196,9 +196,9 @@
                     </Expander>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:ProteinGroupExportViewModel}">
-                    <Expander Header="Proteins" IsExpanded="{Binding IsExpanded, Mode=TwoWay}">
+                    <Expander Header="蛋白质" IsExpanded="{Binding IsExpanded, Mode=TwoWay}">
                         <Grid>
-                            <CheckBox Content="Protein assembled"
+                            <CheckBox Content="已组装蛋白"
                                       IsChecked="{Binding IsSelected.Value, Mode=TwoWay}"
                                       HorizontalAlignment="Left" VerticalAlignment="Center"
                                       Margin="8,8,0,0" Width="180"/>
@@ -206,7 +206,7 @@
                     </Expander>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:AlignmentSpectraExportGroupViewModel}">
-                    <Expander Header="Spectra" IsExpanded="{Binding IsExpanded, Mode=TwoWay}" d:IsExpanded="True">
+                    <Expander Header="谱图" IsExpanded="{Binding IsExpanded, Mode=TwoWay}" d:IsExpanded="True">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition/>
@@ -235,7 +235,7 @@
                                         Margin="8"
                                         Height="24"
                                         Grid.Row="1">
-                                <TextBlock Text="Spectra type:"
+                                <TextBlock Text="谱图类型："
                                            VerticalAlignment="Center"
                                            Margin="8,0,0,0"/>
                                 <ComboBox ItemsSource="{Binding SpectraTypes, Mode=OneTime}"
@@ -244,13 +244,13 @@
                                           VerticalContentAlignment="Center"
                                           Width="100" Margin="8,0,0,0"/>
                             </StackPanel>
-                            <CheckBox Content="Export peaks individually" IsChecked="{Binding ExportIndividually.Value}"
+                            <CheckBox Content="逐个导出峰" IsChecked="{Binding ExportIndividually.Value}"
                                       Margin="16,8,8,8" Height="24" VerticalContentAlignment="Center" Grid.Row="2"/>
                         </Grid>
                     </Expander>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:AlignmentReferenceMatchedProductIonExportViewModel}">
-                    <Expander Header="Library matched product ions" IsExpanded="{Binding IsExpanded, Mode=TwoWay}">
+                    <Expander Header="谱库匹配碎片离子" IsExpanded="{Binding IsExpanded, Mode=TwoWay}">
                         <Grid>
                             <CheckBox Content="JSON"
                                       IsChecked="{Binding IsSelected.Value, Mode=TwoWay}"
@@ -260,7 +260,7 @@
                     </Expander>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:AlignmentMatchedSpectraExportViewModel}">
-                    <Expander Header="Deconvoluted spectra and reference" IsExpanded="{Binding IsExpanded, Mode=TwoWay}">
+                    <Expander Header="解卷积谱图与参考谱图" IsExpanded="{Binding IsExpanded, Mode=TwoWay}">
                         <Grid>
                             <CheckBox Content="XML"
                                       IsChecked="{Binding IsSelected.Value, Mode=TwoWay}"
@@ -278,19 +278,19 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <CheckBox Content="Record"
+                            <CheckBox Content="记录"
                                       IsChecked="{Binding IsSelected.Value, Mode=TwoWay}"
-                                      ToolTip="One MassBank record per reference-matched spot with MS/MS peaks."
+                                      ToolTip="每个参考匹配且含 MS/MS 峰的对齐峰导出一条 MassBank 记录。"
                                       HorizontalAlignment="Left" VerticalAlignment="Center"
                                       Margin="8,8,0,0" Width="180"/>
                             <StackPanel Orientation="Vertical" Grid.Row="1" Margin="0,4,0,0"
                                         IsEnabled="{Binding IsSelected.Value}">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="Contributor ID:" Margin="8,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="贡献者 ID：" Margin="8,0" VerticalAlignment="Center"/>
                                     <TextBox x:Name="ContributorIdBox"
                                              Text="{Binding ContributorID.Value, UpdateSourceTrigger=PropertyChanged}"
                                              AutomationProperties.AutomationId="TextBox_MassBankContributorID"
-                                             ToolTip="The contributor ID MassBank assigned to you (1 to 32 of A-Z, 0-9 and _). It is the second block of every accession. Saved in Option &gt; Project property setting, it is filled in here."
+                                             ToolTip="MassBank 分配的贡献者 ID（1-32 位，仅限 A-Z、0-9 和 _），为每条登录号的第二段，保存在“选项 &gt; 项目属性设置”中并自动填入。"
                                              Width="160">
                                         <!-- The message is drawn in the layout below, not in the adorner layer, so it never covers the check boxes. -->
                                         <Validation.ErrorTemplate>
@@ -321,13 +321,13 @@
                             </StackPanel>
                             <StackPanel Orientation="Vertical" Margin="8,4,0,0" Grid.Row="2"
                                         IsEnabled="{Binding IsSelected.Value}">
-                                <CheckBox Content="Include suggested annotations"
+                                <CheckBox Content="包含建议注释"
                                           IsChecked="{Binding IncludeSuggested.Value, Mode=TwoWay}"
-                                          ToolTip="Also export spots annotated only as a suggestion (low score, no MS2, Unsettled, Putative). Their records keep the reference structure and say &quot;MS-DIAL annotation level: suggested&quot;."
+                                          ToolTip="同时导出仅作建议注释的对齐峰（低分、无 MS2、Unsettled、Putative），记录保留参考结构并标注 &quot;MS-DIAL annotation level: suggested&quot;。"
                                           Margin="0,4,0,0"/>
-                                <CheckBox Content="Include unknowns"
+                                <CheckBox Content="包含未知峰"
                                           IsChecked="{Binding IncludeUnknowns.Value, Mode=TwoWay}"
-                                          ToolTip="Also export unannotated spots, named Unknown and with no structure (CH$SMILES and CH$IUPAC N/A)."
+                                          ToolTip="同时导出未注释对齐峰，命名为 Unknown 且无结构（CH$SMILES 和 CH$IUPAC 为 N/A）。"
                                           Margin="0,4,0,0"/>
                             </StackPanel>
                             <TextBlock Text="{Binding ProjectMetadataProblems, Mode=OneTime}"
@@ -347,13 +347,13 @@
                     </Expander>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:AlignmentMztabMExportViewModel}">
-                    <Expander Header="mztab-M" IsExpanded="{Binding Path=IsExpanded, Mode=TwoWay}">
+                    <Expander Header="mzTab-M" IsExpanded="{Binding Path=IsExpanded, Mode=TwoWay}">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition/>
                             </Grid.RowDefinitions>
-                            <CheckBox Content="mztab-M"
+                            <CheckBox Content="mzTab-M"
                                       IsChecked="{Binding Path=IsSelected.Value, Mode=TwoWay}"
                                       HorizontalAlignment="Left" VerticalAlignment="Center"
                                       Margin="8,8,0,0" Width="180"/>
@@ -390,7 +390,7 @@
                                       HorizontalAlignment="Left" VerticalAlignment="Center"
                                       Margin="8,8,0,0" Width="180"
                                       Grid.Column="0"/>
-                            <CheckBox Content="GNPS(MSDIAL4 format)"
+                            <CheckBox Content="GNPS（MS-DIAL 4 格式）"
                                       IsChecked="{Binding IsSelectedGnps.Value, Mode=TwoWay}"
                                       HorizontalAlignment="Left" VerticalAlignment="Center"
                                       Margin="8,8,0,0" Width="180"
@@ -405,11 +405,11 @@
                     VerticalAlignment="Center" HorizontalAlignment="Right"
                     Height="30" Margin="8, 16"
                     Grid.Row="6">
-            <Button Content="Export"
+            <Button Content="导出"
                     Click="ExportButton_Click"
                     Command="{Binding ExportCommand, Mode=OneTime}"
                     Width="64" Margin="8,0"/>
-            <Button Content="Cancel"
+            <Button Content="取消"
                     Click="CancelButton_Click"
                     Width="64" Margin="8,0"/>
         </StackPanel>

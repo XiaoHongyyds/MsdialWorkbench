@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 
 namespace CompMs.App.Msdial.ViewModel.Export
@@ -8,7 +8,7 @@ namespace CompMs.App.Msdial.ViewModel.Export
     /// </summary>
     internal static class MassBankProjectMetadataMessage
     {
-        internal const string Header = "MassBank records cannot be exported until these are set in Option > Project property setting:";
+        internal const string Header = "请先在“选项 > 项目属性设置”中填写以下信息，方可导出 MassBank 记录：";
 
         internal const string ConstrainSuggestion = "Turn on \"Constrain to MassBank format\" there to choose the instrument type and the license from MassBank's lists and to have every value checked before it is saved.";
 

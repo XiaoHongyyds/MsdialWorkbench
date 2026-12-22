@@ -6,7 +6,7 @@
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:local="clr-namespace:Rfx.Riken.OsakaUniv;assembly=CommonMVVM"
         Loaded="Window_Loaded"
-        Title="Peak assignment setting" Height="465" Width="624">
+        Title="峰指认设置" Height="465" Width="624">
 
     <i:Interaction.Behaviors>
         <local:ValidationBehavior HasViewError="{Binding HasViewError, Mode=OneWayToSource}" />
@@ -63,11 +63,11 @@
         </Grid.RowDefinitions>
 
         <!--File selection-->
-        <Label Content="File name:" Grid.Row="0" Margin="5,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" />
+        <Label Content="文件名：" Grid.Row="0" Margin="5,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" />
         <ComboBox Name="ComboBox_FileName" ItemsSource="{Binding Path=AnalysisFiles}" DisplayMemberPath="RawDataFileName" SelectedIndex="{Binding Path=SelectedFileID}" Grid.Row="0" Margin="80,0,5,0" Height="30" VerticalAlignment="Center" HorizontalAlignment="Stretch" />
 
         <!--Meta data-->
-        <Label Content="Meta data" FontStyle="Italic" Grid.Row="1" Margin="5,10,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" />
+        <Label Content="元数据" FontStyle="Italic" Grid.Row="1" Margin="5,10,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" />
         <Grid Grid.Row="1" Margin="5,35,0,0">
 
             <Grid.ColumnDefinitions>
@@ -86,16 +86,16 @@
             </Grid.Resources>
 
             <StackPanel Grid.Column="0" Margin="5,0,0,0" Orientation="Vertical">
-                <Label Content="Name:" Height="30"/>
-                <Label Content="Scan number:" Height="30"/>
-                <Label Content="Retention time [min]:" Height="30"/>
-                <Label Content="Precursor m/z [Da]:" Height="30"/>
-                <Label Content="Precursor type:" Height="30"/>
-                <Label Content="Ion mode:" Height="30"/>
-                <Label Content="Spectrum type:" Height="30"/>
-                <Label Content="Collision energy:" Height="30"/>
-                <Label Content="Formula:" Height="30"/>
-                <Label Content="SMILES:" Height="30"/>
+                <Label Content="名称：" Height="30"/>
+                <Label Content="扫描号：" Height="30"/>
+                <Label Content="保留时间 [min]：" Height="30"/>
+                <Label Content="母离子 m/z [Da]：" Height="30"/>
+                <Label Content="母离子类型：" Height="30"/>
+                <Label Content="离子模式：" Height="30"/>
+                <Label Content="谱图类型：" Height="30"/>
+                <Label Content="碰撞能量：" Height="30"/>
+                <Label Content="分子式：" Height="30"/>
+                <Label Content="SMILES：" Height="30"/>
             </StackPanel>
 
             <StackPanel Grid.Column="1" Margin="5,0,0,0" Orientation="Vertical">
@@ -115,8 +115,8 @@
         </Grid>
 
         <!--Finish buttons-->
-        <Button x:Name="Cancel" Content="Cancel" Click="Click_Cancel" Grid.Row="2" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,5,5" />
-        <Button x:Name="Finish" Content="Finish" Command="{Binding OkCommand}" Grid.Row="2" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,80,5" />
+        <Button x:Name="Cancel" Content="取消" Click="Click_Cancel" Grid.Row="2" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,5,5" />
+        <Button x:Name="Finish" Content="完成" Command="{Binding OkCommand}" Grid.Row="2" Height="25" Width="70" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,80,5" />
 
     </Grid>
 </Window>

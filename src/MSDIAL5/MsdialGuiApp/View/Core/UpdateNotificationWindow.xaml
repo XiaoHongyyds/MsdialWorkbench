@@ -1,7 +1,7 @@
-<Window x:Class="CompMs.App.Msdial.View.Core.UpdateNotificationWindow"
+﻿<Window x:Class="CompMs.App.Msdial.View.Core.UpdateNotificationWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Update notification"
+        Title="更新通知"
         SizeToContent="WidthAndHeight"
         ResizeMode="NoResize"
         ShowInTaskbar="False"
@@ -19,9 +19,9 @@
                     <Setter Property="MinWidth" Value="80"/>
                 </Style>
             </StackPanel.Resources>
-            <Button Content="Open download page" IsDefault="True" Click="OpenReleasePage_Click"/>
+            <Button Content="打开下载页面" IsDefault="True" Click="OpenReleasePage_Click"/>
             <Button x:Name="RemindLaterButton" Click="RemindLater_Click"/>
-            <Button Content="Skip this version" Click="SkipThisVersion_Click"/>
+            <Button Content="跳过此版本" Click="SkipThisVersion_Click"/>
         </StackPanel>
     </StackPanel>
 </Window>

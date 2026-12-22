@@ -7,7 +7,7 @@
         xmlns:local="clr-namespace:CompMs.App.Msdial.View.Setting"
         mc:Ignorable="d"
         Name="ProteinModificationSetView"
-        Title="Setting for peptide fixed/variable modifications" Height="700" Width="600">
+        Title="肽段固定/可变修饰设置" Height="700" Width="600">
     <Window.Resources>
         <ResourceDictionary Source="/View/MainWindowStyle.xaml"/>
     </Window.Resources>
@@ -44,12 +44,12 @@
                 </Style>
             </Grid.Resources>
 
-            <TextBlock Text="Available fixed modifications"
+            <TextBlock Text="可用固定修饰"
                        Grid.Row="0" Grid.Column="0"/>
             <ListBox ItemsSource="{Binding SelectedFixedModificationFrom}"
                      Grid.Row="1" Grid.Column="0"/>
 
-            <TextBlock Text="Selected fixed modifications"
+            <TextBlock Text="已选固定修饰"
                        Grid.Row="0" Grid.Column="2"/>
             <ListBox ItemsSource="{Binding SelectedFixedModificationTo}"
                      Grid.Row="1" Grid.Column="2"/>
@@ -61,13 +61,13 @@
                         <Setter Property="Margin" Value="8,4"/>
                     </Style>
                 </StackPanel.Resources>
-                <Button Content="Add all &gt;&gt;"
+                <Button Content="全部添加 &gt;&gt;"
                         Command="{Binding AddAllFixedModItemsCommand}"/>
-                <Button Content="Add -&gt;"
+                <Button Content="添加 -&gt;"
                         Command="{Binding AddFixedModItemsCommand}"/>
-                <Button Content="&lt;- Remove"
+                <Button Content="&lt;- 移除"
                         Command="{Binding RemoveFixedModItemsCommand}"/>
-                <Button Content="&lt;&lt; Remove all"
+                <Button Content="&lt;&lt; 全部移除"
                         Command="{Binding RemoveAllFixedModItemsCommand}"/>
             </StackPanel>
 
@@ -98,12 +98,12 @@
                 </Style>
             </Grid.Resources>
 
-            <TextBlock Text="Available variable modifications"
+            <TextBlock Text="可用可变修饰"
                        Grid.Row="0" Grid.Column="0"/>
             <ListBox ItemsSource="{Binding SelectedVariableModificationFrom}"
                      Grid.Row="1" Grid.Column="0"/>
 
-            <TextBlock Text="Selected variable modifications"
+            <TextBlock Text="已选可变修饰"
                        Grid.Row="0" Grid.Column="2"/>
             <ListBox ItemsSource="{Binding SelectedVariableModificationTo}"
                      Grid.Row="1" Grid.Column="2"/>
@@ -115,13 +115,13 @@
                         <Setter Property="Margin" Value="8,4"/>
                     </Style>
                 </StackPanel.Resources>
-                <Button Content="Add all &gt;&gt;"
+                <Button Content="全部添加 &gt;&gt;"
                         Command="{Binding AddAllVariableModItemsCommand}"/>
-                <Button Content="Add -&gt;"
+                <Button Content="添加 -&gt;"
                         Command="{Binding AddVariableModItemsCommand}"/>
-                <Button Content="&lt;- Remove"
+                <Button Content="&lt;- 移除"
                         Command="{Binding RemoveVariableModItemsCommand}"/>
-                <Button Content="&lt;&lt; Remove all"
+                <Button Content="&lt;&lt; 全部移除"
                         Command="{Binding RemoveAllVariableModItemsCommand}"/>
             </StackPanel>
 
@@ -131,7 +131,7 @@
                     Margin="4"
                     Grid.Row="2">
 
-            <Label Content="Max number of modifications per peptide: " VerticalAlignment="Center" />
+            <Label Content="每条肽段最大修饰数：" VerticalAlignment="Center" />
             <TextBox Text="{Binding MaxNumberOfModificationsPerPeptide, Mode=TwoWay}"
                      Width="100"
                      VerticalContentAlignment="Center" />
@@ -142,7 +142,7 @@
                     HorizontalAlignment="Right"
                     Margin="4"
                     Grid.Row="3">
-            <Button Content="Apply"
+            <Button Content="应用"
                     Command="{Binding SetCommand}"
                     Width="64">
                 <i:Interaction.Triggers>
@@ -151,7 +151,7 @@
                     </i:EventTrigger>
                 </i:Interaction.Triggers>
             </Button>
-            <Button Content="Cancel"
+            <Button Content="取消"
                     Click="Button_Cancel_Click"
                     Width="64"
                     Margin="8,0,0,0"/>

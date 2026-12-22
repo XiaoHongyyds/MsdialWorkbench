@@ -1,4 +1,4 @@
-using CompMs.Common.Components;
+﻿using CompMs.Common.Components;
 using CompMs.Common.DataObj.Result;
 using CompMs.Common.Enum;
 using CompMs.Common.Interfaces;
@@ -90,7 +90,7 @@ public sealed class NormalizationProcess {
             return -1;
         }
         if (records.Count == 0) {
-            Console.Error.WriteLine("The internal standard table contains no rows.");
+            Console.Error.WriteLine("内标表中没有数据行。");
             return -1;
         }
 
@@ -117,11 +117,11 @@ public sealed class NormalizationProcess {
         }
         var files = storage.AnalysisFiles.Where(file => file.AnalysisFileIncluded).ToList();
         if (files.Count == 0) {
-            Console.Error.WriteLine("The project contains no included analysis files.");
+            Console.Error.WriteLine("项目中不包含已启用的分析文件。");
             return -1;
         }
         if (storage.AlignmentFiles is null || storage.AlignmentFiles.Count == 0) {
-            Console.Error.WriteLine("The project contains no alignment result to normalize.");
+            Console.Error.WriteLine("项目中没有可供归一化的峰对齐结果。");
             return -1;
         }
         if (alignmentIndex < 0 || alignmentIndex >= storage.AlignmentFiles.Count) {
@@ -134,7 +134,7 @@ public sealed class NormalizationProcess {
         var container = AlignmentResultContainer.Load(alignmentFile);
         var spots = container.AlignmentSpotProperties;
         if (spots is null || spots.Count == 0) {
-            Console.Error.WriteLine("The alignment result contains no spots.");
+            Console.Error.WriteLine("峰对齐结果中不包含任何特征峰。");
             return -1;
         }
 
@@ -190,9 +190,9 @@ public sealed class NormalizationProcess {
             if (unusable.Count > 0) {
                 Console.Error.WriteLine(
                     $"--apply-dilution-factor multiplies each file's values by its dilution factor, and {unusable.Count} "
-                    + "file(s) have none that can be used: "
+                    + "个文件没有可用数据: "
                     + string.Join(", ", unusable.Select(file => $"{file.AnalysisFileName} ({Format(file.DilutionFactor)})"))
-                    + ". Set a positive dilution factor for every included file, or leave the option out.");
+                    + "。请为每个已包含文件设置正的稀释倍数，或省略该选项。");
                 return -1;
             }
         }
@@ -219,7 +219,7 @@ public sealed class NormalizationProcess {
             Console.Error.WriteLine(
                 $"{resolution.AssignmentConflicts.Count} alignment ID(s) are assigned to one standard and taken as "
                 + $"another: {string.Join("; ", resolution.AssignmentConflicts)}. A peak is one standard or the other; "
-                + "correct the PeakID or the AssignName column.");
+                + "请修正 PeakID 或 AssignName 列。");
             return 2;
         }
         if (resolution.Mismatched.Count > 0 && !options.AllowMismatchedPeakIds) {
@@ -235,7 +235,7 @@ public sealed class NormalizationProcess {
                     $"{resolution.MismatchedTaken.Count} standard(s) name an alignment ID that holds a different "
                     + $"compound or none: {string.Join("; ", resolution.MismatchedTaken)}. An alignment ID belongs to the "
                     + $"run it was written for. {remedy}, or pass --allow-mismatched-peak-ids if the annotations are wrong "
-                    + "rather than the table.");
+                    + "，而非读取内标表中的值。");
             }
             // Renaming a peak is what AssignName is for, and the peak it renames carries
             // another name, or none, by definition. The guard is the same; the advice is not.
@@ -243,8 +243,8 @@ public sealed class NormalizationProcess {
                 Console.Error.WriteLine(
                     $"{resolution.MismatchedRenames.Count} standard(s) are assigned by AssignName to a peak that carries "
                     + $"another name or none: {string.Join("; ", resolution.MismatchedRenames)}. AssignName renames such a "
-                    + "peak only with --allow-mismatched-peak-ids: pass it if these alignment IDs were found in this "
-                    + "alignment, so that a table written for another run cannot rename an unrelated peak.");
+                    + "仅在指定 --allow-mismatched-peak-ids 时重命名峰：若确认这些对齐 ID 来自 "
+                    + "本次对齐结果，以防为其他运行编写的内标表误改无关峰。");
             }
             return 2;
         }
@@ -264,7 +264,7 @@ public sealed class NormalizationProcess {
                     $"{resolution.UnresolvedNeeded.Count} internal standard(s) were not found in the alignment: {summary}. "
                     + $"Rows in the classes only they would quantify would be left without a concentration: {lost}. "
                     + $"{remedy}, or pass --allow-unresolved-standards to continue, which "
-                    + "empties those rows rather than quantifying them against another class.");
+                    + "会将这些行置空，而不会借用其他类别进行定量。");
                 return 2;
             }
             Console.WriteLine(
@@ -278,7 +278,7 @@ public sealed class NormalizationProcess {
                 + $"needed, so no row is emptied for them: {string.Join("; ", resolution.UnresolvedNotNeeded)}.");
         }
         if (resolution.Compounds.Count == 0) {
-            Console.Error.WriteLine("No internal standard could be resolved, so nothing can be normalized.");
+            Console.Error.WriteLine("未能解析出任何内标，无法执行归一化。");
             return 2;
         }
 
@@ -349,7 +349,7 @@ public sealed class NormalizationProcess {
         Console.WriteLine($"Dilution factor applied: {options.ApplyDilutionFactor}");
         if (options.ApplyDilutionFactor) {
             Console.WriteLine(
-                "Dilution factors (multiplied): "
+                "稀释倍数（乘算）: "
                 + string.Join(", ", files.Select(file => $"{file.AnalysisFileName} {Format(file.DilutionFactor)}")));
         }
         foreach (var path in written) {

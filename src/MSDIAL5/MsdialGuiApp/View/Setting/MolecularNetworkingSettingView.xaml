@@ -71,8 +71,8 @@
 
         <GroupBox Grid.Row="0" Grid.ColumnSpan="2">
             <Grid>
-                <Label Content="Search viewer: " Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0" />
-                <RadioButton Content="Peak spots" 
+                <Label Content="检索查看器：" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0" />
+                <RadioButton Content="特征峰" 
                              IsChecked="{Binding Path=IsAlignSpotViewSelected.Value, Converter={StaticResource CBoolNegConverter}}" 
                              IsEnabled="{Binding Path=AvailableFileResult.Value}"
                              HorizontalAlignment="Left" 
@@ -80,7 +80,7 @@
                              VerticalContentAlignment="Center"
                              Margin="100,0,0,0"
                              Grid.Row="0"/>
-                <RadioButton Content="Alignment spots"
+                <RadioButton Content="对齐特征峰"
                              IsChecked="{Binding Path=IsAlignSpotViewSelected.Value}" 
                              IsEnabled="{Binding Path=AvailableAlignmentResult.Value}"
                              HorizontalAlignment="Left" 
@@ -93,25 +93,25 @@
 
         <GroupBox Grid.Row="1" Grid.ColumnSpan="2">
             <StackPanel Margin="5,0,5,4">
-                <Label Content="Method: " HorizontalAlignment="Left" />
-                <RadioButton Content="Modified dot product (legacy, matched peaks only)"
+                <Label Content="方法：" HorizontalAlignment="Left" />
+                <RadioButton Content="修正点积（旧版，仅计算匹配峰）"
                      Name="RadioButton_ModifiedDot"
                      IsChecked="{Binding Path=MsmsSimilarityCalc.Value, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=ModDotLegacy}"
                      HorizontalAlignment="Left"
                      VerticalContentAlignment="Center" Margin="20,2,0,2" />
-                <RadioButton Content="Bonanza score"
+                <RadioButton Content="Bonanza 得分"
                      Name="RadioButton_Bonanza"
                      IsChecked="{Binding Path=MsmsSimilarityCalc.Value, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Bonanza}"
                      HorizontalAlignment="Left"
                      VerticalContentAlignment="Center" Margin="20,2,0,2" />
-                <RadioButton Content="Modified cosine (GNPS)"
+                <RadioButton Content="修正余弦 (GNPS)"
                      Name="RadioButton_ModifiedCosine"
                      IsChecked="{Binding Path=MsmsSimilarityCalc.Value, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=ModifiedCosine}"
                      HorizontalAlignment="Left"
                      VerticalContentAlignment="Center" Margin="20,2,0,2" />
                 <StackPanel Orientation="Horizontal" Margin="40,0,0,0"
                             IsEnabled="{Binding ElementName=RadioButton_ModifiedCosine, Path=IsChecked}">
-                    <Label Content="Precursor window [Da]:" VerticalAlignment="Center" />
+                    <Label Content="母离子窗口 [Da]：" VerticalAlignment="Center" />
                     <TextBox Name="TextBox_PrecursorWindow"
                              Text="{Binding PrecursorWindow.Value}"
                              VerticalContentAlignment="Center" Width="120" Height="24" />
@@ -119,52 +119,52 @@
             </StackPanel>
         </GroupBox>
 
-        <Label Content="Mass tolerance [Da]: " Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" Grid.ColumnSpan="2" />
+        <Label Content="质量容差 [Da]：" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" Grid.ColumnSpan="2" />
         <TextBox Name="TextBox_MassTolerance" Grid.Row="2"
                  Text="{Binding MassTolerance.Value}"
                  HorizontalAlignment="Left" VerticalAlignment="Center" 
                  VerticalContentAlignment="Center" Width="120" Height="24" Margin="237,0,0,0" Grid.Column="1" />
 
 
-        <Label Content="Relative abundance cut off [%]:" Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" Grid.ColumnSpan="2" />
+        <Label Content="相对丰度阈值 [%]：" Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" Grid.ColumnSpan="2" />
         <TextBox Name="TextBox_RelativeAbundanceCutoff" Grid.Row="3" 
                  Text="{Binding RelativeAbundanceCutoff.Value}"
                  HorizontalAlignment="Left" VerticalAlignment="Center"
                  VerticalContentAlignment="Center" Width="120" Height="24"
                  Margin="237,0,0,0" Grid.Column="1" />
 
-        <Label Content="Absolute abundance cut off:" Grid.Row="4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" Grid.ColumnSpan="2" />
+        <Label Content="绝对丰度阈值：" Grid.Row="4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" Grid.ColumnSpan="2" />
         <TextBox Name="TextBox_AbsoluteAbundanceCutoff" Grid.Row="4" 
                  Text="{Binding AbsoluteAbundanceCutoff.Value}"
                  HorizontalAlignment="Left" VerticalAlignment="Center"
                  VerticalContentAlignment="Center" Width="120" Height="24"
                  Margin="237,0,0,0" Grid.Column="1" />
 
-        <Label Content="Similarity cut off [%]:" Grid.Row="5" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" Grid.ColumnSpan="2" />
+        <Label Content="相似度阈值 [%]：" Grid.Row="5" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" Grid.ColumnSpan="2" />
         <TextBox Name="TextBox_SimilarityCutoff" Grid.Row="5" 
                  Text="{Binding SpectrumSimilarityCutOff.Value}"
                  HorizontalAlignment="Left" VerticalAlignment="Center" 
                  VerticalContentAlignment="Center" Width="120" Height="24" Margin="237,0,0,0" Grid.Column="1" />
 
-        <Label Content="Minimum peak match:" Grid.Row="6" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" Grid.ColumnSpan="2" />
+        <Label Content="最少匹配峰数：" Grid.Row="6" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" Grid.ColumnSpan="2" />
         <TextBox Name="TextBox_MinimumPeakMatch" Grid.Row="6" 
                  Text="{Binding MinimumPeakMatch.Value}"
                  HorizontalAlignment="Left" VerticalAlignment="Center" 
                  VerticalContentAlignment="Center" Width="120" Height="24" Margin="237,0,0,0" Grid.Column="1" />
 
-        <Label Content="Max edge number per node:" Grid.Row="7" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" Grid.ColumnSpan="2" />
+        <Label Content="每个节点最大边数：" Grid.Row="7" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" Grid.ColumnSpan="2" />
         <TextBox Name="TextBox_MaxEdgeNumberPerNode" Grid.Row="7" 
                  Text="{Binding MaxEdgeNumberPerNode.Value}"
                  HorizontalAlignment="Left" VerticalAlignment="Center" 
                  VerticalContentAlignment="Center" Width="120" Height="24" Margin="237,0,0,0" Grid.Column="1" />
 
-        <Label Content="Max precursor difference:" Grid.Row="8" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" Grid.ColumnSpan="2" />
+        <Label Content="最大母离子差异：" Grid.Row="8" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" Grid.ColumnSpan="2" />
         <TextBox Name="TextBox_MaxPrecursorDifference" Grid.Row="8" 
                  Text="{Binding MaxPrecursorDifference.Value}"
                  HorizontalAlignment="Left" VerticalAlignment="Center" 
                  VerticalContentAlignment="Center" Width="120" Height="24" Margin="237,0,0,0" Grid.Column="1" />
 
-        <Label Content="Retention time tolerance [min]:" Grid.Row="9" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" Grid.ColumnSpan="2" />
+        <Label Content="保留时间容差 [min]：" Grid.Row="9" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" Grid.ColumnSpan="2" />
         <TextBox Name="TextBox_RtTolerance" Grid.Row="9" 
                  Text="{Binding RtTolerance.Value}"
                  HorizontalAlignment="Left" VerticalAlignment="Center" 
@@ -172,25 +172,25 @@
 
 
         <CheckBox Name="CheckBox_IonAbundanceCorrelation"
-                  Content="Export ion abundance correlation among samples"
+                  Content="导出样品间离子丰度相关性"
                   IsChecked="{Binding Path=IsExportIonCorrelation.Value}"
                   IsEnabled="{Binding Path=AvailableIonEdgeExport.Value, Mode=OneWay}"
                   Grid.Row="10" HorizontalAlignment="Left" VerticalAlignment="Top"
                   Margin="10,5,0,0"
                   ToolTipService.ShowOnDisabled="True" Grid.ColumnSpan="2">
             <ToolTipService.ToolTip>
-                <ToolTip Content="This option is available when the imported files are more than 6." />
+                <ToolTip Content="仅在导入文件数量超过 6 个时可用。" />
             </ToolTipService.ToolTip>
         </CheckBox>
 
-        <Label Content="Similarity cut off [%]:" IsEnabled="{Binding IsExportIonCorrelation.Value}" Grid.Row="10" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,30,0,0" Grid.ColumnSpan="2" />
+        <Label Content="相似度阈值 [%]：" IsEnabled="{Binding IsExportIonCorrelation.Value}" Grid.Row="10" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,30,0,0" Grid.ColumnSpan="2" />
         <TextBox Name="TextBox_IonCorrelationSimilarityCutoff" Grid.Row="10" 
                  Text="{Binding IonCorrelationSimilarityCutoff.Value}"
                  IsEnabled="{Binding IsExportIonCorrelation.Value}"
                  HorizontalAlignment="Right" VerticalAlignment="Top" VerticalContentAlignment="Center"
                  Width="120" Height="25" Margin="0,31,5,0" Grid.Column="1" />
 
-        <CheckBox Content="Filtering by current parameter"
+        <CheckBox Content="按当前参数筛选"
                   IsChecked="{Binding Path=UseCurrentFiltering.Value}"
                   Grid.Row="11" Grid.ColumnSpan="2" HorizontalAlignment="Left" VerticalAlignment="Top"
                   Margin="10,5,0,0"/>

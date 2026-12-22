@@ -99,7 +99,7 @@ namespace Rfx.Riken.OsakaUniv
                      string errorMessage = string.Empty;
                      mainWindowVM.MspDB = FileStorageUtility.GetMspDB(param, out errorMessage);
                      if (errorMessage != string.Empty) {
-                         MessageBox.Show(errorMessage, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                         MessageBox.Show(errorMessage, "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                      }
                  }
              }

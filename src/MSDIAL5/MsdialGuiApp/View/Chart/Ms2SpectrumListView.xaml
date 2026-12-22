@@ -1,4 +1,4 @@
-<UserControl x:Class="CompMs.App.Msdial.View.Chart.Ms2SpectrumListView"
+﻿<UserControl x:Class="CompMs.App.Msdial.View.Chart.Ms2SpectrumListView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mass="clr-namespace:CompMs.App.Msdial.View.Converter"
@@ -24,16 +24,16 @@
             </ResourceDictionary.MergedDictionaries>
 
             <ContextMenu x:Key="Ms2SpectrumChartMenu" x:Shared="False">
-                <MenuItem Header="Copy image as png"
+                <MenuItem Header="复制图像为 PNG"
                           Command="{x:Static io:CopyImageAsCommand.BitmapInstance}"
                           CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                <MenuItem Header="Copy image as emf"
+                <MenuItem Header="复制图像为 EMF"
                           Command="{x:Static io:CopyImageAsCommand.EmfInstance}"
                           CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                <MenuItem Header="Save image as png"
+                <MenuItem Header="图像另存为 PNG"
                           Command="{x:Static io:SaveImageAsCommand.PngInstance}"
                           CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                <MenuItem Header="Save image as emf"
+                <MenuItem Header="图像另存为 EMF"
                           Command="{x:Static io:SaveImageAsCommand.EmfInstance}"
                           CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
             </ContextMenu>
@@ -82,7 +82,7 @@
                                          Brush="Black"
                                          LabelPlacement="{StaticResource SpectrumLabelPlacement}"
                                          ClipToBounds="True"/>
-                        <TextBlock Text="No MS2" FontSize="20" Foreground="Gray"
+                        <TextBlock Text="无 MS2" FontSize="20" Foreground="Gray"
                                    HorizontalAlignment="Center" VerticalAlignment="Center">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
@@ -134,7 +134,7 @@
                                          Brush="Black"
                                          LabelPlacement="{StaticResource SpectrumLabelPlacement}"
                                          ClipToBounds="True"/>
-                        <TextBlock Text="No MS2" FontSize="20" Foreground="Gray"
+                        <TextBlock Text="无 MS2" FontSize="20" Foreground="Gray"
                                    HorizontalAlignment="Center" VerticalAlignment="Center">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
@@ -196,11 +196,11 @@
                     <DockPanel>
                         <Border DockPanel.Dock="Right" Background="DarkOrange" CornerRadius="3" Padding="4,0" VerticalAlignment="Center"
                                 Visibility="{Binding IsRepresentative, Converter={StaticResource BooleanToVisibility}}">
-                            <TextBlock Text="Representative" Foreground="White" FontSize="11"/>
+                            <TextBlock Text="代表性" Foreground="White" FontSize="11"/>
                         </Border>
                         <!-- The collision energy on its own, so spectra taken at different energies are told apart at a glance. -->
                         <Border DockPanel.Dock="Right" CornerRadius="3" Padding="5,0" Margin="0,0,4,0" VerticalAlignment="Center"
-                                ToolTip="Collision energy of this MS2 scan, as recorded in the raw data">
+                                ToolTip="原始数据记录的此 MS2 扫描碰撞能量">
                             <Border.Style>
                                 <Style TargetType="Border">
                                     <Setter Property="Background" Value="SteelBlue"/>
@@ -248,31 +248,31 @@
         <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Padding="8,6" Grid.Row="0">
             <DockPanel LastChildFill="True">
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
-                    <TextBlock Text="Tile size:" VerticalAlignment="Center"/>
+                    <TextBlock Text="图块大小：" VerticalAlignment="Center"/>
                     <Slider Value="{Binding TileWidth.Value}"
                             Minimum="360"
                             Maximum="1200"
                             SmallChange="20" LargeChange="100"
-                            ToolTip="How large each spectrum is drawn"
+                            ToolTip="每张谱图的绘制尺寸"
                             Width="140" Margin="4,0,16,0" VerticalAlignment="Center"/>
-                    <TextBlock Text="Y axis:" VerticalAlignment="Center"/>
+                    <TextBlock Text="Y 轴：" VerticalAlignment="Center"/>
                     <ComboBox ItemsSource="{Binding AxisTypes, Mode=OneTime}"
                               SelectedItem="{Binding AxisType.Value}"
-                              ToolTip="How the abundance axis is drawn. It follows the main MS/MS view, and can be changed here for this window."
+                              ToolTip="丰度坐标轴绘制方式。默认跟随主 MS/MS 视图，可在此窗口单独修改。"
                               Width="90" Margin="4,0,0,0" VerticalAlignment="Center"/>
                     <CheckBox Content="{Binding ShowEmptyLabel, Mode=OneTime}"
                               IsChecked="{Binding ShowEmpty.Value}"
                               VerticalAlignment="Center" Margin="12,0,0,0"/>
-                    <CheckBox Content="Show reference (mirror)"
+                    <CheckBox Content="显示参考谱（镜像）"
                               IsChecked="{Binding ShowReference.Value}"
                               IsEnabled="{Binding HasReference.Value}"
-                              ToolTip="Draw the reference spectrum of the current annotation under every spectrum."
+                              ToolTip="在每张谱图下方绘制当前注释的参考谱图。"
                               VerticalAlignment="Center" Margin="12,0,0,0"/>
                 </StackPanel>
                 <StackPanel>
                     <TextBlock Text="{Binding Header.Value}" FontWeight="Bold" FontSize="14" TextTrimming="CharacterEllipsis"/>
                     <TextBlock Text="{Binding Summary.Value}" Foreground="DimGray"/>
-                    <TextBlock Text="Zoom: mouse wheel or right-drag on a chart (all tiles zoom together). Double-click resets. Scroll the list over the tile titles or with the scroll bar." Foreground="Gray" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="缩放：在图表上滚动鼠标滚轮或右键拖动（所有图块联动缩放），双击重置；可在标题上或通过滚动条浏览列表。" Foreground="Gray" FontSize="11" TextTrimming="CharacterEllipsis"/>
                 </StackPanel>
             </DockPanel>
         </Border>
@@ -299,7 +299,7 @@
                                 <Button Command="{Binding DataContext.EnlargeCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                         CommandParameter="{Binding}"
                                         Cursor="Hand"
-                                        ToolTip="Click to enlarge"
+                                        ToolTip="点击放大"
                                         HorizontalContentAlignment="Stretch"
                                         Background="Transparent" BorderThickness="0" Padding="2,0"
                                         Grid.Row="0">
@@ -325,7 +325,7 @@
 
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="1"
                     Visibility="{Binding IsLoading.Value, Converter={StaticResource BooleanToVisibility}}">
-            <TextBlock Text="Loading ..." HorizontalAlignment="Center" FontSize="16" Margin="16"/>
+            <TextBlock Text="正在加载..." HorizontalAlignment="Center" FontSize="16" Margin="16"/>
             <ProgressBar IsIndeterminate="True" HorizontalAlignment="Center" Width="160" Height="16"/>
         </StackPanel>
         <TextBlock Text="{Binding EmptyMessage.Value}" FontSize="16" Foreground="Gray" TextWrapping="Wrap"
@@ -345,12 +345,12 @@
                         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Top"
                                     DataContext="{Binding DataContext, RelativeSource={RelativeSource AncestorType=UserControl}}">
                             <Button Content="&#xE76B;" FontFamily="Segoe MDL2 Assets" Width="32" Height="26"
-                                    Command="{Binding ShowPreviousCommand}" ToolTip="Previous (←)"/>
+                                    Command="{Binding ShowPreviousCommand}" ToolTip="上一个 (←)"/>
                             <TextBlock Text="{Binding EnlargedPosition.Value}" VerticalAlignment="Center" MinWidth="56" TextAlignment="Center"/>
                             <Button Content="&#xE76C;" FontFamily="Segoe MDL2 Assets" Width="32" Height="26"
-                                    Command="{Binding ShowNextCommand}" ToolTip="Next (→)"/>
-                            <Button Content="Back to list" Height="26" Padding="10,0" Margin="12,0,0,0"
-                                    Command="{Binding CloseEnlargedCommand}" ToolTip="Back to the tiles (Esc)"/>
+                                    Command="{Binding ShowNextCommand}" ToolTip="下一个 (→)"/>
+                            <Button Content="返回列表" Height="26" Padding="10,0" Margin="12,0,0,0"
+                                    Command="{Binding CloseEnlargedCommand}" ToolTip="返回平铺视图 (Esc)"/>
                         </StackPanel>
                         <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource Ms2SpectrumHeader}"
                                           TextElement.FontSize="14"/>

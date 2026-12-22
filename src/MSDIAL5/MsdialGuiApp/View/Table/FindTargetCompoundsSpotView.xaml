@@ -29,16 +29,16 @@
         </Grid.RowDefinitions>
         <StackPanel Grid.Row="0">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="Set targets" Command="{Binding SetLibraryCommand, Mode=OneTime}" Margin="4,0"/>
-                <Button Content="Find peaks" Command="{Binding FindCommand, Mode=OneTime}" Margin="4,0"/>
-                <Button Content="Export peaks" Command="{Binding ExportCommand, Mode=OneTime}" Margin="4,0"/>
+                <Button Content="设置目标" Command="{Binding SetLibraryCommand, Mode=OneTime}" Margin="4,0"/>
+                <Button Content="峰检测" Command="{Binding FindCommand, Mode=OneTime}" Margin="4,0"/>
+                <Button Content="导出峰列表" Command="{Binding ExportCommand, Mode=OneTime}" Margin="4,0"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <TextBlock Text="m/z tolerance:"/>
+                <TextBlock Text="m/z 容差："/>
                 <TextBox Text="{Binding MzTolerance.Value}" Margin="8,0" Width="64"/>
-                <TextBlock Text="RT tolerance:"/>
+                <TextBlock Text="RT 容差："/>
                 <TextBox Text="{Binding MainChromXTolerance.Value}" Margin="8,0" Width="64"/>
-                <TextBlock Text="Amplitude threshold:"/>
+                <TextBlock Text="振幅阈值："/>
                 <TextBox Text="{Binding AmplitudeThreshold.Value}" Margin="8,0" Width="64"/>
             </StackPanel>
         </StackPanel>
@@ -62,9 +62,9 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTextColumn Header="Name" Binding="{Binding Spot.Name, Mode=OneTime}" IsReadOnly="True" Width="*"/>
-                <DataGridTextColumn Header="Ontology" Binding="{Binding Spot.Ontology}" IsReadOnly="True" Width="80"/>
-                <DataGridTextColumn Header="Adduct" Binding="{Binding Spot.AdductIonName, Mode=OneTime}" IsReadOnly="True" Width="80"/>
+                <DataGridTextColumn Header="名称" Binding="{Binding Spot.Name, Mode=OneTime}" IsReadOnly="True" Width="*"/>
+                <DataGridTextColumn Header="本体分类" Binding="{Binding Spot.Ontology}" IsReadOnly="True" Width="80"/>
+                <DataGridTextColumn Header="加合离子" Binding="{Binding Spot.AdductIonName, Mode=OneTime}" IsReadOnly="True" Width="80"/>
                 <DataGridTextColumn Header="RT" Binding="{Binding Spot.RT, Mode=OneTime, StringFormat=F1}" IsReadOnly="True" Width="64">
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
@@ -90,7 +90,7 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Header="Amplitude" Binding="{Binding Spot.(interface:ISpectrumPeak.Intensity), Mode=OneTime, StringFormat=F0}" IsReadOnly="True" Width="64">
+                <DataGridTextColumn Header="振幅" Binding="{Binding Spot.(interface:ISpectrumPeak.Intensity), Mode=OneTime, StringFormat=F0}" IsReadOnly="True" Width="64">
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
                             <Setter Property="Background" Value="#D0D0FF"/>
@@ -102,10 +102,10 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTemplateColumn Header="Information" IsReadOnly="True" Width="64">
+                <DataGridTemplateColumn Header="信息" IsReadOnly="True" Width="64">
                     <DataGridTemplateColumn.CellStyle>
                         <Style TargetType="DataGridCell">
-                            <Setter Property="ToolTip" Value="Red: Annotated &#10;Blue: Subgroup of reference &#10;Green: Supergroup of reference"/>
+                            <Setter Property="ToolTip" Value="红色：已注释 &#10;蓝色：参考物子组 &#10;绿色：参考物超组"/>
                         </Style>
                     </DataGridTemplateColumn.CellStyle>
                     <DataGridTemplateColumn.CellTemplate>
@@ -198,13 +198,13 @@
                 </Style>
             </DataGrid.RowStyle>
         </DataGrid>
-        <GroupBox Header="Peak information" BorderThickness="0" Grid.Row="2">
+        <GroupBox Header="峰信息" BorderThickness="0" Grid.Row="2">
             <DataGrid ItemsSource="{Binding SelectedCandidatePeaks.Value}"
                       AutoGenerateColumns="False" CanUserAddRows="False">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="File" Binding="{Binding Spot.FileName, Mode=OneTime}" Width="192"/>
-                    <DataGridTextColumn Header="Name" Binding="{Binding Spot.Name, Mode=OneTime}" Width="*"/>
-                    <DataGridTextColumn Header="Adduct" Binding="{Binding Spot.Adduct, Mode=OneTime}" Width="96"/>
+                    <DataGridTextColumn Header="文件" Binding="{Binding Spot.FileName, Mode=OneTime}" Width="192"/>
+                    <DataGridTextColumn Header="名称" Binding="{Binding Spot.Name, Mode=OneTime}" Width="*"/>
+                    <DataGridTextColumn Header="加合离子" Binding="{Binding Spot.Adduct, Mode=OneTime}" Width="96"/>
                     <DataGridTextColumn Header="RT" Binding="{Binding Spot.(interface:IChromatogramPeak.ChromXs).RT.Value, StringFormat=F1, Mode=OneTime}" Width="80">
                         <DataGridTextColumn.CellStyle>
                             <Style TargetType="DataGridCell">
@@ -227,7 +227,7 @@
                             </Style>
                         </DataGridTextColumn.CellStyle>
                     </DataGridTextColumn>
-                    <DataGridTextColumn Header="Amplitude" Binding="{Binding Spot.(interface:ISpectrumPeak.Intensity), StringFormat=F0, Mode=OneTime}" Width="80">
+                    <DataGridTextColumn Header="振幅" Binding="{Binding Spot.(interface:ISpectrumPeak.Intensity), StringFormat=F0, Mode=OneTime}" Width="80">
                         <DataGridTextColumn.CellStyle>
                             <Style TargetType="DataGridCell">
                                 <Setter Property="Background" Value="#D0D0FF"/>
@@ -239,10 +239,10 @@
                             </Style>
                         </DataGridTextColumn.CellStyle>
                     </DataGridTextColumn>
-                    <DataGridTemplateColumn Header="Information" IsReadOnly="True" Width="64">
+                    <DataGridTemplateColumn Header="信息" IsReadOnly="True" Width="64">
                         <DataGridTemplateColumn.CellStyle>
                             <Style TargetType="DataGridCell">
-                                <Setter Property="ToolTip" Value="Red: Annotated &#10;Blue: Subgroup of reference &#10;Green: Supergroup of reference"/>
+                                <Setter Property="ToolTip" Value="红色：已注释 &#10;蓝色：参考物子组 &#10;绿色：参考物超组"/>
                             </Style>
                         </DataGridTemplateColumn.CellStyle>
                         <DataGridTemplateColumn.CellTemplate>

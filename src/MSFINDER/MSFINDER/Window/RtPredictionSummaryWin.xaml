@@ -4,7 +4,7 @@
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:local="clr-namespace:Rfx.Riken.OsakaUniv;assembly=CommonMVVM"
         xmlns:pairwiseplot="clr-namespace:Rfx.Riken.OsakaUniv;assembly=PairwisePlot"
-        Title="RT prediction result" 
+        Title="RT 预测结果" 
         Name="RtPredictionResultView"
         Height="720" Width="1280">
 
@@ -49,11 +49,11 @@
 
         <Grid Grid.Column="0">
 
-            <Button Name="Button_ReflectResult" Content="Reflect" 
+            <Button Name="Button_ReflectResult" Content="写回" 
                     Width="75" Height="25" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0"
                     Command="{Binding ReflectResult}" CommandParameter="{Binding ElementName=RtPredictionResultView}"/>
 
-            <Button Name="Button_Cancel" Content="Cancel" 
+            <Button Name="Button_Cancel" Content="取消" 
                     Width="75" Height="25" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="95,10,0,0"
                     Command="{Binding Cancel}" CommandParameter="{Binding ElementName=RtPredictionResultView}"/>
 
@@ -73,11 +73,11 @@
                 </DataGrid.ColumnHeaderStyle>
 
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Name" Width="80" Binding="{Binding Path=Name}" IsReadOnly="True" />
+                    <DataGridTextColumn Header="名称" Width="80" Binding="{Binding Path=Name}" IsReadOnly="True" />
                     <DataGridTextColumn Header="SMILES" Width="*" Binding="{Binding Path=Structure.Smiles}" IsReadOnly="True" />
                     <DataGridTextColumn Header="XLogP" Width="80" Binding="{Binding Path=Structure.XlogP, StringFormat=0.00}" IsReadOnly="True" />
-                    <DataGridTextColumn Header="Exp. RT" Width="80" Binding="{Binding Path=ExperimentRt, StringFormat=0.00}" IsReadOnly="True" />
-                    <DataGridTextColumn Header="Pred. RT" Width="80" Binding="{Binding Path=PredictedRt, StringFormat=0.00}" IsReadOnly="True" />
+                    <DataGridTextColumn Header="实验 RT" Width="80" Binding="{Binding Path=ExperimentRt, StringFormat=0.00}" IsReadOnly="True" />
+                    <DataGridTextColumn Header="预测 RT" Width="80" Binding="{Binding Path=PredictedRt, StringFormat=0.00}" IsReadOnly="True" />
                 </DataGrid.Columns>
             </DataGrid>
         </Grid>
@@ -96,10 +96,10 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Orientation="Vertical" Grid.Column="0" Margin="5,10,0,0">
-                    <Label Content="Equation:" Height="25"/>
-                    <Label Content="R-squared: " Height="25"/>
-                    <Label Content="RT error Max (min): " Height="25"/>
-                    <Label Content="RT error Min (min): " Height="25"/>
+                    <Label Content="方程：" Height="25"/>
+                    <Label Content="决定系数 R²：" Height="25"/>
+                    <Label Content="RT 最大误差 (min)：" Height="25"/>
+                    <Label Content="RT 最小误差 (min)：" Height="25"/>
                 </StackPanel>
 
                 <StackPanel Orientation="Vertical" Grid.Column="1" Grid.Row="1" Margin="5,10,0,0">

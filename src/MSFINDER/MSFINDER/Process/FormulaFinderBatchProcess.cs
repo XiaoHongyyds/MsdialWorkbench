@@ -91,14 +91,14 @@ namespace Rfx.Riken.OsakaUniv
         {
             var progress = e.ProgressPercentage;
             this.prb.ProgressView.Value = (int)((double)progress * 100.0 / this.maxFileNum);
-            this.prb.ProgressBar_Label.Content = "Formula finder: " + progress + "/" + ((int)this.maxFileNum).ToString();
+            this.prb.ProgressBar_Label.Content = "分子式预测：" + progress + "/" + ((int)this.maxFileNum).ToString();
         }
 
         private void bgWorker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             if (e.Error != null) {
-                MessageBox.Show("Batch job was desorbed by the following error: " 
-                    + e.Error.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("批处理任务因以下错误中止：" 
+                    + e.Error.Message, "错误", MessageBoxButton.OK, MessageBoxImage.Information);
                 ((MainWindow)this.prb.Owner).IsEnabled = true;
                 this.prb.Close();
                 return;
@@ -113,7 +113,7 @@ namespace Rfx.Riken.OsakaUniv
             if (errorLog != string.Empty) {
                 RefreshUtility.RefreshAll(mainWindow, mainWindowVM);
                 mainWindow.IsEnabled = true;
-                MessageBox.Show(errorLog, "Error", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(errorLog, "错误", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
@@ -126,7 +126,7 @@ namespace Rfx.Riken.OsakaUniv
             {
                 RefreshUtility.RefreshAll(mainWindow, mainWindowVM);
                 mainWindow.IsEnabled = true;
-                MessageBox.Show("Batch job finished! total time(min): " + minutes, "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("批处理任务已完成！总耗时（分钟）：" + minutes, "成功", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
@@ -145,7 +145,7 @@ namespace Rfx.Riken.OsakaUniv
             this.prb.ProgressView.Minimum = 0;
             this.prb.ProgressView.Value = 0;
             this.prb.WindowStartupLocation = System.Windows.WindowStartupLocation.CenterOwner;
-            this.prb.ProgressBar_Label.Content = "Formula finder";
+            this.prb.ProgressBar_Label.Content = "分子式预测";
             this.prb.Show();
 
             var files = mainWindowVM.DataStorageBean.QueryFiles;

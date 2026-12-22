@@ -1,4 +1,4 @@
-using CompMs.App.MsdialConsole.Parser;
+﻿using CompMs.App.MsdialConsole.Parser;
 using CompMs.App.MsdialConsole.Process.MoleculerNetworking;
 using CompMs.App.MsdialConsole.Properties;
 using CompMs.Common.Enum;
@@ -86,23 +86,23 @@ public static class MainProcess
     }
 
     public static void SetGcmsCommand(Command root) {
-        var cmd = new Command("gcms", "Run GC-MS data processing");
+        var cmd = new Command("gcms", "运行 GC-MS 数据处理");
         var inputOpt = new Option<FileSystemInfo>("--input", "-i") {
-            Description = "Input folder holding the raw data files, or a CSV file listing them with their metadata",
+            Description = "包含原始数据文件的输入文件夹，或列出文件及元数据的 CSV 文件",
             Required = true,
         };
         var outputOpt = new Option<DirectoryInfo>("--output", "-o")
         {
-            Description = "Output folder for the exported results. Intermediates are written beside the raw data files",
+            Description = "导出结果的输出文件夹（中间文件仍写入原始数据文件旁）",
             Required = true,
         };
         var methodOpt = new Option<FileInfo>("--method", "-m")
         {
-            Description = "Text method file or binary parameter file (.mdparameter) for this processing mode",
+            Description = "适用于当前处理模式的文本方法文件或二进制参数文件 (.mdparameter)",
             Required = true,
         };
         var projectOpt = new Option<bool>("--project", "-p") {
-            Description = "Option to generate .mdproject file to be loaded in MSDIAL5 GUI application"
+            Description = "同时生成可在 MS-DIAL 5 GUI 中打开的 .mdproject 项目文件"
         };
         cmd.Options.Add(inputOpt);
         cmd.Options.Add(outputOpt);
@@ -151,7 +151,7 @@ public static class MainProcess
     /// </summary>
     private static Option<string> CreateAcquisitionTypeOption() {
         var option = new Option<string>("--acquisitiontype") {
-            Description = "Acquisition type of every raw file when --input is a raw-data folder or file: DDA, SWATH or AIF. "
+            Description = "当 --input 为原始数据文件夹或文件时，指定所有原始文件的采集模式：DDA、SWATH 或 AIF。"
                 + "Required then; an analysis-files CSV gives each file's type in its acquisition_type column instead",
         };
         option.Validators.Add(result => {
@@ -187,23 +187,23 @@ public static class MainProcess
     }
 
     public static void SetLcmsCommand(Command root) {
-        var cmd = new Command("lcms", "Run LC-MS data processing");
+        var cmd = new Command("lcms", "运行 LC-MS 数据处理");
         var inputOpt = new Option<FileSystemInfo>("--input", "-i") {
-            Description = "Input folder holding the raw data files, or a CSV file listing them with their metadata",
+            Description = "包含原始数据文件的输入文件夹，或列出文件及元数据的 CSV 文件",
             Required = true,
         };
         var outputOpt = new Option<DirectoryInfo>("--output", "-o")
         {
-            Description = "Output folder for the exported results. Intermediates are written beside the raw data files",
+            Description = "导出结果的输出文件夹（中间文件仍写入原始数据文件旁）",
             Required = true,
         };
         var methodOpt = new Option<FileInfo>("--method", "-m")
         {
-            Description = "Text method file or binary parameter file (.mdparameter) for this processing mode",
+            Description = "适用于当前处理模式的文本方法文件或二进制参数文件 (.mdparameter)",
             Required = true,
         };
         var projectOpt = new Option<bool>("--project", "-p") {
-            Description = "Option to generate .mdproject file to be loaded in MSDIAL5 GUI application"
+            Description = "同时生成可在 MS-DIAL 5 GUI 中打开的 .mdproject 项目文件"
         };
         var targetOpt = CreateTargetOption();
         var acquisitionOpt = CreateAcquisitionTypeOption();
@@ -252,23 +252,23 @@ public static class MainProcess
 
 
     public static void SetLcimmsCommand(Command root) {
-        var cmd = new Command("lcimms", "Run LC-IM-MS data processing");
+        var cmd = new Command("lcimms", "运行 LC-IM-MS 数据处理");
         var inputOpt = new Option<FileSystemInfo>("--input", "-i") {
-            Description = "Input folder holding the raw data files, or a CSV file listing them with their metadata",
+            Description = "包含原始数据文件的输入文件夹，或列出文件及元数据的 CSV 文件",
             Required = true,
         };
         var outputOpt = new Option<DirectoryInfo>("--output", "-o")
         {
-            Description = "Output folder for the exported results. Intermediates are written beside the raw data files",
+            Description = "导出结果的输出文件夹（中间文件仍写入原始数据文件旁）",
             Required = true,
         };
         var methodOpt = new Option<FileInfo>("--method", "-m")
         {
-            Description = "Text method file or binary parameter file (.mdparameter) for this processing mode",
+            Description = "适用于当前处理模式的文本方法文件或二进制参数文件 (.mdparameter)",
             Required = true,
         };
         var projectOpt = new Option<bool>("--project", "-p") {
-            Description = "Option to generate .mdproject file to be loaded in MSDIAL5 GUI application"
+            Description = "同时生成可在 MS-DIAL 5 GUI 中打开的 .mdproject 项目文件"
         };
         var targetOpt = CreateTargetOption();
         var acquisitionOpt = CreateAcquisitionTypeOption();
@@ -316,23 +316,23 @@ public static class MainProcess
     }
 
     public static void SetDimsCommand(Command root) {
-        var cmd = new Command("dims", "Run DI-MS data processing");
+        var cmd = new Command("dims", "运行 DI-MS 数据处理");
         var inputOpt = new Option<FileSystemInfo>("--input", "-i") {
-            Description = "Input folder holding the raw data files, or a CSV file listing them with their metadata",
+            Description = "包含原始数据文件的输入文件夹，或列出文件及元数据的 CSV 文件",
             Required = true,
         };
         var outputOpt = new Option<DirectoryInfo>("--output", "-o")
         {
-            Description = "Output folder for the exported results. Intermediates are written beside the raw data files",
+            Description = "导出结果的输出文件夹（中间文件仍写入原始数据文件旁）",
             Required = true,
         };
         var methodOpt = new Option<FileInfo>("--method", "-m")
         {
-            Description = "Text method file or binary parameter file (.mdparameter) for this processing mode",
+            Description = "适用于当前处理模式的文本方法文件或二进制参数文件 (.mdparameter)",
             Required = true,
         };
         var projectOpt = new Option<bool>("--project", "-p") {
-            Description = "Option to generate .mdproject file to be loaded in MSDIAL5 GUI application"
+            Description = "同时生成可在 MS-DIAL 5 GUI 中打开的 .mdproject 项目文件"
         };
         var targetOpt = CreateTargetOption(supported: false);
         var acquisitionOpt = CreateAcquisitionTypeOption();
@@ -380,23 +380,23 @@ public static class MainProcess
     }
 
     public static void SetImmsCommand(Command root) {
-        var cmd = new Command("imms", "Run IM-MS (ion mobility MS) data processing");
+        var cmd = new Command("imms", "运行 IM-MS（离子淌度质谱）数据处理");
         var inputOpt = new Option<FileSystemInfo>("--input", "-i") {
-            Description = "Input folder holding the raw data files, or a CSV file listing them with their metadata",
+            Description = "包含原始数据文件的输入文件夹，或列出文件及元数据的 CSV 文件",
             Required = true,
         };
         var outputOpt = new Option<DirectoryInfo>("--output", "-o")
         {
-            Description = "Output folder for the exported results. Intermediates are written beside the raw data files",
+            Description = "导出结果的输出文件夹（中间文件仍写入原始数据文件旁）",
             Required = true,
         };
         var methodOpt = new Option<FileInfo>("--method", "-m")
         {
-            Description = "Text method file or binary parameter file (.mdparameter) for this processing mode",
+            Description = "适用于当前处理模式的文本方法文件或二进制参数文件 (.mdparameter)",
             Required = true,
         };
         var projectOpt = new Option<bool>("--project", "-p") {
-            Description = "Option to generate .mdproject file to be loaded in MSDIAL5 GUI application"
+            Description = "同时生成可在 MS-DIAL 5 GUI 中打开的 .mdproject 项目文件"
         };
         var targetOpt = CreateTargetOption();
         var acquisitionOpt = CreateAcquisitionTypeOption();
@@ -444,75 +444,75 @@ public static class MainProcess
     }
 
     public static void SetMsnCommand(Command root) {
-        var cmd = new Command("msn", "Run molecular networking data processing");
+        var cmd = new Command("msn", "运行分子网络数据处理");
         var inputOpt = new Option<string>("--input", "-i")
         {
-            Description = "Input folder or file. Supported files: .msp, .mddata, .pai, .pai2, .arf, and .arf2.",
+            Description = "输入文件夹或文件，支持 .msp、.mddata、.pai、.pai2、.arf 和 .arf2。",
             Required = true,
         };
         var outputOpt = new Option<string>("--output", "-o")
         {
-            Description = "Output folder to save results or a single result file",
+            Description = "用于保存结果的输出文件夹或单个结果文件",
             Required = true,
         };
         var methodOpt = new Option<FileInfo>("--method", "-m")
         {
-            Description = "Method file holding processing properties",
+            Description = "保存处理参数的方法文件",
             Required = true,
         };
         var targetFileOpt = new Option<FileInfo>("--targetFile", "-t")
         {
-            Description = "Optional target MSP library file for mapping input compounds.",
+            Description = "可选的用于映射输入化合物的目标 MSP 谱库文件。",
         };
         var spectrumFileOpt = new Option<FileInfo>("--spectrum", "-s")
         {
-            Description = "Associated MS/MS spectrum file for binary peak-list input. Supported files: .dcl.",
+            Description = "二进制峰列表输入关联的 MS/MS 谱图文件，支持 .dcl。",
         };
         var analysisFileOpt = new Option<string>("--analysis-file")
         {
-            Description = "Analysis file name for .mddata input. Takes precedence over --alignment when both are specified.",
+            Description = ".mddata 输入对应的分析文件名；同时指定时优先于 --alignment。",
         };
         var alignmentOpt = new Option<bool>("--alignment")
         {
-            Description = "Use the project's alignment result for .mddata input. Ignored when --analysis-file is specified.",
+            Description = "对 .mddata 输入使用项目的峰对齐结果；指定 --analysis-file 时忽略。",
             DefaultValueFactory = _ => true,
         };
         var ionmodeOpt = new Option<string>("--ionmode", "-ionmode")
         {
-            Description = "Ion mode for MS/MS data processing. Valid options are 'Positive' or 'Negative'.",
+            Description = "MS/MS 数据处理的离子模式，有效选项为 'Positive' 或 'Negative'。",
             DefaultValueFactory = _ => "Positive",
         };
         var overwriteOpt = new Option<bool>("--overwrite", "-overwrite")
         {
-            Description = "Option to overwrite existing output files. Default is false.",
+            Description = "允许覆盖已有输出文件，默认 false。",
             DefaultValueFactory = _ => false,
         };
         var allEdgeExportOpt = new Option<bool>("--all-edge-export", "-a")
         {
-            Description = "Export all edges in the molecular network. [default: false]",
+            Description = "导出分子网络中的所有边。[默认: false]",
             DefaultValueFactory = _ => false,
         };
         var formatOpt = new Option<string>("--format")
         {
-            Description = "Output format: v1 (default; ID, ID, scores) or v2 (metadata lines, record ID columns, one score and matched column per kernel identity).",
+            Description = "输出格式：v1（默认：ID、ID、得分）或 v2（元数据行、记录 ID 列、每个核函数对应一列得分与匹配峰数）。",
             DefaultValueFactory = _ => "v1",
         };
         var allPairsOpt = new Option<bool>("--all-pairs")
         {
-            Description = "v2 only: write every scored pair, ignoring MinimumPeakMatch and the similarity cutoff. MaxPrecursorDifference still applies.",
+            Description = "仅 v2：写入所有已打分峰对，忽略 MinimumPeakMatch 与相似度阈值；MaxPrecursorDifference 仍生效。",
         };
         var kernelsOpt = new Option<string>("--kernels")
         {
-            Description = "v2 only: comma-separated kernels (ModifiedCosine, ModDotLegacy, Bonanza, All). The first is primary. Default: the method file's MsmsSimilarityCalc.",
+            Description = "仅 v2：逗号分隔的相似度核函数（ModifiedCosine, ModDotLegacy, Bonanza, All），首个为主核函数。默认使用方法文件中的 MsmsSimilarityCalc。",
         };
         var redactOpt = new Option<string>("--redact-identity")
         {
-            Description = "v2 only: blank the name, InChIKey and database ID of the query, the target, both, or none. In self mode any value blanks both sides.",
+            Description = "仅 v2：清空查询端 (query)、目标端 (target)、两端 (both) 或均不清空 (none) 的名称、InChIKey 和数据库 ID；自比对模式下任意值都会清空两端。",
             DefaultValueFactory = _ => "none",
         };
         var threadsOpt = new Option<int>("--threads")
         {
-            Description = "v2 only: threads that score query blocks in parallel. The output is identical for any value.",
+            Description = "仅 v2：并行计算查询块的线程数。任意取值下输出结果完全一致。",
             DefaultValueFactory = _ => 1,
         };
         var helpOpt = root.Options.OfType<HelpOption>().Single();
@@ -593,7 +593,7 @@ public static class MainProcess
                         return MsnExitCode.UnusableInput;
                     }
                     if (Directory.Exists(input)) {
-                        Console.Error.WriteLine("--targetFile is used only with a single MSP input file, not with an input folder.");
+                        Console.Error.WriteLine("--targetFile 仅适用于单个 MSP 输入文件，不可与输入文件夹共用。");
                         return MsnExitCode.UnusableInput;
                     }
                 }
@@ -612,7 +612,7 @@ public static class MainProcess
                         || Path.GetExtension(input).Equals(".arf", StringComparison.OrdinalIgnoreCase)
                         || Path.GetExtension(input).Equals(".arf2", StringComparison.OrdinalIgnoreCase);
                     if ((isProject || binaryInput) && targetFile is not null) {
-                        Console.Error.WriteLine("--targetFile is used only with an MSP input file.");
+                        Console.Error.WriteLine("--targetFile 仅适用于 MSP 输入文件。");
                         return MsnExitCode.UnusableInput;
                     }
                     if (isProject) {
@@ -621,14 +621,14 @@ public static class MainProcess
                     if (binaryInput) {
                         if (spectrumFile is null || !spectrumFile.Exists) {
                             Console.Error.WriteLine(spectrumFile is null
-                                ? "A --spectrum file (.dcl) is required for binary peak-list input."
+                                ? "二进制峰列表输入需要提供 --spectrum 文件 (.dcl)。"
                                 : $"The --spectrum file {spectrumFile.FullName} does not exist.");
                             return MsnExitCode.UnusableInput;
                         }
                         return new MoleculerNetworkProcess().Run4Binary(input, spectrumFile.FullName, output, methodFile.FullName, ionmode, v2);
                     }
                     if (spectrumFile != null) {
-                        Console.Error.WriteLine("--spectrum is only used with .pai, .pai2, .arf, or .arf2 input.");
+                        Console.Error.WriteLine("--spectrum 仅用于 .pai、.pai2、.arf 或 .arf2 输入。");
                         return MsnExitCode.UnusableInput;
                     }
                     if (v2 is not null) {
@@ -708,16 +708,16 @@ public static class MainProcess
     /// unknown option -- are given 2 by <see cref="InvokeAsync"/>.
     /// </remarks>
     public static void SetValidateCommand(Command root) {
-        var cmd = new Command(ValidateCommandName, "Check a method file as the processing command reads it, without processing anything");
+        var cmd = new Command(ValidateCommandName, "按处理命令的方式校验方法文件，不执行实际数据处理");
         var mode = new Argument<string>("mode") {
-            Description = "The command the method file is for: " + string.Join(", ", MethodFileValidation.Modes),
+            Description = "该方法文件对应的子命令: " + string.Join(", ", MethodFileValidation.Modes),
         };
         var methodOpt = new Option<FileInfo>("--method", "-m") {
-            Description = "Text method file or binary parameter file (.mdparameter)",
+            Description = "文本方法文件或二进制参数文件 (.mdparameter)",
             Required = true,
         };
         var output = new Option<FileInfo>("--output", "-o") {
-            Description = "File to write the key record (msdial-method-file-keys.v1) to; an existing file is replaced. Without it no record is written, and the <name>.keys.json a run left beside the method file is kept",
+            Description = "写入键名记录 (msdial-method-file-keys.v1) 的文件路径；若文件已存在将被覆盖。不指定时不写入记录，且保留方法文件旁原有的 <name>.keys.json",
         };
         cmd.Arguments.Add(mode);
         cmd.Options.Add(methodOpt);
@@ -760,11 +760,11 @@ public static class MainProcess
     /// file somebody has already edited.
     /// </remarks>
     public static void SetTemplateCommand(Command root) {
-        var cmd = new Command("template", "Write a method file template holding the built-in defaults for a processing mode");
+        var cmd = new Command("template", "输出指定处理模式的默认方法文件模板");
         var modes = Enum.GetValues(typeof(MethodFileMode)).Cast<MethodFileMode>()
             .ToDictionary(MethodFileTemplate.CommandName, StringComparer.OrdinalIgnoreCase);
         var mode = new Argument<string>("mode") {
-            Description = "The command the method file is for: " + string.Join(", ", modes.Keys),
+            Description = "该方法文件对应的子命令: " + string.Join(", ", modes.Keys),
         };
         // Not AcceptOnlyFromAmong: it compares case-sensitively, and "LCMS" names the same command.
         mode.Validators.Add(result => {
@@ -774,13 +774,13 @@ public static class MainProcess
             }
         });
         var output = new Option<FileInfo>("--output", "-o") {
-            Description = "File to write the template to. Standard output when omitted",
+            Description = "模板输出文件路径；省略时输出至标准输出",
         };
         var force = new Option<bool>("--force", "-f") {
-            Description = "Replace the output file if it already exists",
+            Description = "若输出文件已存在则覆盖",
         };
         var ionMode = new Option<IonMode>("--ionmode") {
-            Description = "Positive or Negative. The searched adduct follows it ([M+H]+ or [M-H]-)",
+            Description = "正离子 (Positive) 或负离子 (Negative)，检索的加合离子随之确定（[M+H]+ 或 [M-H]-）",
             DefaultValueFactory = _ => IonMode.Positive,
         };
         // IonMode also has Both, and the enum parser takes any number. The method-file reader
@@ -823,27 +823,27 @@ public static class MainProcess
     public static void SetNormalizeCommand(Command root) {
         var cmd = new Command(
             "normalize",
-            "Normalize an aligned result against internal standards and export the matrix");
+            "使用内标对峰对齐结果进行归一化并导出矩阵");
         var input = new Option<FileInfo>("--input", "-i") { Required = true };
-        input.Description = "MS-DIAL project file holding the alignment to normalize";
+        input.Description = "包含待归一化峰对齐结果的 MS-DIAL 项目文件";
         var standards = new Option<FileInfo>("--standards", "-s") { Required = true };
-        standards.Description = "Table of internal standards: StandardName, TargetClass, Concentration, optional PeakID, AssignName (true exports the peak at PeakID under StandardName, as an internal standard assignment, with none of the annotation it had; a peak not already carrying that name is renamed only with --allow-mismatched-peak-ids), DilutionRate, MolecularWeight";
+        standards.Description = "内标表：StandardName, TargetClass, Concentration，以及可选列 PeakID、AssignName（为 true 时将 PeakID 处峰以 StandardName 作为内标导出并清除原注释；若该峰当前不叫此名，则需同时指定 --allow-mismatched-peak-ids）、DilutionRate、MolecularWeight";
         var output = new Option<DirectoryInfo>("--output", "-o") { Required = true };
-        output.Description = "Directory to write the raw and normalized alignment matrices into";
+        output.Description = "用于写入原始和归一化峰对齐矩阵的输出目录";
         var unit = new Option<IonAbundanceUnit>("--unit", "-u") {
             DefaultValueFactory = _ => IonAbundanceUnit.NormalizedByInternalStandardPeakHeight,
         };
-        unit.Description = "Unit of the normalized abundance, e.g. pmol_per_microL_plasma";
+        unit.Description = "归一化丰度单位，例如 pmol_per_microL_plasma";
         var alignment = new Option<int>("--alignment") { DefaultValueFactory = _ => 0 };
-        alignment.Description = "Index of the alignment result within the project";
+        alignment.Description = "项目中峰对齐结果的索引";
         var dilution = new Option<bool>("--apply-dilution-factor", "-d");
-        dilution.Description = "Multiply each file's normalized values by its dilution factor after normalizing";
+        dilution.Description = "归一化后将各文件的归一化数值乘以其稀释倍数";
         var allowUnresolved = new Option<bool>("--allow-unresolved-standards");
-        allowUnresolved.Description = "Continue when a standard is not found, leaving the classes no other standard quantifies without a concentration";
+        allowUnresolved.Description = "当未找到内标时继续运行，未被其他内标定量的类别将不输出浓度";
         var allowMismatched = new Option<bool>("--allow-mismatched-peak-ids");
-        allowMismatched.Description = "Continue when a standard's alignment ID holds a different compound or none; needed for AssignName to rename a peak";
+        allowMismatched.Description = "当内标的对齐 ID 指向其他化合物或为空时继续运行；使用 AssignName 重命名峰时需要此项";
         var peakIdsOnly = new Option<bool>("--peak-ids-only");
-        peakIdsOnly.Description = "Take each standard only from its PeakID: one without a PeakID, or with one not in the alignment, is unresolved and never looked up by name";
+        peakIdsOnly.Description = "仅通过 PeakID 匹配每个内标：缺少 PeakID 或不在对齐结果中的内标将视为未解析，不会按名称查找";
         cmd.Options.Add(input);
         cmd.Options.Add(standards);
         cmd.Options.Add(output);
@@ -867,8 +867,8 @@ public static class MainProcess
     }
 
     public static void SetEicCommand(Command root) {
-        var eic = new Command("eic", "Export extracted ion chromatograms");
-        var raw = new Command("raw", "Export EICs from a raw data file");
+        var eic = new Command("eic", "导出提取离子流色谱图 (EIC)");
+        var raw = new Command("raw", "从原始数据文件导出 EIC");
         var rawInput = new Option<FileInfo>("--input", "-i") { Required = true };
         var rawOutput = new Option<FileInfo>("--output", "-o") { Required = true };
         var targets = new Option<double[]>("--target", "-target") { Required = true };
@@ -886,7 +886,7 @@ public static class MainProcess
                 parseResult.GetValue(acquisitionType));
         });
 
-        var project = new Command("project", "Export EICs from an MS-DIAL project");
+        var project = new Command("project", "从 MS-DIAL 项目导出 EIC");
         var projectInput = new Option<FileInfo>("--input", "-i") { Required = true };
         var projectOutput = new Option<FileInfo>("--output", "-o") { Required = true };
         var format = new Option<string>("--format") { DefaultValueFactory = _ => "json" };
@@ -914,32 +914,32 @@ public static class MainProcess
     private static Command CreateRtCorrectionCommand(bool hidden) {
         var rtCorrection = new Command(
             "rtcorrection",
-            "Prepare retention-time correction anchor EICs and correction profiles") {
+            "准备保留时间校正锚点 EIC 及校正曲线") {
             Hidden = hidden,
         };
         var rtInputs = new Option<FileSystemInfo[]>("--input", "-i") { Required = true };
         rtInputs.Arity = ArgumentArity.OneOrMore;
-        rtInputs.Description = "Raw data files, vendor data directories, or a directory containing raw data";
+        rtInputs.Description = "原始数据文件、厂商数据目录或包含原始数据的文件夹";
         var rtLibrary = new Option<FileInfo>("--library") {
-            Description = "MS-DIAL text library containing the retention-time correction anchors",
+            Description = "包含保留时间校正锚点的 MS-DIAL 文本谱库",
             Required = true,
         };
         var rtOutput = new Option<FileInfo>("--output", "-o") {
-            Description = "Output CSV containing anchor EICs and corrected retention times",
+            Description = "输出包含锚点 EIC 与校正后保留时间的 CSV 文件",
             Required = true,
         };
         var rtMethod = new Option<FileInfo?>("--method", "-m") {
-            Description = "Optional MS-DIAL LC-MS parameter file",
+            Description = "可选的 MS-DIAL LC-MS 参数文件",
         };
         var rtSelection = new Option<FileInfo?>("--selection") {
-            Description = "Optional reviewed anchor-peak selection TSV",
+            Description = "可选的已审核锚点峰选择 TSV 文件",
         };
         var rtIonMode = new Option<IonMode>("--ionmode") {
-            Description = "Ion mode used to extract the anchor EICs",
+            Description = "用于提取锚点 EIC 的离子模式",
             DefaultValueFactory = _ => IonMode.Positive,
         };
         var rtAcquisitionType = new Option<AcquisitionType>("--acquisitiontype") {
-            Description = "Acquisition type of the input data",
+            Description = "输入数据的采集模式",
             DefaultValueFactory = _ => AcquisitionType.DDA,
         };
         rtCorrection.Options.Add(rtInputs);
@@ -962,9 +962,9 @@ public static class MainProcess
     }
 
     public static void SetImageGenerationCommand(Command root) {
-        var imagegen = new Command("imagegen", "Generate imaging output from an MS-DIAL project");
+        var imagegen = new Command("imagegen", "从 MS-DIAL 项目生成成像输出");
         var input = new Option<FileInfo>("--input", "-i") {
-            Description = "MS-DIAL project file containing imaging analysis results",
+            Description = "包含成像分析结果的 MS-DIAL 项目文件",
             Required = true,
         };
         imagegen.Options.Add(input);
@@ -974,7 +974,7 @@ public static class MainProcess
                 return 0;
             }
             catch (OperationCanceledException) {
-                Console.WriteLine("Cancelled.");
+                Console.WriteLine("已取消。");
                 return 1;
             }
             catch (Exception ex) {

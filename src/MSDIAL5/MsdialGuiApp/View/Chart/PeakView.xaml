@@ -30,31 +30,31 @@
                           Style="{StaticResource OverlapChart}">
             <chart:MultiChart.ContextMenu>
                 <ContextMenu>
-                    <MenuItem Header="Save image using dialog"
+                    <MenuItem Header="通过对话框保存图像"
                               Command="{x:Static graphio:SaveImageAsWithDialogCommand.Instance}"
                               CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                    <MenuItem Header="Save image as...">
-                        <MenuItem Header="Save as emf"
+                    <MenuItem Header="图像另存为...">
+                        <MenuItem Header="保存为 EMF"
                                   Command="{x:Static graphio:SaveImageAsCommand.EmfInstance}"
                                   CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                        <MenuItem Header="Save as png"
+                        <MenuItem Header="保存为 PNG"
                                   Command="{x:Static graphio:SaveImageAsCommand.PngInstance}"
                                   CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                     </MenuItem>
-                    <MenuItem Header="Copy image using dialog"
+                    <MenuItem Header="通过对话框复制图像"
                               Command="{x:Static graphio:CopyImageAsWithDialogCommand.Instance}"
                               CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                    <MenuItem Header="Copy image as...">
-                        <MenuItem Header="Copy as emf"
+                    <MenuItem Header="复制图像为...">
+                        <MenuItem Header="复制为 EMF"
                                   Command="{x:Static graphio:CopyImageAsCommand.EmfInstance}"
                                   CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                        <MenuItem Header="Copy as png"
+                        <MenuItem Header="复制为 PNG"
                                   Command="{x:Static graphio:CopyImageAsCommand.BitmapInstance}"
                                   CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                     </MenuItem>
-                    <MenuItem Header="Export as MRMPROBS reference format">
-                        <MenuItem Header="Save as MRMPROBS reference format" Command="{Binding SaveMrmprobsCommand, Mode=OneTime}"/>
-                        <MenuItem Header="Copy as MRMPROBS reference format" Command="{Binding CopyMrmprobsCommand, Mode=OneTime}"/>
+                    <MenuItem Header="导出为 MRMPROBS 参考格式">
+                        <MenuItem Header="保存为 MRMPROBS 参考格式" Command="{Binding SaveMrmprobsCommand, Mode=OneTime}"/>
+                        <MenuItem Header="复制为 MRMPROBS 参考格式" Command="{Binding CopyMrmprobsCommand, Mode=OneTime}"/>
                     </MenuItem>
                 </ContextMenu>
             </chart:MultiChart.ContextMenu>

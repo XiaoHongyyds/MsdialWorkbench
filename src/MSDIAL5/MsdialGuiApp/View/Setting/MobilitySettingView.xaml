@@ -22,7 +22,7 @@
             <RowDefinition/>
         </Grid.RowDefinitions>
         <StackPanel Margin="5,0" Grid.Row="0">
-            <Label Content="Mobility type" FontStyle="Italic"
+            <Label Content="离子淌度类型" FontStyle="Italic"
                    Grid.Row="0"/>
 
             <StackPanel Orientation="Horizontal">
@@ -32,31 +32,31 @@
                         <Setter Property="Margin" Value="16,0,0,0"/>
                     </Style>
                 </StackPanel.Resources>
-                <RadioButton Name="RadioButton_UseTIMS" Content="TIMS (Bruker)"
+                <RadioButton Name="RadioButton_UseTIMS" Content="TIMS（布鲁克）"
                              IsChecked="{Binding Path=IonMobilityType.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=Tims}"
                              IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"/>
-                <RadioButton Name="RadioButton_UseDTIMS" Content="DTIMS (Agilent)"
+                <RadioButton Name="RadioButton_UseDTIMS" Content="DTIMS（安捷伦）"
                              IsChecked="{Binding Path=IonMobilityType.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=Dtims}"
                              IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"/>
-                <RadioButton Name="RadioButton_UseTWIMS" Content="TWIMS (Waters)"
+                <RadioButton Name="RadioButton_UseTWIMS" Content="TWIMS（沃特世）"
                              IsChecked="{Binding Path=IonMobilityType.Value, Converter={StaticResource EnumToBoolean}, ConverterParameter=Twims}"
                              IsEnabled="{Binding IsReadOnly, Mode=OneTime, Converter={StaticResource NegativeConverter}}"/>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" Margin="8">
-                <Label Content="CCS calibration data: ">
+                <Label Content="CCS 校准数据：">
                     <ToolTipService.ToolTip>
-                        <ToolTip Content="For CCS calculation, calibration information (TFix and Beta for Agilent single field, Coeff, Exponent, and T0 for Waters) can be set from here." />
+                        <ToolTip Content="在此设置用于 CCS 计算的校准信息（Agilent 单场：TFix 与 Beta；Waters：Coeff、Exponent 与 T0）。" />
                     </ToolTipService.ToolTip>
                 </Label>
 
                 <Label Name="Label_CcsCalibrantImport">
                     <Label.Style>
                         <Style TargetType="Label">
-                            <Setter Property="Content" Value="not imported yet"/>
+                            <Setter Property="Content" Value="尚未导入"/>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding IsAllCalibrantDataImported.Value}" Value="True">
-                                    <Setter Property="Content" Value="imported"/>
+                                    <Setter Property="Content" Value="已导入"/>
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
@@ -82,8 +82,8 @@
                        FontSize="16"
                        Foreground="Red"
                        Margin="8">
-                Bruker TIMS does not require the calibrant information.
-                However, please reflect the calibration data to your raw data in Bruker DataAnalysis software before MS-DIAL analysis.
+                Bruker TIMS 无需设置校准物信息。
+                但请在 MS-DIAL 分析前，先在 Bruker DataAnalysis 软件中将校准数据应用至原始数据。
             </TextBlock>
 
             <DataGrid ItemsSource="{Binding CalibrationInfoCollection}"
@@ -99,7 +99,7 @@
                       table:SpreadsheetDataGrid.IsEnabled="True"
                       Margin="8">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="File name"
+                    <DataGridTextColumn Header="文件名"
                                         Binding="{Binding Filename}"
                                         IsReadOnly="True"
                                         Width="2*"/>
@@ -129,11 +129,11 @@
                       table:SpreadsheetDataGrid.IsEnabled="True"
                       Margin="8">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="File name"
+                    <DataGridTextColumn Header="文件名"
                                         Binding="{Binding Filename}"
                                         IsReadOnly="True"
                                         Width="2*"/>
-                    <DataGridTextColumn Header="Coefficient"
+                    <DataGridTextColumn Header="系数"
                                         Binding="{Binding WatersCoefficient, UpdateSourceTrigger=PropertyChanged}"
                                         ElementStyle="{StaticResource NumberCell}"
                                         EditingElementStyle="{StaticResource EditingNumberCell}"
@@ -143,7 +143,7 @@
                                         ElementStyle="{StaticResource NumberCell}"
                                         EditingElementStyle="{StaticResource EditingNumberCell}"
                                         Width="*"/>
-                    <DataGridTextColumn Header="Exponent"
+                    <DataGridTextColumn Header="指数"
                                         Binding="{Binding WatersExponent, UpdateSourceTrigger=PropertyChanged}"
                                         ElementStyle="{StaticResource NumberCell}"
                                         EditingElementStyle="{StaticResource EditingNumberCell}"

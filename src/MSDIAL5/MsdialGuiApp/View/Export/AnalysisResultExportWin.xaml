@@ -7,7 +7,7 @@
         xmlns:vm="clr-namespace:CompMs.App.Msdial.ViewModel.Export"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type={x:Type vm:AnalysisResultExportViewModel}}"
-        Title="Peak list export" Height="500" Width="600">
+        Title="峰列表导出" Height="500" Width="600">
     <Window.Resources>
         <ResourceDictionary Source="pack://application:,,,/Msdial;component/View/MainWindowStyle.xaml"/>
     </Window.Resources>
@@ -21,10 +21,10 @@
 
         <DockPanel Margin="8"
                    Grid.Row="0">
-            <TextBlock Text="Directory:"
+            <TextBlock Text="目录："
                        VerticalAlignment="Center"
                        DockPanel.Dock="Left"/>
-            <Button Content="Browse"
+            <Button Content="浏览"
                     Command="{Binding SelectDestinationCommand}"
                     Width="64"
                     DockPanel.Dock="Right"/>
@@ -59,13 +59,13 @@
                 </Style>
             </Grid.Resources>
 
-            <TextBlock Text="Available files to export"
+            <TextBlock Text="可导出文件"
                        Grid.Row="0" Grid.Column="0"/>
             <ListBox ItemsSource="{Binding SelectedFrom}"
                      SelectionMode="Multiple"
                      Grid.Row="1" Grid.Column="0"/>
 
-            <TextBlock Text="File to be exported"
+            <TextBlock Text="待导出文件"
                        Grid.Row="0" Grid.Column="2"/>
             <ListBox ItemsSource="{Binding SelectedTo}"
                      SelectionMode="Multiple"
@@ -78,13 +78,13 @@
                         <Setter Property="Margin" Value="8,4"/>
                     </Style>
                 </StackPanel.Resources>
-                <Button Content="Add all &gt;&gt;"
+                <Button Content="全部添加 &gt;&gt;"
                         Command="{Binding AddAllItemsCommand}"/>
-                <Button Content="Add -&gt;"
+                <Button Content="添加 -&gt;"
                         Command="{Binding AddItemsCommand}"/>
-                <Button Content="&lt;- Remove"
+                <Button Content="&lt;- 移除"
                         Command="{Binding RemoveItemsCommand}"/>
-                <Button Content="&lt;&lt; Remove all"
+                <Button Content="&lt;&lt; 全部移除"
                         Command="{Binding RemoveAllItemsCommand}"/>
             </StackPanel>
 
@@ -102,15 +102,15 @@
                     <StackPanel Margin="4">
                         <CheckBox Content="{Binding Label, Mode=OneTime}"
                                   IsChecked="{Binding ShouldExport.Value}"
-                                  ToolTip="One MassBank record per reference-matched peak with MS/MS peaks."/>
+                                  ToolTip="每个参考匹配且含 MS/MS 峰的检测峰导出一条 MassBank 记录。"/>
                         <StackPanel Orientation="Vertical" Margin="16,0,0,0"
                                     IsEnabled="{Binding ShouldExport.Value}">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="Contributor ID:" Margin="0,0,4,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="贡献者 ID：" Margin="0,0,4,0" VerticalAlignment="Center"/>
                                 <TextBox x:Name="ContributorIdBox"
                                          Text="{Binding ContributorID.Value, UpdateSourceTrigger=PropertyChanged}"
                                          AutomationProperties.AutomationId="TextBox_MassBankContributorID"
-                                         ToolTip="The contributor ID MassBank assigned to you (1 to 32 of A-Z, 0-9 and _). It is the second block of every accession. Saved in Option &gt; Project property setting, it is filled in here."
+                                         ToolTip="MassBank 分配的贡献者 ID（1-32 位，仅限 A-Z、0-9 和 _），为每条登录号的第二段，保存在“选项 &gt; 项目属性设置”中并自动填入。"
                                          Width="160">
                                     <!-- The message is drawn in the layout below, not in the adorner layer, so it never covers the check boxes. -->
                                     <Validation.ErrorTemplate>
@@ -141,13 +141,13 @@
                         </StackPanel>
                         <StackPanel Orientation="Vertical" Margin="16,0,0,0"
                                     IsEnabled="{Binding ShouldExport.Value}">
-                            <CheckBox Content="Include suggested annotations"
+                            <CheckBox Content="包含建议注释"
                                       IsChecked="{Binding IncludeSuggested.Value, Mode=TwoWay}"
-                                      ToolTip="Also export peaks annotated only as a suggestion (low score, no MS2, Unsettled, Putative). Their records keep the reference structure and say &quot;MS-DIAL annotation level: suggested&quot;."
+                                      ToolTip="同时导出仅作建议注释的峰（低分、无 MS2、Unsettled、Putative），记录保留参考结构并标注 &quot;MS-DIAL annotation level: suggested&quot;。"
                                       Margin="0,4,0,0"/>
-                            <CheckBox Content="Include unknowns"
+                            <CheckBox Content="包含未知峰"
                                       IsChecked="{Binding IncludeUnknowns.Value, Mode=TwoWay}"
-                                      ToolTip="Also export unannotated peaks, named Unknown and with no structure (CH$SMILES and CH$IUPAC N/A)."
+                                      ToolTip="同时导出未注释峰，命名为 Unknown 且无结构（CH$SMILES 和 CH$IUPAC 为 N/A）。"
                                       Margin="0,4,0,0"/>
                         </StackPanel>
                         <TextBlock Text="{Binding ProjectMetadataProblems, Mode=OneTime}"
@@ -177,10 +177,10 @@
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:MsdialAnalysisTableExportViewModel}">
                     <StackPanel Margin="4">
-                        <CheckBox Content="Peak table" IsChecked="{Binding ShouldExport.Value}"/>
+                        <CheckBox Content="峰表" IsChecked="{Binding ShouldExport.Value}"/>
                         <StackPanel Orientation="Horizontal" Margin="16,0,0,0" IsEnabled="{Binding ShouldExport.Value}">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="Export format:"
+                                <TextBlock Text="导出格式："
                                            VerticalAlignment="Center"/>
                                 <ComboBox ItemsSource="{Binding ExportSpectraFileFormats, Mode=OneTime}"
                                           SelectedValue="{Binding SelectedFileFormat, Mode=OneWayToSource}"
@@ -192,7 +192,7 @@
                             </StackPanel>
                             <StackPanel Orientation="Horizontal"
                                         Margin="24,0,0,0">
-                                <TextBlock Text="Spectra type:"
+                                <TextBlock Text="谱图类型："
                                            VerticalAlignment="Center"/>
                                 <ComboBox ItemsSource="{Binding ExportSpectraTypes, Mode=OneTime}"
                                           SelectedValue="{Binding SelectedSpectraType, Mode=OneWayToSource}"
@@ -212,9 +212,9 @@
                             </ui:LabeledContent>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="16,0,0,0" IsEnabled="{Binding ShouldExport.Value}">
-                            <CheckBox Content="Trim content for excel"
+                            <CheckBox Content="截断内容以兼容 Excel"
                                       IsChecked="{Binding TrimToExcelLimit.Value, Mode=TwoWay}"
-                                      ToolTip="Trim the FIELD value to the 32767 characters that can be written in an Excel cell."/>
+                                      ToolTip="将 FIELD 字段截断为 Excel 单元格上限 32,767 字符。"/>
                         </StackPanel>
                     </StackPanel>
                 </DataTemplate>
@@ -225,11 +225,11 @@
                     HorizontalAlignment="Right"
                     Margin="4"
                     Grid.Row="3">
-            <Button Content="Export"
+            <Button Content="导出"
                     Command="{Binding ExportPeakCommand}"
                     Click="ExportButton_Click"
                     Width="64"/>
-            <Button Content="Cancel"
+            <Button Content="取消"
                     Click="Button_Click"
                     Width="64"
                     Margin="8,0,0,0"/>

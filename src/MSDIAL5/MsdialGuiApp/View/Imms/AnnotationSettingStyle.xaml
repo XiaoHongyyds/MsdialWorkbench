@@ -55,7 +55,7 @@
             </ui:LabeledContent>
             <GroupBox BorderThickness="0" Grid.Row="1">
                 <GroupBox.Header>
-                    <TextBlock Text="MS/MS identification setting"
+                    <TextBlock Text="MS/MS 鉴定设置"
                                FontStyle="Italic"
                                VerticalAlignment="Center"/>
                 </GroupBox.Header>
@@ -64,21 +64,21 @@
                                 Margin="8"/>
             </GroupBox>
 
-            <Expander Header="MS2 spectrum cut off" Margin="0,8"
+            <Expander Header="MS2 谱图阈值" Margin="0,8"
                       Grid.Row="2">
                 <ContentControl Content="{Binding ParameterViewModel}"
                                 ContentTemplate="{StaticResource Ms2Setting}"
                                 Margin="8"/>
             </Expander>
 
-            <Expander Header="Annotation cut off" Margin="0,8"
+            <Expander Header="注释阈值" Margin="0,8"
                       Grid.Row="3">
                 <ContentControl Content="{Binding ParameterViewModel}"
                                 ContentTemplate="{StaticResource Ms2ScoreCutOffSetting}"
                                 Margin="8"/>
             </Expander>
 
-            <Expander Header="Ccs setting" Margin="0,8"
+            <Expander Header="CCS 设置" Margin="0,8"
                       Grid.Row="4">
                 <ContentControl Content="{Binding ParameterViewModel}"
                                 ContentTemplate="{StaticResource CcsSetting}"
@@ -104,14 +104,14 @@
             </ui:LabeledContent>
             <GroupBox BorderThickness="0" Grid.Row="1">
                 <GroupBox.Header>
-                    <TextBlock Text="Tolerance"/>
+                    <TextBlock Text="容差"/>
                 </GroupBox.Header>
                 <ContentControl Content="{Binding ParameterViewModel}"
                                 ContentTemplate="{StaticResource ToleranceSettingForImms}"
                                 Margin="8"/>
             </GroupBox>
 
-            <Expander Header="Ccs setting" Margin="0,8"
+            <Expander Header="CCS 设置" Margin="0,8"
                       Grid.Row="2">
                 <ContentControl Content="{Binding ParameterViewModel}"
                                 ContentTemplate="{StaticResource CcsSetting}"
@@ -128,10 +128,10 @@
                   x:Key="ImmsAnnotatorSetting">
         <ScrollViewer>
             <StackPanel>
-                <TextBlock Text="Mass tolerance"/>
+                <TextBlock Text="质量容差"/>
                 <ContentControl Content="{Binding ParameterViewModel.Value}"
                                 ContentTemplate="{StaticResource ToleranceSettingForImms}"/>
-                <TextBlock Text="Ccs setting"/>
+                <TextBlock Text="CCS 设置"/>
                 <ContentControl Content="{Binding ParameterViewModel.Value}"
                                 ContentTemplate="{StaticResource CcsSetting}"/>
             </StackPanel>
@@ -142,13 +142,13 @@
                   x:Key="ImmsAnnotatorSettingWithMs2">
         <ScrollViewer>
             <StackPanel>
-                <TextBlock Text="Mass tolerance"/>
+                <TextBlock Text="质量容差"/>
                 <ContentControl Content="{Binding ParameterViewModel.Value}"
                                 ContentTemplate="{StaticResource ToleranceSettingWithMs2ForImms}"/>
-                <TextBlock Text="MS2 spectrum cut off"/>
+                <TextBlock Text="MS2 谱图阈值"/>
                 <ContentControl Content="{Binding ParameterViewModel.Value}"
                                 ContentTemplate="{StaticResource Ms2Setting}"/>
-                <TextBlock Text="Ccs setting"/>
+                <TextBlock Text="CCS 设置"/>
                 <ContentControl Content="{Binding ParameterViewModel.Value}"
                                 ContentTemplate="{StaticResource CcsSetting}"/>
             </StackPanel>

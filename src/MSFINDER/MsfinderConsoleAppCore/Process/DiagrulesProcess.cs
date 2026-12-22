@@ -1,4 +1,4 @@
-using Rfx.Riken.OsakaUniv;
+﻿using Rfx.Riken.OsakaUniv;
 using Riken.Metabolomics.MsfinderCommon.DiagnosticRules;
 using Riken.Metabolomics.MsfinderCommon.Utility;
 using System;
@@ -17,7 +17,7 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process
         public int Run(string input, string methodFile, string outputFolder) {
             var files = DiagrulesHarness.InputFiles(input);
             if (files.Count == 0) {
-                Console.WriteLine("The program cannot find any query file in your input folder.");
+                Console.WriteLine("输入文件夹中未找到任何查询文件。");
                 return -1;
             }
             var param = MsFinderIniParcer.Read(methodFile);
@@ -39,7 +39,7 @@ namespace Riken.Metabolomics.MsfinderConsoleApp.Process
                 return -1;
             }
 
-            Console.WriteLine("Start processing..");
+            Console.WriteLine("开始处理...");
             if (!run.RunAllPasses(out error)) {
                 Console.WriteLine(error);
                 return -1;

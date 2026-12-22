@@ -8,21 +8,21 @@
            xmlns:common="clr-namespace:CompMs.CommonMVVM;assembly=CommonMVVM"
            mc:Ignorable="d" 
            d:DataContext="{d:DesignInstance Type={x:Type vm:MethodViewModel}}"
-           Header="Filter"
+           Header="筛选"
            KeyTip="/">
-    <RibbonGroup Header="Peak spot filter" DataContext="{Binding SelectedViewModel.Value.PeakSpotNavigatorViewModel}"
+    <RibbonGroup Header="特征峰筛选" DataContext="{Binding SelectedViewModel.Value.PeakSpotNavigatorViewModel}"
                  AlternationCount="10">
-        <RibbonCheckBox Label="Ref. matched" IsChecked="{Binding PeakFilterViewModel.RefMatched}" IsEnabled="{Binding PeakFilterViewModel.EnableRefMatched}" KeyTip="F0"/>
-        <RibbonCheckBox Label="Suggested" IsChecked="{Binding PeakFilterViewModel.Suggested}" IsEnabled="{Binding PeakFilterViewModel.EnableSuggested}" KeyTip="F1"/>
-        <RibbonCheckBox Label="Unknown" IsChecked="{Binding PeakFilterViewModel.Unknown}" IsEnabled="{Binding PeakFilterViewModel.EnableUnknown}" KeyTip="F2"/>
-        <RibbonCheckBox Label="CCS matched" IsChecked="{Binding PeakFilterViewModel.CcsMatched}" IsEnabled="{Binding PeakFilterViewModel.EnableCcsMatched}" KeyTip="F3"/>
-        <RibbonCheckBox Label="MS2 acquired" IsChecked="{Binding PeakFilterViewModel.Ms2Acquired}" IsEnabled="{Binding PeakFilterViewModel.EnableMs2Acquired}" KeyTip="F4"/>
-        <RibbonCheckBox Label="Molecular ion" IsChecked="{Binding PeakFilterViewModel.MolecularIon}" IsEnabled="{Binding PeakFilterViewModel.EnableMolecularIon}" KeyTip="F5"/>
-        <RibbonCheckBox Label="Blank filter" IsChecked="{Binding PeakFilterViewModel.Blank}" IsEnabled="{Binding PeakFilterViewModel.EnableBlank}" KeyTip="F6"/>
-        <RibbonCheckBox Label="Unique ions" IsChecked="{Binding PeakFilterViewModel.UniqueIons}" IsEnabled="{Binding PeakFilterViewModel.EnableUniqueIons}" KeyTip="F7"/>
-        <RibbonCheckBox Label="Manually modified" IsChecked="{Binding PeakFilterViewModel.ManuallyModified}" IsEnabled="{Binding PeakFilterViewModel.EnableManuallyModified}" KeyTip="F8"/>
+        <RibbonCheckBox Label="参考库匹配" IsChecked="{Binding PeakFilterViewModel.RefMatched}" IsEnabled="{Binding PeakFilterViewModel.EnableRefMatched}" KeyTip="F0"/>
+        <RibbonCheckBox Label="建议注释" IsChecked="{Binding PeakFilterViewModel.Suggested}" IsEnabled="{Binding PeakFilterViewModel.EnableSuggested}" KeyTip="F1"/>
+        <RibbonCheckBox Label="未知" IsChecked="{Binding PeakFilterViewModel.Unknown}" IsEnabled="{Binding PeakFilterViewModel.EnableUnknown}" KeyTip="F2"/>
+        <RibbonCheckBox Label="CCS 匹配" IsChecked="{Binding PeakFilterViewModel.CcsMatched}" IsEnabled="{Binding PeakFilterViewModel.EnableCcsMatched}" KeyTip="F3"/>
+        <RibbonCheckBox Label="已采集 MS2" IsChecked="{Binding PeakFilterViewModel.Ms2Acquired}" IsEnabled="{Binding PeakFilterViewModel.EnableMs2Acquired}" KeyTip="F4"/>
+        <RibbonCheckBox Label="分子离子" IsChecked="{Binding PeakFilterViewModel.MolecularIon}" IsEnabled="{Binding PeakFilterViewModel.EnableMolecularIon}" KeyTip="F5"/>
+        <RibbonCheckBox Label="空白筛选" IsChecked="{Binding PeakFilterViewModel.Blank}" IsEnabled="{Binding PeakFilterViewModel.EnableBlank}" KeyTip="F6"/>
+        <RibbonCheckBox Label="特征离子" IsChecked="{Binding PeakFilterViewModel.UniqueIons}" IsEnabled="{Binding PeakFilterViewModel.EnableUniqueIons}" KeyTip="F7"/>
+        <RibbonCheckBox Label="已手动修改" IsChecked="{Binding PeakFilterViewModel.ManuallyModified}" IsEnabled="{Binding PeakFilterViewModel.EnableManuallyModified}" KeyTip="F8"/>
     </RibbonGroup>
-    <RibbonGroup Header="Jump peak spot"
+    <RibbonGroup Header="跳转至特征峰"
                  DataContext="{Binding SelectedViewModel.Value.FocusNavigatorViewModel}"
                  ItemsSource="{Binding SpotFocuses}"
                  AlternationCount="10">
@@ -47,7 +47,7 @@
                     </TextBlock>
                     <RibbonTextBox Text="{Binding Value.Value, UpdateSourceTrigger=PropertyChanged}"
                                    Command="{Binding FocusCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"
-                                   ToolTip="Enter key is available for going to the target spot"
+                                   ToolTip="按回车键可跳转至目标特征峰"
                                    KeyTip="{Binding StringFormat=J{0}, Path=(ItemsControl.AlternationIndex), RelativeSource={RelativeSource AncestorType=RibbonControl}}">
                         <RibbonTextBox.InputBindings>
                             <KeyBinding Gesture="Enter"

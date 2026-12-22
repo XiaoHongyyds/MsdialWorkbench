@@ -5,17 +5,17 @@
            xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
            xmlns:vmchart="clr-namespace:CompMs.App.Msdial.ViewModel.Chart"
            mc:Ignorable="d" 
-           Header="MS/MS spectrum"
+           Header="MS/MS 谱图"
            d:DataContext="{d:DesignInstance Type={x:Type vmchart:AlignmentMs2SpectrumViewModel}}"
            d:DesignHeight="450" d:DesignWidth="800" d:Background="White">
-    <RibbonGroup Header="Intensity axis type">
-        <RibbonComboBox Label="Representative"
+    <RibbonGroup Header="强度坐标轴类型">
+        <RibbonComboBox Label="代表性"
                         VerticalAlignment="Center">
             <RibbonGallery SelectedItem="{Binding UpperVerticalAxisSelector.SelectedAxisItem}">
                 <RibbonGalleryCategory ItemsSource="{Binding UpperVerticalAxisSelector.AxisItems}" DisplayMemberPath="Label"/>
             </RibbonGallery>
         </RibbonComboBox>
-        <RibbonComboBox Label="Reference        "
+        <RibbonComboBox Label="参考谱图         "
                         AlternationCount="10"
                         VerticalAlignment="Center">
             <RibbonGallery SelectedItem="{Binding LowerVerticalAxisSelector.SelectedAxisItem}">

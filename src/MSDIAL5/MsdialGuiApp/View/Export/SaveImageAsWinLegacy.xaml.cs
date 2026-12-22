@@ -41,7 +41,7 @@ namespace CompMs.App.Msdial.View.Export
             SaveFileDialog sfd = new SaveFileDialog();
             sfd.FileName = "*.png";
             sfd.Filter = filefilter;
-            sfd.Title = "Save file dialog";
+            sfd.Title = "保存文件对话框";
             sfd.RestoreDirectory = true;
 
             if (sfd.ShowDialog(this) == true) {
@@ -55,17 +55,17 @@ namespace CompMs.App.Msdial.View.Export
 
         private void Finish_Click(object sender, RoutedEventArgs e) {
             if (this.TextBox_ExportFilePath.Text == string.Empty) {
-                MessageBox.Show("Select an export file path.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("选择导出文件路径。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
             if (!double.TryParse(this.TextBox_HorizontalResolution.Text, out this.horizontalDpi)) {
-                MessageBox.Show("Enter the dpi(Dots Per Inch) value for horizontal resolution.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("输入水平分辨率 DPI（每英寸点数）。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
             if (!double.TryParse(this.TextBox_VerticalResolution.Text, out this.verticalDpi)) {
-                MessageBox.Show("Enter the dpi(Dots Per Inch) value for vertical resolution.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("输入垂直分辨率 DPI（每英寸点数）。", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 

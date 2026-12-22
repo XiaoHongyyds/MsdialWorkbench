@@ -28,7 +28,7 @@
 
         <StackPanel Margin="5,0" Grid.Row="0">
 
-            <Label Content="Alignment parameters setting" FontStyle="Italic"
+            <Label Content="峰对齐参数设置" FontStyle="Italic"
                    HorizontalAlignment="Left" VerticalAlignment="Top"
                    Margin="5,0" />
             <StackPanel  Margin="20,5">
@@ -40,7 +40,7 @@
 
                 <ui:LabeledContent PrependLabel="Result name:">
                     <TextBox Text="{Binding AlignmentResultFileName, UpdateSourceTrigger=LostFocus}"
-                             ToolTip="Decide an alignment file name"
+                             ToolTip="指定峰对齐文件名"
                              Style="{StaticResource ResourceKey=ToolTipErrorStyle}"
                              Height="25"
                              HorizontalContentAlignment="Right"/>
@@ -57,7 +57,7 @@
                 <ui:LabeledContent PrependLabel="Retention time tolerance:"
                                    AppendLabel="min">
                     <TextBox Text="{Binding Parameter.RetentionTimeAlignmentTolerance}"
-                             ToolTip="At least for ODS column, 0.05-0.1 is better."
+                             ToolTip="对于 ODS 色谱柱，建议设置为 0.05-0.1。"
                              Style="{StaticResource ResourceKey=ToolTipErrorStyle}"
                              Height="25"
                              HorizontalContentAlignment="Right"/>
@@ -75,7 +75,7 @@
                     <TextBox Style="{StaticResource ResourceKey=ToolTipErrorStyle}" 
                              Text="{Binding Parameter.Ms1AlignmentTolerance}"
                              HorizontalAlignment="Stretch" HorizontalContentAlignment="Right"
-                             ToolTip="At least for QTOF, 0.01-0.025 is better."
+                             ToolTip="对于 QTOF 仪器，建议设置为 0.01-0.025。"
                              Height="25"/>
                 </ui:LabeledContent>
 
@@ -83,7 +83,7 @@
         </StackPanel>
 
         <Grid Grid.Row="1">
-            <Expander Header="Advanced"
+            <Expander Header="高级"
                       HorizontalAlignment="Stretch" 
                       VerticalAlignment="Stretch" 
                       ExpandDirection="Down">
@@ -98,7 +98,7 @@
                                        AppendLabel="(0-1)">
                         <TextBox Style="{StaticResource ResourceKey=ToolTipErrorStyle}"
                                  Text="{Binding Parameter.RetentionTimeAlignmentFactor}"
-                                 ToolTip="At least for ODS column, 0.5 is good."
+                                 ToolTip="对于 ODS 色谱柱，建议设置为 0.5。"
                                  Height="25" HorizontalContentAlignment="Right"/>
                     </ui:LabeledContent>
 
@@ -114,7 +114,7 @@
                                        AppendLabel="(0-1)">
                         <TextBox Style="{StaticResource ResourceKey=ToolTipErrorStyle}"
                                  Text="{Binding Parameter.Ms1AlignmentFactor}"
-                                 ToolTip="At least for QTOF column, 0.5-0.7 is good."
+                                 ToolTip="对于 QTOF 仪器，建议设置为 0.5-0.7。"
                                  Height="25" HorizontalContentAlignment="Right"/>
                     </ui:LabeledContent>
 
@@ -122,7 +122,7 @@
                                        AppendLabel="%">
                         <TextBox Style="{StaticResource ResourceKey=ToolTipErrorStyle}"
                                  Text="{Binding Parameter.PeakCountFilter}"
-                                 ToolTip="Aligned peaks which are less than this parameter will be removed from the final result."
+                                 ToolTip="低于此阈值的对齐峰将从最终结果中移除。"
                                  Height="25" HorizontalContentAlignment="Right"/>
                     </ui:LabeledContent>
 
@@ -131,7 +131,7 @@
                         <TextBox Name="TextBox_NpercentDetectedInOneGroup" 
                                  Text="{Binding Parameter.NPercentDetectedInOneGroup}"
                                  Style="{StaticResource ResourceKey=ToolTipErrorStyle}" 
-                                 ToolTip="Present in at least n% of samples in at least one sample group."
+                                 ToolTip="在至少一个样品组中不少于 n% 的样品里检出。"
                                  Height="25" HorizontalContentAlignment="Right"/>
                     </ui:LabeledContent>
 
@@ -148,14 +148,14 @@
                         </Grid.ColumnDefinitions>
 
                         <ComboBox SelectedValue="{Binding Param.BlankFiltering}" SelectedValuePath="DataContext"
-                                  ToolTip="Select the filtering criterion."
+                                  ToolTip="选择筛选条件。"
                                   HorizontalContentAlignment="Left" HorizontalAlignment="Stretch"
                                   Height="25" Margin="0,0,5,0"
                                   Grid.Column="0">
                             <ComboBox.ItemsSource>
                                 <x:Array Type="ContentControl">
-                                    <ContentControl Content="Sample max / blank average: " DataContext="{x:Static enum:BlankFiltering.SampleMaxOverBlankAve}"/>
-                                    <ContentControl Content="Sample average / blank average: " DataContext="{x:Static enum:BlankFiltering.SampleAveOverBlankAve}"/>
+                                    <ContentControl Content="样品最大值 / 空白均值：" DataContext="{x:Static enum:BlankFiltering.SampleMaxOverBlankAve}"/>
+                                    <ContentControl Content="样品均值 / 空白均值：" DataContext="{x:Static enum:BlankFiltering.SampleAveOverBlankAve}"/>
                                 </x:Array>
                             </ComboBox.ItemsSource>
                         </ComboBox>
@@ -176,19 +176,19 @@
                             </TextBox.Text>
                             <ToolTipService.ToolTip>
                                 <TextBlock>
-                                      1. For instance, if a fold-change of 10 is used: for an average peak height over all samples (or max. value in all samples) of 10,000 
+                                      1. 例如倍数变化设为 10：若某峰在所有样品中的平均峰高（或最大值）为 10,000 
                                     <LineBreak /> 
-                                         and an average peak height in blanks of 500, the fold-change 10,000/500 = 20 means that this feature stays in the data set.
+                                         且空白中的平均峰高为 500，则倍数变化 10,000/500 = 20，该特征峰将被保留。
                                     <LineBreak /> 
-                                      2. Users must specify in File property setting -> File type which files are blanks and actual samples.
+                                      2. 用户必须在“文件属性设置 -&gt; 文件类型”中明确指定哪些文件为空白和实际样品。
                                     <LineBreak /> 
-                                         if more blanks are available, an average value would be used for calculation.
+                                         若有多个空白样品，则取其平均值参与计算。
                                     <LineBreak /> 
-                                      3. If in blanks all values are zero (even after gap filling), 1/10 of minimal peak height over all samples is used.
+                                      3. 若空白中所有值均为 0（即使缺值填充后），则使用所有样品最小峰高的 1/10 作为分母。
                                 </TextBlock>
                             </ToolTipService.ToolTip>
                         </TextBox>
-                        <Label Content="fold change" VerticalContentAlignment="Center" Grid.Column="2"/>
+                        <Label Content="倍数变化" VerticalContentAlignment="Center" Grid.Column="2"/>
                     </Grid>
 
                     <ui:LabeledContent PrependLabel="Keep 'reference matched' metabolite features:">
@@ -198,9 +198,9 @@
                                   Height="25">
                             <ToolTipService.ToolTip>
                                 <TextBlock>
-                                      This would allow the user to retain their, for example, internal standards before removing all features 
+                                      便于用户在删除其余特征前保留特定特征（如内标）。 
                                     <LineBreak /> 
-                                      that are not at least x-fold greater intensity in the samples than in the blanks.
+                                      （样品强度未达到空白均值 x 倍的特征将被移除）。
                                 </TextBlock>
                             </ToolTipService.ToolTip>
                         </CheckBox>
@@ -213,9 +213,9 @@
                                   Height="25">
                             <ToolTipService.ToolTip>
                                 <TextBlock>
-                                      This would allow the user to retain their, for example, internal standards before removing all features 
+                                      便于用户在删除其余特征前保留特定特征（如内标）。 
                                     <LineBreak /> 
-                                      that are not at least x-fold greater intensity in the samples than in the blanks.
+                                      （样品强度未达到空白均值 x 倍的特征将被移除）。
                                 </TextBlock>
                             </ToolTipService.ToolTip>
                         </CheckBox>
@@ -228,9 +228,9 @@
                                   Height="25">
                             <ToolTipService.ToolTip>
                                 <TextBlock>
-                                      All features are kept even if the filtering is applied, but users can check if the feature is satisfied with the blank checking or not.
+                                      应用筛选后仍保留所有特征峰，但可查看各特征是否通过空白检查。
                                     <LineBreak /> 
-                                      Moreover, users can export the alignment result by the filtering options.
+                                      此外，用户可按筛选条件导出峰对齐结果。
                                 </TextBlock>
                             </ToolTipService.ToolTip>
                         </CheckBox>
@@ -239,7 +239,7 @@
                     <ui:LabeledContent PrependLabel="Gap filling by compulsion:">
                         <CheckBox IsChecked="{Binding Path=Param.IsForceInsertForGapFilling}"
                                   HorizontalAlignment="Left"
-                                  ToolTip="Ad hoc peak area is forcibly detected within +- 5 data points even if there is no local maximum. "
+                                  ToolTip="即使无局部极大值，也会在 ±5 个数据点范围内强制积分峰面积。"
                                   Height="25"/>
                     </ui:LabeledContent>
 

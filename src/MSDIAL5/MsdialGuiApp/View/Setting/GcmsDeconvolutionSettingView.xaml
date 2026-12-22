@@ -23,19 +23,19 @@
     <Grid>
         <GroupBox BorderThickness="0" Grid.Row="0">
             <GroupBox.Header>
-                <Label Content="Deconvolution parameters" FontStyle="Italic"/>
+                <Label Content="解卷积参数" FontStyle="Italic"/>
             </GroupBox.Header>
             <StackPanel Margin="8,0">
                 <ui:LabeledContent PrependLabel="Sigma window value:"
                                    AppendLabel="0.1-1"
                                    Style="{StaticResource AlignedContent}"
-                                   ToolTip="Recommend: 0.05-1.0">
+                                   ToolTip="推荐：0.05-1.0">
                     <TextBox Text="{Binding SigmaWindowValue.Value}"
                              IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"/>
                 </ui:LabeledContent>
                 <ui:LabeledContent PrependLabel="EI spectra cut off:"
                                    AppendLabel="amplitude"
-                                   ToolTip="Recommend: 1"
+                                   ToolTip="推荐：1"
                                    Style="{StaticResource AlignedContent}">
                     <TextBox Text="{Binding AmplitudeCutoff.Value}"
                              IsReadOnly="{Binding IsReadOnly, Mode=OneTime}"/>

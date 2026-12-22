@@ -47,25 +47,25 @@
 
             <RadioButton Name="Button_ShowCentroid"
                          Content="/Resources/RawChromatogram.ico"
-                         ToolTip="Show centroid spectra vs. reference spectra"
+                         ToolTip="显示质心谱图与参考谱图对比"
                          Style="{StaticResource IconRadioButton}"/>
 
             <RadioButton Name="Button_ShowDeconvolution"
                          IsChecked="True"
                          Content="/Resources/Deconvoluted.ico"
-                         ToolTip="Show deconvoluted spectra vs. reference spectra"
+                         ToolTip="显示解卷积谱图与参考谱图对比"
                          Style="{StaticResource IconRadioButton}"/>
 
             <CheckBox VerticalAlignment="Center"
                       Margin="8,0,0,0"
-                      Content="Raw (dashed)"
-                      ToolTip="Overlay raw spectrum as dashed line on Q1Dec/Deconvolution views"
+                      Content="原始谱图（虚线）"
+                      ToolTip="在 Q1Dec/解卷积视图中以虚线叠加原始谱图"
                       IsChecked="{Binding RawDecSpectrumsViewModel.IsRawSpectrumOverlayVisible.Value, Mode=TwoWay}"/>
 
             <Button Name="Button_CompoundSearchPeakViewer"
                     Command="{Binding SearchCompoundCommand, Mode=OneTime}"
                     Content="/Resources/CompoundSearchIcon.ico"
-                    ToolTip="Compound search"
+                    ToolTip="化合物检索"
                     Style="{StaticResource IconButton}"/>
             <Grid Height="32" Margin="0,4">
                 <Grid.ColumnDefinitions>
@@ -111,9 +111,9 @@
                         <TextBlock Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="8"/>
                         <Popup x:Name="MSFINDERPopup" StaysOpen="False" IsOpen="{Binding IsChecked, ElementName=MSFinderSettingPopupToggle}" PlacementTarget="{Binding ElementName=MSFinderSettingPopupToggle}" Placement="Bottom">
                             <ItemsControl Background="WhiteSmoke" BorderBrush="Gray" BorderThickness="1">
-                                <MenuItem Header="MS-FINDER search" Command="{Binding GoToMsfinderCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"/>
-                                <MenuItem Header="Parameter setting" Command="{Binding ShowMsfinderSettingCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"/>
-                                <MenuItem Header="Use external MS-FINDER" Command="{Binding GoToExternalMsfinderCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"/>
+                                <MenuItem Header="MS-FINDER 检索" Command="{Binding GoToMsfinderCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"/>
+                                <MenuItem Header="参数设置" Command="{Binding ShowMsfinderSettingCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"/>
+                                <MenuItem Header="使用外部 MS-FINDER" Command="{Binding GoToExternalMsfinderCommand, FallbackValue={x:Static common:NeverCommand.Instance}}"/>
                             </ItemsControl>
                         </Popup>
                     </StackPanel>
@@ -124,17 +124,17 @@
             <Button Name="Button_MolecularNetworkPeakViewer"
                     Command="{Binding SearchAnalysisSpectrumByMoleculerNetworkingCommand}"
                     Content="/Resources/MolecularNetworking.ico"
-                    ToolTip="Molecular-spectrum networking for selected peak spot"
+                    ToolTip="对所选特征峰构建分子质谱网络"
                     Style="{StaticResource IconButton}"/>
 
             <Button Name="Button_BinVestigateSearchPeakViewer"
                     Content="/Resources/BinVestigate.ico"
-                    ToolTip="BinVestigate search"
+                    ToolTip="BinVestigate 检索"
                     Style="{StaticResource IconButton}"/>
 
             <Button Name="Button_LipoqualityDbSearchPeakViewer"
                     Content="/Resources/Lipoquality.ico"
-                    ToolTip="Show lipoquality database (developing, and the result of mouse experiments can be shown now.)"
+                    ToolTip="显示 LipoQuality 数据库（开发中，目前可查看小鼠实验结果）"
                     Style="{StaticResource IconButton}"/>
         </StackPanel>
 

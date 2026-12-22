@@ -6,32 +6,32 @@
            xmlns:vm="clr-namespace:CompMs.App.Msdial.ViewModel.Core"
            xmlns:common="clr-namespace:CompMs.CommonMVVM;assembly=CommonMVVM"
            mc:Ignorable="d" 
-           Header="Export"
+           Header="导出"
            KeyTip="E"
            d:DataContext="{d:DesignInstance Type={x:Type vm:MethodViewModel}}">
     <RibbonTab.Resources>
         <ResourceDictionary Source="pack://application:,,,/Msdial;component/View/MainWindowStyle.xaml"/>
     </RibbonTab.Resources>
     <RibbonGroup>
-        <RibbonButton Label="Peak list result" LargeImageSource="{StaticResource Peak_list_export_is}"
+        <RibbonButton Label="峰列表结果" LargeImageSource="{StaticResource Peak_list_export_is}"
                       Command="{Binding ExportAnalysisResultCommand, Mode=OneTime, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="P"/>
-        <RibbonButton Label="Alignment result" LargeImageSource="{StaticResource Alignment_result_export_is}"
+        <RibbonButton Label="峰对齐结果" LargeImageSource="{StaticResource Alignment_result_export_is}"
                       Command="{Binding ExportAlignmentResultCommand, Mode=OneTime, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="L"/>
-        <RibbonButton Label="Export normalization result" LargeImageSource="{StaticResource RawNormalized_comparison_result_is}"
+        <RibbonButton Label="导出归一化结果" LargeImageSource="{StaticResource RawNormalized_comparison_result_is}"
                       IsEnabled="False"
                       KeyTip="N"/>
-        <RibbonButton Label="Molecular spectrum networking export" LargeImageSource="{StaticResource Molecular_network_result_export_is}"
+        <RibbonButton Label="分子质谱网络导出" LargeImageSource="{StaticResource Molecular_network_result_export_is}"
                       Command="{Binding ShowMolecularNetworkingExportSettingCommand, Mode=OneTime, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="M"/>
-        <RibbonButton Label="Parameter export (Tab-delimited text)" LargeImageSource="{StaticResource Parameter_file_export_is}"
+        <RibbonButton Label="参数导出（制表符分隔文本）" LargeImageSource="{StaticResource Parameter_file_export_is}"
                       Command="{Binding ExportParameterCommand, Mode=OneTime, FallbackValue={x:Static common:NeverCommand.Instance}}"
                       KeyTip="T"/>
-        <RibbonButton Label="Export as lipoquality database format"
+        <RibbonButton Label="导出为 LipoQuality 数据库格式"
                       IsEnabled="False"
                       KeyTip="D"/>
-        <RibbonButton Label="Copy screenshot to clipboard (emf)"
+        <RibbonButton Label="复制截图到剪贴板 (EMF)"
                       IsEnabled="False"
                       KeyTip="C"/>
     </RibbonGroup>
